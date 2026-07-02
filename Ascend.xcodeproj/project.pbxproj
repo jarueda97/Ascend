@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		018E6AE06B96DF8D54FF1C87 /* PixelSprite.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFCEE4A940A27A280816DFD0 /* PixelSprite.swift */; };
 		0AD05EEB9E6AB4EF90399675 /* CameraView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDA6068CABBF0525E8086885 /* CameraView.swift */; };
 		1711C0A3C581225641D24976 /* RepCounterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 191C8CB56DFD9101D61B7820 /* RepCounterView.swift */; };
 		186E12368737F578552B5813 /* AscendFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FC3BBAE73F24ED98D1752A3 /* AscendFlowView.swift */; };
@@ -25,6 +26,7 @@
 		885003816593416074F1142A /* StoryCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A584C661DACFB9B751F4CC5E /* StoryCardView.swift */; };
 		8A3699376EE334CAEA334041 /* sector1.json in Resources */ = {isa = PBXBuildFile; fileRef = 4E215EA29AE1931D806D42A4 /* sector1.json */; };
 		9107A77E00D4ACB73ED982E9 /* sector1_en.json in Resources */ = {isa = PBXBuildFile; fileRef = C0469379F4FF427F35B7C808 /* sector1_en.json */; };
+		997B8B1667BC5610CE45C3E3 /* ClassAvatar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BB65C585E46F57BE41DE825 /* ClassAvatar.swift */; };
 		A0CDEF9C954955AB5E416F88 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 69508BC47C1B774C74544D0F /* Assets.xcassets */; };
 		B09BC8A50911407C9F7E32C8 /* CharacterCreatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95EF3D0ED4401A68BA9C1AA9 /* CharacterCreatorView.swift */; };
 		B29317A4D0145B49F8CDB5EF /* WorkoutHUDView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A0675F87815F10AEFF32065 /* WorkoutHUDView.swift */; };
@@ -41,6 +43,7 @@
 
 /* Begin PBXFileReference section */
 		075D53240CEF5B068337ED3B /* CameraCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraCoordinator.swift; sourceTree = "<group>"; };
+		0BB65C585E46F57BE41DE825 /* ClassAvatar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassAvatar.swift; sourceTree = "<group>"; };
 		191C8CB56DFD9101D61B7820 /* RepCounterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RepCounterView.swift; sourceTree = "<group>"; };
 		288B2737A372F6B9AB57A611 /* CampaignContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CampaignContent.swift; sourceTree = "<group>"; };
 		3332150EC64C7F7D4B38E188 /* LevelBriefingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelBriefingView.swift; sourceTree = "<group>"; };
@@ -65,6 +68,7 @@
 		96DF11549848878CC899CCA5 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		A584C661DACFB9B751F4CC5E /* StoryCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryCardView.swift; sourceTree = "<group>"; };
 		A7EAB7C846BD00B09E2A78C3 /* Ascend.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Ascend.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AFCEE4A940A27A280816DFD0 /* PixelSprite.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PixelSprite.swift; sourceTree = "<group>"; };
 		BA5B8B45C3C47F000DAA429E /* OnboardingKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingKit.swift; sourceTree = "<group>"; };
 		BB08516F54AE20554C3866AC /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
 		C0469379F4FF427F35B7C808 /* sector1_en.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = sector1_en.json; sourceTree = "<group>"; };
@@ -135,7 +139,9 @@
 				46BD09F9A37E15A15E5F50D9 /* AscendComponents.swift */,
 				73227EA034D1C11A87DC5D45 /* AscendDesign.swift */,
 				7FC3BBAE73F24ED98D1752A3 /* AscendFlowView.swift */,
+				0BB65C585E46F57BE41DE825 /* ClassAvatar.swift */,
 				8B9C7873D77DE8B2BCC8B0A6 /* ClassEmblem.swift */,
+				AFCEE4A940A27A280816DFD0 /* PixelSprite.swift */,
 				F1926812B54792681A20B092 /* PoseOverlay.swift */,
 				191C8CB56DFD9101D61B7820 /* RepCounterView.swift */,
 				96DF11549848878CC899CCA5 /* RootView.swift */,
@@ -277,6 +283,7 @@
 				0AD05EEB9E6AB4EF90399675 /* CameraView.swift in Sources */,
 				ED0BB62F772CA48CCAB4D048 /* CampaignContent.swift in Sources */,
 				B09BC8A50911407C9F7E32C8 /* CharacterCreatorView.swift in Sources */,
+				997B8B1667BC5610CE45C3E3 /* ClassAvatar.swift in Sources */,
 				1A5FF5B9597BE21F46F5BF2C /* ClassEmblem.swift in Sources */,
 				5F81997AEED92EEA9601E042 /* GameState.swift in Sources */,
 				47958CF8B650A8A11D931F4D /* LevelBriefingView.swift in Sources */,
@@ -284,6 +291,7 @@
 				5FA25F1441A3C3C5835EB251 /* OnboardingKit.swift in Sources */,
 				B8492B013EDF0B63AF3135AE /* OnboardingView.swift in Sources */,
 				6285284F3B491AAEADB81146 /* PaywallView.swift in Sources */,
+				018E6AE06B96DF8D54FF1C87 /* PixelSprite.swift in Sources */,
 				865634CD555EB08288C8EF89 /* PoseDetector.swift in Sources */,
 				2A23262CF3FE668641674618 /* PoseOverlay.swift in Sources */,
 				D8DF6AF7FBD5BFBD8175D970 /* PosePresenter.swift in Sources */,

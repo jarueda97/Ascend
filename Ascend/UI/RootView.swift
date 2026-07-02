@@ -33,7 +33,9 @@ struct RootView: View {
     @ViewBuilder
     private var routed: some View {
         #if DEBUG
-        if CommandLine.arguments.contains("-rep-spike") {
+        if CommandLine.arguments.contains("-avatars") {
+            AvatarGallery()
+        } else if CommandLine.arguments.contains("-rep-spike") {
             RepCounterView()
         } else if CommandLine.arguments.contains("-onboarding") {
             OnboardingView(store: store) { onboardingDone = true }
@@ -78,3 +80,35 @@ struct RootView: View {
     }
     #endif
 }
+
+#if DEBUG
+/// DEBUG-only visual check of all class emblems + avatars. `-avatars`.
+struct AvatarGallery: View {
+    var body: some View {
+        ArcadeScreen(background: AscendColor.screen) {
+            ScrollView {
+                VStack(spacing: 18) {
+                    Text("EMBLEMS + AVATARS").font(.system(size: 14, weight: .bold, design: .monospaced))
+                        .tracking(2).foregroundStyle(AscendColor.textHi).padding(.top, 60)
+                    ForEach(AscendClass.allCases) { c in
+                        HStack(spacing: 20) {
+                            ClassEmblem(klass: c, size: 44, glow: true)
+                            ClassAvatar(klass: c, size: 96, glow: true)
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(c.name).font(.system(size: 15, weight: .bold, design: .monospaced))
+                                    .foregroundStyle(c.accent)
+                                Text(c.role).font(.system(size: 9, design: .monospaced)).foregroundStyle(AscendColor.textLow)
+                            }
+                            Spacer()
+                        }
+                        .padding(14)
+                        .background(RoundedRectangle(cornerRadius: 10).fill(AscendColor.panel))
+                        .overlay(RoundedRectangle(cornerRadius: 10).stroke(AscendColor.border, lineWidth: 2))
+                        .padding(.horizontal, 16)
+                    }
+                }
+            }
+        }
+    }
+}
+#endif

@@ -24,9 +24,11 @@ struct LevelCompleteView: View {
                         .foregroundStyle(AscendColor.green)
                         .shadow(color: AscendColor.green.opacity(0.9), radius: 14)
                 }
-                .padding(.top, 44)
+                .padding(.top, 40)
 
-                StarRow(earned: stars).padding(.top, 26)
+                ClassAvatar(klass: game.klass, size: 96, glow: true).padding(.top, 16)
+
+                StarRow(earned: stars).padding(.top, 14)
 
                 // Stats
                 VStack(spacing: 12) {

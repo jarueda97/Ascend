@@ -43,8 +43,8 @@ struct PaywallView: View {
 
     private var header: some View {
         VStack(spacing: 10) {
-            ClassEmblem(klass: klass, size: 48, glow: true)
-                .padding(.top, 8)
+            ClassAvatar(klass: klass, size: 104, glow: true)
+                .padding(.top, 4)
             Text("DESBLOQUEA LA CAMPAÑA")
                 .font(.system(size: 24, weight: .bold, design: .monospaced)).tracking(1)
                 .foregroundStyle(AscendColor.textHi).multilineTextAlignment(.center)

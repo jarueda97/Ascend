@@ -48,31 +48,17 @@ struct CharacterCreatorView: View {
     // MARK: Avatar
 
     private var avatarPreview: some View {
-        VStack(spacing: 10) {
-            ZStack {
-                RoundedRectangle(cornerRadius: 6).fill(AscendColor.greenDeep)
-                    .frame(width: 64, height: 64)
-                    .overlay(RoundedRectangle(cornerRadius: 6).stroke(AscendColor.green, lineWidth: 2))
-                    .ascendHardShadow(offset: 4)
-                    .offset(y: 8)
-                // visor
-                Rectangle().fill(klass.accent)
-                    .frame(width: 44, height: 12)
-                    .shadow(color: klass.accent.opacity(0.9), radius: 6)
-                    .offset(y: 2)
-                // crest helmet
-                ClassEmblem(klass: klass, size: 16)
-                    .frame(width: 28, height: 20)
-                    .background(RoundedRectangle(cornerRadius: 4).fill(Color(red: 0.063, green: 0.063, blue: 0.078)))
-                    .overlay(RoundedRectangle(cornerRadius: 4).stroke(klass.accent, lineWidth: 2))
-                    .offset(y: -36)
-            }
-            .frame(width: 96, height: 110)
+        VStack(spacing: 8) {
+            ClassAvatar(klass: klass, size: 116, glow: true)
+                .animation(.easeInOut(duration: 0.2), value: klass)
 
-            Text(klass.name)
-                .font(.system(size: 15, weight: .bold, design: .monospaced))
-                .tracking(3).foregroundStyle(klass.accent)
-                .shadow(color: klass.accent.opacity(0.7), radius: 12)
+            HStack(spacing: 8) {
+                ClassEmblem(klass: klass, size: 18)
+                Text(klass.name)
+                    .font(.system(size: 15, weight: .bold, design: .monospaced))
+                    .tracking(3).foregroundStyle(klass.accent)
+                    .shadow(color: klass.accent.opacity(0.7), radius: 12)
+            }
         }
     }
 
