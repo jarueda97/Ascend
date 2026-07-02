@@ -47,7 +47,7 @@ struct WorkoutHUDView: View {
             Scanlines()
         }
         .task {
-            if effectiveDemo { counter.debugSeed(reps: 24, feedback: .bottom, angle: 96); return }
+            if effectiveDemo { counter.debugSeed(reps: 7, feedback: .bottom, angle: 96); return }
             await camera.requestAccessAndConfigure(); camera.start()
         }
         .onChange(of: counter.reps) { _, new in
@@ -92,6 +92,9 @@ struct WorkoutHUDView: View {
 
             // build meter
             VStack(spacing: 0) {
+                WorkoutAvatar(klass: game.klass, feedback: counter.feedback,
+                              lastRepAt: counter.lastRepAt, size: 96)
+                    .padding(.bottom, 14)
                 Text(game.todayVerb)
                     .font(.system(size: 17, weight: .bold, design: .monospaced)).tracking(5)
                     .foregroundStyle(AscendColor.green)

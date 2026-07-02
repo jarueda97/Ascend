@@ -71,7 +71,7 @@ struct LevelCompleteView: View {
         }
     }
 
-    private func statRow(_ l: String, _ v: String) -> some View {
+    private func statRow(_ l: LocalizedStringKey, _ v: String) -> some View {
         HStack {
             Text(l).font(.system(size: 12, design: .monospaced)).tracking(2).foregroundStyle(AscendColor.textMid)
             Spacer()
@@ -79,7 +79,7 @@ struct LevelCompleteView: View {
         }
     }
 
-    private func gainTile(_ l: String, _ v: String, _ c: Color) -> some View {
+    private func gainTile(_ l: LocalizedStringKey, _ v: String, _ c: Color) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(l).font(.system(size: 9, design: .monospaced)).tracking(2).foregroundStyle(AscendColor.textLow)
             Text(v).font(.system(size: 22, weight: .bold, design: .monospaced)).foregroundStyle(c)
