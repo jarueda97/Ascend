@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// 04 · Live workout HUD with the story build-meter. Reuses the P0 camera +
 /// squat-counter engine; each detected rep advances the "build" (1 rep = 1 stone).
@@ -52,7 +53,10 @@ struct WorkoutHUDView: View {
             await camera.requestAccessAndConfigure(); camera.start()
         }
         .onChange(of: counter.reps) { old, new in
-            if new > old { AudioManager.shared.sfx("rep", orElse: "impact") }   // stone placed
+            if new > old {
+                AudioManager.shared.sfx("rep", orElse: "impact")   // stone placed
+                UIImpactFeedbackGenerator(style: .rigid).impactOccurred(intensity: 1.0)  // punch
+            }
             if new >= game.todayTarget { camera.stop(); onFinish(new) }
         }
         .onDisappear {
