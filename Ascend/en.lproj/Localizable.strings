@@ -152,6 +152,9 @@
 "SECTOR %@ · %@/%@ DÍAS" = "SECTOR %@ · %@/%@ DAYS";
 "SECTOR %@ · PISO %@/%@" = "SECTOR %@ · FLOOR %@/%@";
 "AZOTEA · PISO %@" = "ROOFTOP · FLOOR %@";
+"SECTOR %@ · %@/%@ MANZANAS" = "SECTOR %@ · %@/%@ BLOCKS";
+"%@ · DÍA %@" = "%@ · DAY %@";
+"BLOQUEADO" = "LOCKED";
 "▼ HOY" = "▼ TODAY";
 "DÍA" = "DAY";
 "▓ INCURSIÓN ▓" = "▓ RAID ▓";
