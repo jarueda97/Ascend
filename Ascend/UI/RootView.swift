@@ -48,6 +48,12 @@ struct RootView: View {
             OnboardingView(store: store) { onboardingDone = true }
         } else if CommandLine.arguments.contains("-paywall") {
             PaywallView(store: storeKit, klass: game.klass)
+        } else if CommandLine.arguments.contains("-profile") {
+            ProfileView(game: game)
+        } else if CommandLine.arguments.contains("-share") {
+            ShareView(game: game, stars: 3, reps: 40)
+        } else if CommandLine.arguments.contains("-main") {
+            MainView(game: game)
         } else if let s = debugScreen {
             AscendFlowView(game: game, initial: s)
         } else {
@@ -68,7 +74,7 @@ struct RootView: View {
         } else if !storeKit.isSubscribed {
             PaywallView(store: storeKit, klass: game.klass)
         } else {
-            AscendFlowView(game: game)
+            MainView(game: game)
         }
     }
 

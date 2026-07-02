@@ -10,8 +10,14 @@ struct LevelCompleteView: View {
     var onShare: () -> Void = {}
     var onMap: () -> Void = {}
 
+    @State private var showShare = false
+
     var body: some View {
-        content.onAppear { AudioManager.shared.sfx("clear") }
+        content
+            .onAppear { AudioManager.shared.sfx("clear") }
+            .sheet(isPresented: $showShare) {
+                ShareView(game: game, stars: stars, reps: reps)
+            }
     }
 
     private var content: some View {
@@ -57,7 +63,7 @@ struct LevelCompleteView: View {
 
                 VStack(spacing: 12) {
                     ArcadePrimaryButton(title: "SIGUIENTE ►", action: onNext)
-                    Button(action: onShare) {
+                    Button { showShare = true } label: {
                         Text("COMPARTIR").font(.system(size: 14, weight: .bold, design: .monospaced))
                             .tracking(4).foregroundStyle(AscendColor.cyan)
                             .frame(maxWidth: .infinity).padding(.vertical, 14)

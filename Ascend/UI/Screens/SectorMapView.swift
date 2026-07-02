@@ -6,6 +6,7 @@ import SwiftUI
 struct SectorMapView: View {
     @ObservedObject var game: GameState
     var onPlayToday: () -> Void = {}
+    var onTab: (Int) -> Void = { _ in }
 
     // Node centers in a 390×520 design space (day 1 bottom-left → boss top).
     private let pos: [Int: CGPoint] = [
@@ -26,7 +27,7 @@ struct SectorMapView: View {
                 FakeStatusBar()
                 header
                 GeometryReader { geo in mapContent(geo.size) }
-                AscendTabBar(tabs: ["SECTOR", "REFUGIO", "PERFIL"], activeIndex: 0)
+                AscendTabBar(tabs: ["SECTOR", "REFUGIO", "PERFIL"], activeIndex: 0, onTap: onTab)
             }
         }
         .onAppear { startWalk(); AudioManager.shared.playMusic("map") }

@@ -7,12 +7,14 @@ struct AscendFlowView: View {
     enum Screen { case map, story, briefing, workout, complete }
 
     @ObservedObject var game: GameState
+    var onTab: (Int) -> Void = { _ in }
     @State private var screen: Screen
     @State private var lastReps = 0
     @State private var lastTarget = 0
 
-    init(game: GameState, initial: Screen = .map) {
+    init(game: GameState, initial: Screen = .map, onTab: @escaping (Int) -> Void = { _ in }) {
         self.game = game
+        self.onTab = onTab
         _screen = State(initialValue: initial)
     }
 
@@ -24,7 +26,7 @@ struct AscendFlowView: View {
     private var content: some View {
         switch screen {
         case .map:
-            SectorMapView(game: game) { go(.story) }
+            SectorMapView(game: game, onPlayToday: { go(.story) }, onTab: onTab)
 
         case .story:
             StoryCardView(

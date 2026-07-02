@@ -67,11 +67,41 @@ final class GameState: ObservableObject {
     /// streak, advances the day, and persists.
     func completeToday(reps: Int) {
         let id = todayNode.id
+        let wasBoss = todayIsBoss
         streak += 1
         xp += 150
-        survivors += todayIsBoss ? 12 : 3
+        survivors += wasBoss ? 12 : 3
         currentDay = min(currentDay + 1, totalDays + 1)   // +1 past last = sector done
-        persist(cleared: id)
+
+        guard let store else { return }
+        var p = store.profile
+        p.klass = klass; p.streak = streak; p.xp = xp; p.survivors = survivors; p.currentDay = currentDay
+        if !p.clearedNodeIds.contains(id) { p.clearedNodeIds.append(id) }
+        p.totalReps += reps
+        if wasBoss { p.raidsWon += 1 }
+        let today = Self.dayString()
+        if !p.playedDates.contains(today) { p.playedDates.append(today) }
+        store.profile = p
+    }
+
+    // MARK: Profile-derived
+
+    var totalReps: Int { store?.profile.totalReps ?? 0 }
+    var raidsWon: Int { store?.profile.raidsWon ?? 0 }
+    var playedDates: [String] { store?.profile.playedDates ?? [] }
+    /// Simple XP leveling: 700 XP per level.
+    var level: Int { max(1, xp / 700 + 1) }
+    var levelFloorXP: Int { (level - 1) * 700 }
+    var levelCeilXP: Int { level * 700 }
+    var levelProgress: Double {
+        let span = Double(levelCeilXP - levelFloorXP)
+        return span > 0 ? Double(xp - levelFloorXP) / span : 0
+    }
+
+    static func dayString(_ date: Date = Date()) -> String {
+        let f = DateFormatter()
+        f.dateFormat = "yyyy-MM-dd"
+        return f.string(from: date)
     }
 
     private func persist(cleared: String? = nil) {

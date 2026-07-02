@@ -11,6 +11,9 @@ struct Profile: Codable {
     var currentDay: Int = 1
     var lastShownDay: Int = 1          // where the character sprite last stood on the map (for the walk animation)
     var clearedNodeIds: [String] = []
+    var totalReps: Int = 0
+    var raidsWon: Int = 0
+    var playedDates: [String] = []     // "yyyy-MM-dd" of each completed day (for the week strip)
 
     // Onboarding
     var onboardingDone: Bool = false

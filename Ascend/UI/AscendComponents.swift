@@ -191,17 +191,22 @@ struct RuinedCityBackdrop: View {
 struct AscendTabBar: View {
     let tabs: [String]
     var activeIndex: Int = 0
+    var onTap: (Int) -> Void = { _ in }
 
     var body: some View {
         // Tab labels only — the real iOS home indicator sits in the bottom safe
         // area below this, so no faux indicator bar.
         HStack(spacing: 0) {
             ForEach(Array(tabs.enumerated()), id: \.offset) { idx, t in
-                Text(LocalizedStringKey(t))
-                    .font(.system(size: 11, weight: idx == activeIndex ? .bold : .regular, design: .monospaced))
-                    .tracking(2)
-                    .foregroundStyle(idx == activeIndex ? AscendColor.green : AscendColor.textLow)
-                    .frame(maxWidth: .infinity)
+                Button { onTap(idx) } label: {
+                    Text(LocalizedStringKey(t))
+                        .font(.system(size: 11, weight: idx == activeIndex ? .bold : .regular, design: .monospaced))
+                        .tracking(2)
+                        .foregroundStyle(idx == activeIndex ? AscendColor.green : AscendColor.textLow)
+                        .frame(maxWidth: .infinity)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
             }
         }
         .padding(.top, 12).padding(.bottom, 10)

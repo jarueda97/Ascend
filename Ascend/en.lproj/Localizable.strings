@@ -205,6 +205,33 @@
 "JEFE · DÍA %lld" = "BOSS · DAY %lld";
 "JEFE" = "BOSS";
 
+/* Profile */
+"SUPERVIVIENTE" = "SURVIVOR";
+"%@ · NV %@" = "%@ · LV %@";
+"%@ / %@ → NV %@" = "%@ / %@ → LV %@";
+"RACHA ACTUAL" = "CURRENT STREAK";
+"REPS TOTALES" = "TOTAL REPS";
+"SECTORES" = "SECTORS";
+"INCURSIONES" = "RAIDS";
+"ESTA SEMANA" = "THIS WEEK";
+"HOY" = "TODAY";
+"MEDALLAS" = "MEDALS";
+"PERFECTO" = "PERFECT";
+"MURO x100" = "WALL x100";
+"1ª INCURSIÓN" = "1ST RAID";
+"AJUSTES · CÁMARA · AVISOS" = "SETTINGS · CAMERA · ALERTS";
+"REFUGIO" = "SHELTER";
+"PRÓXIMAMENTE" = "COMING SOON";
+
+/* Share */
+"VERIFICADO POR CÁMARA" = "CAMERA VERIFIED";
+"SECTOR 01 · NIVEL %@" = "SECTOR 01 · LEVEL %@";
+"el rebrote · día %@" = "the regrowth · day %@";
+"la tarjeta se genera como imagen 1080×1350" = "exports as a 1080×1350 image";
+"✕ CERRAR" = "✕ CLOSE";
+"COMPARTIR ►" = "SHARE ►";
+"reta a un amigo — duelo de sector" = "challenge a friend — sector duel";
+
 /* Complete */
 "SECTOR %@ · DÍA %@" = "SECTOR %@ · DAY %@";
 "¡SUPERADO!" = "CLEARED!";
