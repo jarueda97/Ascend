@@ -4,14 +4,9 @@ import SwiftUI
 struct AscendApp: App {
     var body: some Scene {
         WindowGroup {
-            // El Rebrote prototype flow (creator → mapa → historia → workout → …).
-            // Use `-screen <name>` to jump to a screen, or `-rep-spike` for the raw
-            // P0 camera screen.
-            if CommandLine.arguments.contains("-rep-spike") {
-                RepCounterView().preferredColorScheme(.dark)
-            } else {
-                AscendFlowView()
-            }
+            // Gated entry: onboarding → hard paywall → game.
+            // DEBUG args: -onboarding, -paywall, -screen <name>, -reset, -rep-spike.
+            RootView()
         }
     }
 }

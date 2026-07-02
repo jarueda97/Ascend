@@ -1,23 +1,96 @@
 import SwiftUI
 
-/// Minimal shared state for the El Rebrote prototype flow. Real persistence
-/// (SwiftData) + JSON campaign loading come later; this is enough to wire the
-/// screens into a navigable demo.
+/// Live game state, backed by the loaded campaign + the persistent profile.
+/// Screens read the same surface as before, but values are now real & persisted.
 @MainActor
 final class GameState: ObservableObject {
-    @Published var klass: AscendClass = .bastion
-    @Published var streak: Int = 12
-    @Published var xp: Int = 4250
-    @Published var survivors: Int = 12
+    @Published var klass: AscendClass
+    @Published var streak: Int
+    @Published var xp: Int
+    @Published var survivors: Int
+    @Published var currentDay: Int
 
-    // Current sector / node context (Sector 1 · El Muro)
+    let sector: SectorDef
     let sectorIndex = 1
-    let sectorName = "EL MURO"
-    let totalDays = 9
-    @Published var currentDay = 4
+    private let store: ProfileStore?
 
-    // Today's node target (drives the workout + briefing)
-    let todayVerb = "AFIANZA EL MURO"
-    let todayExercise = "SENTADILLAS"
-    let todayTarget = 40
+    init(store: ProfileStore? = nil) {
+        self.store = store
+        self.sector = CampaignLoader.loadSector1()
+        let p = store?.profile ?? Profile()
+        klass = p.klass
+        streak = p.streak
+        xp = p.xp
+        survivors = p.survivors
+        currentDay = min(max(1, p.currentDay), max(1, CampaignLoader.loadSector1().nodes.count))
+    }
+
+    // MARK: Sector-derived
+
+    var sectorName: String { sector.name }
+    var totalDays: Int { sector.nodes.count }
+
+    var todayNode: LevelDef {
+        sector.nodes.first(where: { $0.index == currentDay }) ?? sector.nodes.last ?? sector.nodes[0]
+    }
+    private var todayMovement: MovementDef? { todayNode.primary }
+
+    var todayVerb: String { todayMovement?.reskin.verb ?? "AFIANZA EL MURO" }
+    var todayExercise: String { Self.label(for: todayMovement?.exercise) }
+    var todayTarget: Int { max(1, todayNode.target) }
+    var todayStory: StoryDef { todayNode.story }
+    var todayIsBoss: Bool { todayNode.bossFlag }
+
+    func nodeState(index: Int) -> NodeState {
+        if store?.profile.clearedNodeIds.contains(where: { $0 == nodeId(index) }) == true || index < currentDay {
+            return .cleared
+        }
+        if index == currentDay { return .today }
+        if sector.nodes.first(where: { $0.index == index })?.bossFlag == true { return .boss }
+        return .locked
+    }
+
+    enum NodeState { case cleared, today, locked, boss }
+
+    private func nodeId(_ index: Int) -> String {
+        sector.nodes.first(where: { $0.index == index })?.id ?? "d\(index)"
+    }
+
+    // MARK: Progression
+
+    /// Called when today's workout hits its target. Clears the node, awards XP +
+    /// streak, advances the day, and persists.
+    func completeToday(reps: Int) {
+        let id = todayNode.id
+        streak += 1
+        xp += 150
+        survivors += todayIsBoss ? 12 : 3
+        currentDay = min(currentDay + 1, totalDays + 1)   // +1 past last = sector done
+        persist(cleared: id)
+    }
+
+    private func persist(cleared: String? = nil) {
+        guard let store else { return }
+        var p = store.profile
+        p.klass = klass
+        p.streak = streak
+        p.xp = xp
+        p.survivors = survivors
+        p.currentDay = currentDay
+        if let cleared, !p.clearedNodeIds.contains(cleared) { p.clearedNodeIds.append(cleared) }
+        store.profile = p
+    }
+
+    func syncClass(_ k: AscendClass) { klass = k; persist() }
+
+    static func label(for exercise: String?) -> String {
+        switch exercise {
+        case "squat":  return "SENTADILLAS"
+        case "pushup": return "FLEXIONES"
+        case "plank":  return "PLANCHA"
+        case "jack":   return "JUMPING JACKS"
+        case "burpee": return "BURPEES"
+        default:       return "REPS"
+        }
+    }
 }

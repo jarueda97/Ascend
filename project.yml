@@ -20,6 +20,8 @@ targets:
     platform: iOS
     sources:
       - path: Ascend
+        excludes:
+          - "Configuration.storekit"
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.chidorilabs.ascend
@@ -42,3 +44,20 @@ targets:
           - front-facing-camera
         UIRequiresFullScreen: true
         NSCameraUsageDescription: Ascend usa la cámara para contar tus repeticiones y verificar tu técnica en cada nivel.
+
+schemes:
+  Ascend:
+    build:
+      targets:
+        Ascend: all
+    run:
+      config: Debug
+      storeKitConfiguration: Ascend/Configuration.storekit
+    test:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release

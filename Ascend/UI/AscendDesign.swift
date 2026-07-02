@@ -31,7 +31,7 @@ enum AscendColor {
 
 // MARK: - Class crest glyphs (also used on HUD/map)
 
-enum AscendClass: String, CaseIterable, Identifiable {
+enum AscendClass: String, CaseIterable, Identifiable, Codable {
     case bastion, demoledor, mensajero, ingeniero
     var id: String { rawValue }
 

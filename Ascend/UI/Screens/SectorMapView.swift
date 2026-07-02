@@ -6,28 +6,27 @@ struct SectorMapView: View {
     @ObservedObject var game: GameState
     var onPlayToday: () -> Void = {}
 
-    // Node layout in the mockup's 390×520 coordinate space (center points).
-    private struct Node { let x, y: CGFloat; let kind: Kind; let label: String
-        enum Kind { case cleared, today, locked, boss } }
+    // Node layout in the mockup's 390×520 coordinate space (center points),
+    // one per day (index). Kind is derived from live progress at render time.
+    private struct Node { let x, y: CGFloat; let index: Int }
 
     private let nodes: [Node] = [
-        .init(x: 68,  y: 468, kind: .cleared, label: "01"),
-        .init(x: 182, y: 442, kind: .cleared, label: "02"),
-        .init(x: 300, y: 412, kind: .cleared, label: "03"),
-        .init(x: 250, y: 330, kind: .today,   label: "04"),
-        .init(x: 115, y: 300, kind: .locked,  label: "05"),
-        .init(x: 85,  y: 205, kind: .locked,  label: "06"),
-        .init(x: 215, y: 185, kind: .locked,  label: "07"),
-        .init(x: 315, y: 140, kind: .locked,  label: "08"),
-        .init(x: 190, y: 70,  kind: .boss,    label: "09"),
+        .init(x: 68,  y: 468, index: 1),
+        .init(x: 182, y: 442, index: 2),
+        .init(x: 300, y: 412, index: 3),
+        .init(x: 250, y: 330, index: 4),
+        .init(x: 115, y: 300, index: 5),
+        .init(x: 85,  y: 205, index: 6),
+        .init(x: 215, y: 185, index: 7),
+        .init(x: 315, y: 140, index: 8),
+        .init(x: 190, y: 70,  index: 9),
     ]
-    private let fullPath: [CGPoint] = [
-        .init(x: 68, y: 468), .init(x: 182, y: 442), .init(x: 300, y: 412), .init(x: 250, y: 330),
-        .init(x: 115, y: 300), .init(x: 85, y: 205), .init(x: 215, y: 185), .init(x: 315, y: 140), .init(x: 190, y: 70)
-    ]
-    private let clearedPath: [CGPoint] = [
-        .init(x: 68, y: 468), .init(x: 182, y: 442), .init(x: 300, y: 412), .init(x: 250, y: 330)
-    ]
+    private var fullPath: [CGPoint] { nodes.map { CGPoint(x: $0.x, y: $0.y) } }
+    /// Green path connects cleared nodes and reaches today's node.
+    private var clearedPath: [CGPoint] {
+        let count = min(max(game.currentDay, 1), nodes.count)   // through today
+        return Array(fullPath.prefix(count))
+    }
 
     var body: some View {
         ArcadeScreen(background: AscendColor.screen) {
@@ -96,19 +95,20 @@ struct SectorMapView: View {
 
     @ViewBuilder
     private func nodeView(_ n: Node) -> some View {
-        switch n.kind {
+        let label = String(format: "%02d", n.index)
+        switch game.nodeState(index: n.index) {
         case .cleared:
             nodeBox(size: 60, fill: AscendColor.greenDeep, border: AscendColor.green, borderW: 2) {
                 VStack(spacing: 0) {
                     Text("✓").font(.system(size: 18, weight: .bold))
-                    Text(n.label).font(.system(size: 10, weight: .bold, design: .monospaced))
+                    Text(label).font(.system(size: 10, weight: .bold, design: .monospaced))
                 }.foregroundStyle(AscendColor.ink)
             }
         case .today:
             ZStack {
                 nodeBox(size: 64, fill: AscendColor.green, border: AscendColor.greenDeep, borderW: 2) {
                     VStack(spacing: 0) {
-                        Text(n.label).font(.system(size: 20, weight: .bold, design: .monospaced))
+                        Text(label).font(.system(size: 20, weight: .bold, design: .monospaced))
                         Text("DÍA").font(.system(size: 9, weight: .bold, design: .monospaced)).tracking(1)
                     }.foregroundStyle(AscendColor.ink)
                 }
@@ -128,7 +128,7 @@ struct SectorMapView: View {
             }
         case .locked:
             nodeBox(size: 60, fill: AscendColor.slot, border: AscendColor.border, borderW: 2) {
-                Text(n.label).font(.system(size: 16, weight: .bold, design: .monospaced))
+                Text(label).font(.system(size: 16, weight: .bold, design: .monospaced))
                     .foregroundStyle(AscendColor.textFaint)
             }
         case .boss:
@@ -136,7 +136,7 @@ struct SectorMapView: View {
                 VStack(spacing: 2) {
                     Text("▓ INCURSIÓN ▓").font(.system(size: 10, weight: .bold, design: .monospaced)).tracking(1)
                         .foregroundStyle(AscendColor.red)
-                    Text(n.label).font(.system(size: 11, weight: .bold, design: .monospaced))
+                    Text(label).font(.system(size: 11, weight: .bold, design: .monospaced))
                         .foregroundStyle(AscendColor.textFaint)
                 }
             }
