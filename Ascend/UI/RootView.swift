@@ -16,7 +16,11 @@ struct RootView: View {
     init() {
         let s = ProfileStore()
         #if DEBUG
-        if CommandLine.arguments.contains("-reset") { s.reset() }
+        let args = CommandLine.arguments
+        if args.contains("-reset") { s.reset() }
+        if let i = args.firstIndex(of: "-day"), i + 1 < args.count, let d = Int(args[i + 1]) {
+            var p = s.profile; p.currentDay = d; p.onboardingDone = true; s.profile = p   // showcase progress
+        }
         #endif
         _store = StateObject(wrappedValue: s)
         _game = StateObject(wrappedValue: GameState(store: s))

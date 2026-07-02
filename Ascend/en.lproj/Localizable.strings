@@ -150,6 +150,8 @@
 /* Map */
 "SUPERV." = "SURV.";
 "SECTOR %@ · %@/%@ DÍAS" = "SECTOR %@ · %@/%@ DAYS";
+"SECTOR %@ · PISO %@/%@" = "SECTOR %@ · FLOOR %@/%@";
+"AZOTEA · PISO %@" = "ROOFTOP · FLOOR %@";
 "▼ HOY" = "▼ TODAY";
 "DÍA" = "DAY";
 "▓ INCURSIÓN ▓" = "▓ RAID ▓";
