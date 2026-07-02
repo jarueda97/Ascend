@@ -43,11 +43,11 @@
 		B8492B013EDF0B63AF3135AE /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AF60AC40DCDA7D01D3235FB /* OnboardingView.swift */; };
 		B9CC970347FCEB28F912F3DD /* WorkoutAvatar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DB828D2E8F76BBCC92D4272 /* WorkoutAvatar.swift */; };
 		B9F8124111A365AB1F793839 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96DF11549848878CC899CCA5 /* RootView.swift */; };
+		BA88BC74FC897198B216DF30 /* ExerciseCounter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ABFEB33DA0D4B15468602ED /* ExerciseCounter.swift */; };
 		C5614E82B1CF3F0E94618B3E /* rep.wav in Resources */ = {isa = PBXBuildFile; fileRef = 37C5E0D1FADBD4A296E11ED8 /* rep.wav */; };
 		D37777BEC36DB116468EAD85 /* AscendComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46BD09F9A37E15A15E5F50D9 /* AscendComponents.swift */; };
 		D5BD6DFD33E4AA30AFA39E96 /* CameraCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 075D53240CEF5B068337ED3B /* CameraCoordinator.swift */; };
 		D8DF6AF7FBD5BFBD8175D970 /* PosePresenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 382CF778343F92E20FD2B102 /* PosePresenter.swift */; };
-		DB171B3BA5FE605592D58E1F /* SquatCounter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BDADBE6C2286D193EF1AF8B /* SquatCounter.swift */; };
 		E3F555D99F15B080D780095D /* AudioManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70535B00D1A98379EBC8A5C7 /* AudioManager.swift */; };
 		ED0BB62F772CA48CCAB4D048 /* CampaignContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 288B2737A372F6B9AB57A611 /* CampaignContent.swift */; };
 		F984030CF9B59F2649DB538F /* ShareView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6120E10CD3996957161604DA /* ShareView.swift */; };
@@ -63,12 +63,12 @@
 		3332150EC64C7F7D4B38E188 /* LevelBriefingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelBriefingView.swift; sourceTree = "<group>"; };
 		37C5E0D1FADBD4A296E11ED8 /* rep.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = rep.wav; sourceTree = "<group>"; };
 		382CF778343F92E20FD2B102 /* PosePresenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PosePresenter.swift; sourceTree = "<group>"; };
-		3BDADBE6C2286D193EF1AF8B /* SquatCounter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SquatCounter.swift; sourceTree = "<group>"; };
 		46BD09F9A37E15A15E5F50D9 /* AscendComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AscendComponents.swift; sourceTree = "<group>"; };
 		4A95735E9369EF0116018EC2 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
 		4E215EA29AE1931D806D42A4 /* sector1.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = sector1.json; sourceTree = "<group>"; };
 		512D4DDC2469096D76C0DED8 /* cue.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = cue.wav; sourceTree = "<group>"; };
 		51A3BDCEAD2F4BF3C7716173 /* ProfileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileStore.swift; sourceTree = "<group>"; };
+		5ABFEB33DA0D4B15468602ED /* ExerciseCounter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseCounter.swift; sourceTree = "<group>"; };
 		5C0040259AEDA8B4531B131D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		5D87EC46B29D4187C8074825 /* LevelCompleteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelCompleteView.swift; sourceTree = "<group>"; };
 		5ED1A8BB38F9D52AF0E619A1 /* GameState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameState.swift; sourceTree = "<group>"; };
@@ -130,9 +130,9 @@
 		3338B5B1286D332BF7F3B871 /* Vision */ = {
 			isa = PBXGroup;
 			children = (
+				5ABFEB33DA0D4B15468602ED /* ExerciseCounter.swift */,
 				8C852A0DA390B8D66FDFBFCA /* PoseDetector.swift */,
 				382CF778343F92E20FD2B102 /* PosePresenter.swift */,
-				3BDADBE6C2286D193EF1AF8B /* SquatCounter.swift */,
 			);
 			path = Vision;
 			sourceTree = "<group>";
@@ -355,6 +355,7 @@
 				B09BC8A50911407C9F7E32C8 /* CharacterCreatorView.swift in Sources */,
 				997B8B1667BC5610CE45C3E3 /* ClassAvatar.swift in Sources */,
 				1A5FF5B9597BE21F46F5BF2C /* ClassEmblem.swift in Sources */,
+				BA88BC74FC897198B216DF30 /* ExerciseCounter.swift in Sources */,
 				5F81997AEED92EEA9601E042 /* GameState.swift in Sources */,
 				47958CF8B650A8A11D931F4D /* LevelBriefingView.swift in Sources */,
 				B2EEAB1B7490EEA5B7B47C0D /* LevelCompleteView.swift in Sources */,
@@ -372,7 +373,6 @@
 				B9F8124111A365AB1F793839 /* RootView.swift in Sources */,
 				4CDE66DC551CFCEB10AB8D10 /* SectorMapView.swift in Sources */,
 				F984030CF9B59F2649DB538F /* ShareView.swift in Sources */,
-				DB171B3BA5FE605592D58E1F /* SquatCounter.swift in Sources */,
 				1AC9DC5AD9CD7684CA5AEF44 /* StoreManager.swift in Sources */,
 				885003816593416074F1142A /* StoryCardView.swift in Sources */,
 				48A42A1BF4A9A8B1311AB33E /* WallProgressView.swift in Sources */,

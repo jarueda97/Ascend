@@ -3,10 +3,10 @@ import SwiftUI
 /// Unit 3 — the live workout avatar. Mirrors the user's squat by compressing the
 /// pixel sprite with detection depth (standing → tall, bottom → crouched) and
 /// fires a class-accent flourish each time a rep lands. Pure function of the
-/// already-published SquatCounter state — no new engine work.
+/// already-published ExerciseCounter state — no new engine work.
 struct WorkoutAvatar: View {
     let klass: AscendClass
-    let feedback: SquatCounter.Feedback
+    let feedback: ExerciseCounter.Feedback
     let lastRepAt: TimeInterval?
     var size: CGFloat = 96
 
@@ -18,9 +18,10 @@ struct WorkoutAvatar: View {
     /// 0 = standing, 1 = full depth.
     private var depth: CGFloat {
         switch feedback {
-        case .noBody, .standing: return 0
-        case .descending:        return 0.55
-        case .bottom:            return 1
+        case .noBody, .standing, .broken: return 0
+        case .descending:                 return 0.55
+        case .bottom:                     return 1
+        case .holding:                    return 0.7   // braced plank hold
         }
     }
 

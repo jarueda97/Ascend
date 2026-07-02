@@ -23,7 +23,7 @@
       },
       "movements": [
         { "exercise": "squat", "targetReps": 12, "restSeconds": 25, "reskin": { "verb": "REINFORCE THE PILLARS", "meterStyle": "wall", "sfx": "clank" } },
-        { "exercise": "squat", "targetReps": 12, "restSeconds": 0, "reskin": { "verb": "SEAL THE CRACKS", "meterStyle": "wall", "sfx": "clank" } }
+        { "exercise": "pushup", "targetReps": 8, "restSeconds": 0, "reskin": { "verb": "DRIVE THE BEAMS", "meterStyle": "forge", "sfx": "clang" } }
       ],
       "starThresholds": { "form": 0.72, "noStop": true }
     },
@@ -35,8 +35,8 @@
       },
       "movements": [
         { "exercise": "squat", "targetReps": 14, "restSeconds": 25, "reskin": { "verb": "RAISE THE TOWER", "meterStyle": "wall", "sfx": "clank" } },
-        { "exercise": "squat", "targetReps": 12, "restSeconds": 25, "reskin": { "verb": "BRACE IT", "meterStyle": "wall", "sfx": "clank" } },
-        { "exercise": "squat", "targetReps": 10, "restSeconds": 0, "reskin": { "verb": "FINISH IT", "meterStyle": "wall", "sfx": "clank" } }
+        { "exercise": "pushup", "targetReps": 10, "restSeconds": 25, "reskin": { "verb": "DRIVE THE BEAMS", "meterStyle": "forge", "sfx": "clang" } },
+        { "exercise": "plank", "holdSeconds": 20, "restSeconds": 0, "reskin": { "verb": "HOLD THE GATE", "meterStyle": "hold", "sfx": "hum" } }
       ],
       "starThresholds": { "form": 0.74, "noStop": true }
     },
@@ -48,8 +48,8 @@
       },
       "movements": [
         { "exercise": "squat", "targetReps": 15, "restSeconds": 25, "reskin": { "verb": "SECURE THE WALL", "meterStyle": "wall", "sfx": "clank" } },
-        { "exercise": "squat", "targetReps": 12, "restSeconds": 25, "reskin": { "verb": "REINFORCE", "meterStyle": "wall", "sfx": "clank" } },
-        { "exercise": "squat", "targetReps": 10, "restSeconds": 0, "reskin": { "verb": "SEAL THE SOUTH", "meterStyle": "wall", "sfx": "clank" } }
+        { "exercise": "pushup", "targetReps": 12, "restSeconds": 25, "reskin": { "verb": "RAISE THE WALL", "meterStyle": "forge", "sfx": "clang" } },
+        { "exercise": "plank", "holdSeconds": 20, "restSeconds": 0, "reskin": { "verb": "HOLD POSITION", "meterStyle": "hold", "sfx": "hum" } }
       ],
       "starThresholds": { "form": 0.76, "noStop": true }
     },
@@ -61,8 +61,8 @@
       },
       "movements": [
         { "exercise": "squat", "targetReps": 15, "restSeconds": 25, "reskin": { "verb": "DIG THE TRENCH", "meterStyle": "wall", "sfx": "clank" } },
-        { "exercise": "squat", "targetReps": 14, "restSeconds": 25, "reskin": { "verb": "PILE THE EARTH", "meterStyle": "wall", "sfx": "clank" } },
-        { "exercise": "squat", "targetReps": 12, "restSeconds": 0, "reskin": { "verb": "PACK IT DOWN", "meterStyle": "wall", "sfx": "clank" } }
+        { "exercise": "pushup", "targetReps": 12, "restSeconds": 25, "reskin": { "verb": "DRIVE THE BEAMS", "meterStyle": "forge", "sfx": "clang" } },
+        { "exercise": "plank", "holdSeconds": 25, "restSeconds": 0, "reskin": { "verb": "HOLD", "meterStyle": "hold", "sfx": "hum" } }
       ],
       "starThresholds": { "form": 0.76, "noStop": true }
     },
@@ -74,8 +74,8 @@
       },
       "movements": [
         { "exercise": "squat", "targetReps": 16, "restSeconds": 25, "reskin": { "verb": "BRACE THE GATE", "meterStyle": "wall", "sfx": "clank" } },
-        { "exercise": "squat", "targetReps": 14, "restSeconds": 25, "reskin": { "verb": "DRIVE THE BEAMS", "meterStyle": "wall", "sfx": "clank" } },
-        { "exercise": "squat", "targetReps": 12, "restSeconds": 0, "reskin": { "verb": "LOCK IT", "meterStyle": "wall", "sfx": "clank" } }
+        { "exercise": "pushup", "targetReps": 12, "restSeconds": 25, "reskin": { "verb": "REINFORCE", "meterStyle": "forge", "sfx": "clang" } },
+        { "exercise": "plank", "holdSeconds": 25, "restSeconds": 0, "reskin": { "verb": "HOLD THE GATE", "meterStyle": "hold", "sfx": "hum" } }
       ],
       "starThresholds": { "form": 0.78, "noStop": true }
     },
@@ -87,8 +87,8 @@
       },
       "movements": [
         { "exercise": "squat", "targetReps": 16, "restSeconds": 25, "reskin": { "verb": "RAISE THE PARAPET", "meterStyle": "wall", "sfx": "clank" } },
-        { "exercise": "squat", "targetReps": 15, "restSeconds": 25, "reskin": { "verb": "REINFORCE", "meterStyle": "wall", "sfx": "clank" } },
-        { "exercise": "squat", "targetReps": 13, "restSeconds": 0, "reskin": { "verb": "CROWN THE WALL", "meterStyle": "wall", "sfx": "clank" } }
+        { "exercise": "pushup", "targetReps": 14, "restSeconds": 25, "reskin": { "verb": "RAISE THE WALL", "meterStyle": "forge", "sfx": "clang" } },
+        { "exercise": "plank", "holdSeconds": 30, "restSeconds": 0, "reskin": { "verb": "HOLD FIRM", "meterStyle": "hold", "sfx": "hum" } }
       ],
       "starThresholds": { "form": 0.8, "noStop": true }
     },
@@ -100,8 +100,8 @@
       },
       "movements": [
         { "exercise": "squat", "targetReps": 18, "restSeconds": 25, "reskin": { "verb": "LAST STRETCH", "meterStyle": "wall", "sfx": "clank" } },
-        { "exercise": "squat", "targetReps": 15, "restSeconds": 25, "reskin": { "verb": "REINFORCE EVERY STONE", "meterStyle": "wall", "sfx": "clank" } },
-        { "exercise": "squat", "targetReps": 12, "restSeconds": 0, "reskin": { "verb": "GET READY", "meterStyle": "wall", "sfx": "clank" } }
+        { "exercise": "pushup", "targetReps": 14, "restSeconds": 25, "reskin": { "verb": "REINFORCE EVERY STONE", "meterStyle": "forge", "sfx": "clang" } },
+        { "exercise": "plank", "holdSeconds": 30, "restSeconds": 0, "reskin": { "verb": "GET READY", "meterStyle": "hold", "sfx": "hum" } }
       ],
       "starThresholds": { "form": 0.8, "noStop": true }
     },
@@ -114,8 +114,8 @@
       },
       "movements": [
         { "exercise": "squat", "targetReps": 15, "restSeconds": 20, "reskin": { "verb": "HOLD THE GATE", "meterStyle": "wall", "sfx": "clank" } },
-        { "exercise": "squat", "targetReps": 15, "restSeconds": 20, "reskin": { "verb": "DON'T YIELD", "meterStyle": "wall", "sfx": "clank" } },
-        { "exercise": "squat", "targetReps": 15, "restSeconds": 20, "reskin": { "verb": "HOLD FAST", "meterStyle": "wall", "sfx": "clank" } },
+        { "exercise": "pushup", "targetReps": 12, "restSeconds": 20, "reskin": { "verb": "DON'T YIELD", "meterStyle": "forge", "sfx": "clang" } },
+        { "exercise": "plank", "holdSeconds": 30, "restSeconds": 20, "reskin": { "verb": "HOLD FAST", "meterStyle": "hold", "sfx": "hum" } },
         { "exercise": "squat", "targetReps": 10, "restSeconds": 0, "reskin": { "verb": "FINAL PUSH", "meterStyle": "wall", "sfx": "clank" } }
       ],
       "starThresholds": { "form": 0.82, "noStop": true }

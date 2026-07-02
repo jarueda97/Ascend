@@ -8,7 +8,7 @@ struct WorkoutHUDView: View {
     var demo: Bool = false
     var onFinish: (_ reps: Int) -> Void = { _ in }
 
-    @StateObject private var counter = SquatCounter()
+    @StateObject private var counter = ExerciseCounter()
     @StateObject private var presenter = PosePresenter()
     @StateObject private var camera: CameraCoordinator
     @StateObject private var session: WorkoutSession
@@ -19,7 +19,7 @@ struct WorkoutHUDView: View {
         self.game = game
         self.demo = demo
         self.onFinish = onFinish
-        let counter = SquatCounter()
+        let counter = ExerciseCounter()
         let presenter = PosePresenter()
         _counter = StateObject(wrappedValue: counter)
         _presenter = StateObject(wrappedValue: presenter)
@@ -54,7 +54,11 @@ struct WorkoutHUDView: View {
         .task {
             AudioManager.shared.playMusic("workout")
             if effectiveDemo { counter.debugSeed(reps: 7, feedback: .bottom, angle: 96); return }
+            counter.configure(for: session.current.exercise)   // first set
             await camera.requestAccessAndConfigure(); camera.start()
+        }
+        .onChange(of: session.index) { _, _ in
+            counter.configure(for: session.current.exercise)   // next set may be a different exercise
         }
         .onReceive(restTick) { _ in if session.phase == .rest { session.tickRest() } }
         .onChange(of: counter.reps) { old, new in
@@ -145,7 +149,7 @@ struct WorkoutHUDView: View {
                 + Text(" / \(String(format: "%03d", session.currentTarget))").foregroundColor(AscendColor.textFaint))
                 .font(.system(size: 26, weight: .bold, design: .monospaced))
                 .padding(.top, 14)
-            Text("1 SENTADILLA = 1 PIEDRA")
+            Text(LocalizedStringKey(hintText))
                 .font(.system(size: 10, design: .monospaced)).tracking(2)
                 .foregroundStyle(AscendColor.textLow).padding(.top, 6)
         }
@@ -200,35 +204,51 @@ struct WorkoutHUDView: View {
     }
 
     // MARK: derived
+    private var hintText: String {
+        switch counter.kind {
+        case .squat:  return "1 SENTADILLA = 1 PIEDRA"
+        case .pushup: return "1 FLEXIÓN = 1 PIEDRA"
+        case .plank:  return "1 SEGUNDO = 1 PIEDRA"
+        }
+    }
     private var cueText: String {
+        if counter.kind == .plank {
+            switch counter.feedback {
+            case .holding: return "¡AGUANTA!"
+            case .broken:  return "CUERPO RECTO"
+            default:       return "EN CUADRO"
+            }
+        }
         switch counter.feedback {
-        case .noBody: return "EN CUADRO"
-        case .standing: return "¡BAJA!"
+        case .standing:   return "¡BAJA!"
         case .descending: return "MÁS ABAJO"
-        case .bottom: return "¡SUBE!"
+        case .bottom:     return "¡SUBE!"
+        default:          return "EN CUADRO"
         }
     }
     private var cueColor: Color {
         switch counter.feedback {
-        case .noBody: return AscendColor.red
-        case .standing: return AscendColor.cyan
-        case .descending: return AscendColor.amber
-        case .bottom: return AscendColor.green
+        case .noBody, .broken: return AscendColor.red
+        case .standing:        return AscendColor.cyan
+        case .descending:      return AscendColor.amber
+        case .bottom, .holding: return AscendColor.green
         }
     }
     private var skeletonColor: Color {
         switch counter.feedback {
-        case .bottom: return AscendColor.green
-        case .noBody: return AscendColor.red
-        default: return AscendColor.cyan
+        case .bottom, .holding: return AscendColor.green
+        case .noBody, .broken:  return AscendColor.red
+        default:                return AscendColor.cyan
         }
     }
     private var stateLabel: String {
         switch counter.feedback {
-        case .noBody: return String(localized: "SIN CUERPO")
-        case .standing: return String(localized: "DE PIE")
+        case .noBody:     return String(localized: "SIN CUERPO")
+        case .standing:   return String(localized: "DE PIE")
         case .descending: return String(localized: "BAJANDO")
-        case .bottom: return String(localized: "ABAJO")
+        case .bottom:     return String(localized: "ABAJO")
+        case .holding:    return String(localized: "AGUANTANDO")
+        case .broken:     return String(localized: "ROTO")
         }
     }
 }

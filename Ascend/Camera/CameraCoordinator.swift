@@ -15,7 +15,7 @@ final class CameraCoordinator: NSObject, ObservableObject {
     private let queue = DispatchQueue(label: "ascend.camera", qos: .userInitiated)
     nonisolated(unsafe) private let detector = PoseDetector()
 
-    private let counter: SquatCounter
+    private let counter: ExerciseCounter
     private let presenter: PosePresenter
 
     // Throttle Vision to ~15 FPS — plenty for squat cadence, far cheaper than 30/60.
@@ -27,7 +27,7 @@ final class CameraCoordinator: NSObject, ObservableObject {
     @Published private(set) var hasPermission = AVCaptureDevice.authorizationStatus(for: .video) == .authorized
     @Published private(set) var configurationFailed = false
 
-    init(counter: SquatCounter, presenter: PosePresenter) {
+    init(counter: ExerciseCounter, presenter: PosePresenter) {
         self.counter = counter
         self.presenter = presenter
         super.init()

@@ -417,13 +417,13 @@ private struct CalibrationStep: View {
     let onSkip: () -> Void
     private let target = 3
 
-    @StateObject private var counter = SquatCounter()
+    @StateObject private var counter = ExerciseCounter()
     @StateObject private var presenter = PosePresenter()
     @StateObject private var camera: CameraCoordinator
 
     init(progress: Double, onDone: @escaping (Double?) -> Void, onSkip: @escaping () -> Void) {
         self.progress = progress; self.onDone = onDone; self.onSkip = onSkip
-        let c = SquatCounter(); let p = PosePresenter()
+        let c = ExerciseCounter(); let p = PosePresenter()
         _counter = StateObject(wrappedValue: c)
         _presenter = StateObject(wrappedValue: p)
         _camera = StateObject(wrappedValue: CameraCoordinator(counter: c, presenter: p))

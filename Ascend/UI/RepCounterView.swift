@@ -5,7 +5,7 @@ import SwiftUI
 /// enough to build a game on top of? Styled in the Ascend arcade-brutalist HUD so
 /// the spike already reads like the game it's going to become.
 struct RepCounterView: View {
-    @StateObject private var counter = SquatCounter()
+    @StateObject private var counter = ExerciseCounter()
     @StateObject private var presenter = PosePresenter()
     @StateObject private var camera: CameraCoordinator
 
@@ -22,7 +22,7 @@ struct RepCounterView: View {
     }
 
     init() {
-        let counter = SquatCounter()
+        let counter = ExerciseCounter()
         let presenter = PosePresenter()
         _counter = StateObject(wrappedValue: counter)
         _presenter = StateObject(wrappedValue: presenter)
@@ -178,19 +178,19 @@ struct RepCounterView: View {
 
     private var cueText: String {
         switch counter.feedback {
-        case .noBody:     return "Ponte en cuadro"
         case .standing:   return "Baja despacio"
         case .descending: return "Más abajo…"
         case .bottom:     return "¡Sube!"
+        default:          return "Ponte en cuadro"
         }
     }
 
     private var cueColor: Color {
         switch counter.feedback {
-        case .noBody:     return AscendColor.red
         case .standing:   return AscendColor.cyan
         case .descending: return AscendColor.amber
         case .bottom:     return AscendColor.green
+        default:          return AscendColor.red
         }
     }
 
@@ -204,10 +204,10 @@ struct RepCounterView: View {
 
     private var stateLabel: String {
         switch counter.feedback {
-        case .noBody:     return "sin cuerpo"
         case .standing:   return "de pie"
         case .descending: return "bajando"
         case .bottom:     return "abajo"
+        default:          return "sin cuerpo"
         }
     }
 }

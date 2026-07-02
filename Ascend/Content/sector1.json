@@ -23,7 +23,7 @@
       },
       "movements": [
         { "exercise": "squat", "targetReps": 12, "restSeconds": 25, "reskin": { "verb": "REFUERZA LOS PILARES", "meterStyle": "wall", "sfx": "clank" } },
-        { "exercise": "squat", "targetReps": 12, "restSeconds": 0, "reskin": { "verb": "SELLA LAS GRIETAS", "meterStyle": "wall", "sfx": "clank" } }
+        { "exercise": "pushup", "targetReps": 8, "restSeconds": 0, "reskin": { "verb": "CLAVA LAS VIGAS", "meterStyle": "forge", "sfx": "clang" } }
       ],
       "starThresholds": { "form": 0.72, "noStop": true }
     },
@@ -35,8 +35,8 @@
       },
       "movements": [
         { "exercise": "squat", "targetReps": 14, "restSeconds": 25, "reskin": { "verb": "LEVANTA LA TORRE", "meterStyle": "wall", "sfx": "clank" } },
-        { "exercise": "squat", "targetReps": 12, "restSeconds": 25, "reskin": { "verb": "APUNTALA", "meterStyle": "wall", "sfx": "clank" } },
-        { "exercise": "squat", "targetReps": 10, "restSeconds": 0, "reskin": { "verb": "REMATA", "meterStyle": "wall", "sfx": "clank" } }
+        { "exercise": "pushup", "targetReps": 10, "restSeconds": 25, "reskin": { "verb": "CLAVA LAS VIGAS", "meterStyle": "forge", "sfx": "clang" } },
+        { "exercise": "plank", "holdSeconds": 20, "restSeconds": 0, "reskin": { "verb": "AGUANTA EL PORTÓN", "meterStyle": "hold", "sfx": "hum" } }
       ],
       "starThresholds": { "form": 0.74, "noStop": true }
     },
@@ -48,8 +48,8 @@
       },
       "movements": [
         { "exercise": "squat", "targetReps": 15, "restSeconds": 25, "reskin": { "verb": "AFIANZA EL MURO", "meterStyle": "wall", "sfx": "clank" } },
-        { "exercise": "squat", "targetReps": 12, "restSeconds": 25, "reskin": { "verb": "REFUERZA", "meterStyle": "wall", "sfx": "clank" } },
-        { "exercise": "squat", "targetReps": 10, "restSeconds": 0, "reskin": { "verb": "SELLA EL SUR", "meterStyle": "wall", "sfx": "clank" } }
+        { "exercise": "pushup", "targetReps": 12, "restSeconds": 25, "reskin": { "verb": "LEVANTA EL MURO", "meterStyle": "forge", "sfx": "clang" } },
+        { "exercise": "plank", "holdSeconds": 20, "restSeconds": 0, "reskin": { "verb": "MANTÉN LA POSICIÓN", "meterStyle": "hold", "sfx": "hum" } }
       ],
       "starThresholds": { "form": 0.76, "noStop": true }
     },
@@ -61,8 +61,8 @@
       },
       "movements": [
         { "exercise": "squat", "targetReps": 15, "restSeconds": 25, "reskin": { "verb": "CAVA LA ZANJA", "meterStyle": "wall", "sfx": "clank" } },
-        { "exercise": "squat", "targetReps": 14, "restSeconds": 25, "reskin": { "verb": "AMONTONA TIERRA", "meterStyle": "wall", "sfx": "clank" } },
-        { "exercise": "squat", "targetReps": 12, "restSeconds": 0, "reskin": { "verb": "COMPACTA", "meterStyle": "wall", "sfx": "clank" } }
+        { "exercise": "pushup", "targetReps": 12, "restSeconds": 25, "reskin": { "verb": "CLAVA LAS VIGAS", "meterStyle": "forge", "sfx": "clang" } },
+        { "exercise": "plank", "holdSeconds": 25, "restSeconds": 0, "reskin": { "verb": "AGUANTA", "meterStyle": "hold", "sfx": "hum" } }
       ],
       "starThresholds": { "form": 0.76, "noStop": true }
     },
@@ -74,8 +74,8 @@
       },
       "movements": [
         { "exercise": "squat", "targetReps": 16, "restSeconds": 25, "reskin": { "verb": "TRABA LA PUERTA", "meterStyle": "wall", "sfx": "clank" } },
-        { "exercise": "squat", "targetReps": 14, "restSeconds": 25, "reskin": { "verb": "CLAVA LAS VIGAS", "meterStyle": "wall", "sfx": "clank" } },
-        { "exercise": "squat", "targetReps": 12, "restSeconds": 0, "reskin": { "verb": "ASEGURA", "meterStyle": "wall", "sfx": "clank" } }
+        { "exercise": "pushup", "targetReps": 12, "restSeconds": 25, "reskin": { "verb": "REFUERZA", "meterStyle": "forge", "sfx": "clang" } },
+        { "exercise": "plank", "holdSeconds": 25, "restSeconds": 0, "reskin": { "verb": "AGUANTA EL PORTÓN", "meterStyle": "hold", "sfx": "hum" } }
       ],
       "starThresholds": { "form": 0.78, "noStop": true }
     },
@@ -87,8 +87,8 @@
       },
       "movements": [
         { "exercise": "squat", "targetReps": 16, "restSeconds": 25, "reskin": { "verb": "SUBE EL PARAPETO", "meterStyle": "wall", "sfx": "clank" } },
-        { "exercise": "squat", "targetReps": 15, "restSeconds": 25, "reskin": { "verb": "REFUERZA", "meterStyle": "wall", "sfx": "clank" } },
-        { "exercise": "squat", "targetReps": 13, "restSeconds": 0, "reskin": { "verb": "CORONA EL MURO", "meterStyle": "wall", "sfx": "clank" } }
+        { "exercise": "pushup", "targetReps": 14, "restSeconds": 25, "reskin": { "verb": "LEVANTA EL MURO", "meterStyle": "forge", "sfx": "clang" } },
+        { "exercise": "plank", "holdSeconds": 30, "restSeconds": 0, "reskin": { "verb": "MANTÉN FIRME", "meterStyle": "hold", "sfx": "hum" } }
       ],
       "starThresholds": { "form": 0.8, "noStop": true }
     },
@@ -100,8 +100,8 @@
       },
       "movements": [
         { "exercise": "squat", "targetReps": 18, "restSeconds": 25, "reskin": { "verb": "ÚLTIMO TRAMO", "meterStyle": "wall", "sfx": "clank" } },
-        { "exercise": "squat", "targetReps": 15, "restSeconds": 25, "reskin": { "verb": "REFUERZA CADA PIEDRA", "meterStyle": "wall", "sfx": "clank" } },
-        { "exercise": "squat", "targetReps": 12, "restSeconds": 0, "reskin": { "verb": "PREPÁRATE", "meterStyle": "wall", "sfx": "clank" } }
+        { "exercise": "pushup", "targetReps": 14, "restSeconds": 25, "reskin": { "verb": "REFUERZA CADA PIEDRA", "meterStyle": "forge", "sfx": "clang" } },
+        { "exercise": "plank", "holdSeconds": 30, "restSeconds": 0, "reskin": { "verb": "PREPÁRATE", "meterStyle": "hold", "sfx": "hum" } }
       ],
       "starThresholds": { "form": 0.8, "noStop": true }
     },
@@ -114,8 +114,8 @@
       },
       "movements": [
         { "exercise": "squat", "targetReps": 15, "restSeconds": 20, "reskin": { "verb": "AGUANTA EL PORTÓN", "meterStyle": "wall", "sfx": "clank" } },
-        { "exercise": "squat", "targetReps": 15, "restSeconds": 20, "reskin": { "verb": "NO CEDAS", "meterStyle": "wall", "sfx": "clank" } },
-        { "exercise": "squat", "targetReps": 15, "restSeconds": 20, "reskin": { "verb": "RESISTE", "meterStyle": "wall", "sfx": "clank" } },
+        { "exercise": "pushup", "targetReps": 12, "restSeconds": 20, "reskin": { "verb": "NO CEDAS", "meterStyle": "forge", "sfx": "clang" } },
+        { "exercise": "plank", "holdSeconds": 30, "restSeconds": 20, "reskin": { "verb": "RESISTE", "meterStyle": "hold", "sfx": "hum" } },
         { "exercise": "squat", "targetReps": 10, "restSeconds": 0, "reskin": { "verb": "ÚLTIMO EMPUJE", "meterStyle": "wall", "sfx": "clank" } }
       ],
       "starThresholds": { "form": 0.82, "noStop": true }
