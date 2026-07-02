@@ -1,0 +1,86 @@
+{
+  "id": "sector-1",
+  "name": "El Muro",
+  "theme": "wall",
+  "nodes": [
+    {
+      "id": "s1-n1",
+      "index": 1,
+      "bossFlag": false,
+      "story": {
+        "intro": [
+          "La brecha norte se abre otra vez.",
+          "Afianza el muro antes de que caiga la noche."
+        ],
+        "outro": [
+          "El muro aguanta. Por hoy.",
+          "Tres supervivientes vuelven a Refugio."
+        ]
+      },
+      "movements": [
+        {
+          "exercise": "squat",
+          "targetReps": 15,
+          "restSeconds": 0,
+          "reskin": { "verb": "AFIANZA EL MURO", "meterStyle": "wall", "sfx": "clank" }
+        }
+      ],
+      "starThresholds": { "form": 0.7, "noStop": true }
+    },
+    {
+      "id": "s1-n2",
+      "index": 2,
+      "bossFlag": false,
+      "story": {
+        "intro": [
+          "Las vigas del portón están podridas.",
+          "Clávalas de nuevo, golpe a golpe."
+        ],
+        "outro": [
+          "El portón vuelve a cerrar.",
+          "Se oye menos al óxido esta noche."
+        ]
+      },
+      "movements": [
+        {
+          "exercise": "pushup",
+          "targetReps": 12,
+          "restSeconds": 0,
+          "reskin": { "verb": "LEVANTA EL MURO", "meterStyle": "forge", "sfx": "clang" }
+        }
+      ],
+      "starThresholds": { "form": 0.75, "noStop": true }
+    },
+    {
+      "id": "s1-boss",
+      "index": 3,
+      "bossFlag": true,
+      "story": {
+        "intro": [
+          "INCURSIÓN. Los Saqueadores llegaron al muro.",
+          "Aguanta el portón mientras Refugio se atrinchera."
+        ],
+        "outro": [
+          "Rechazados. El Sector 1 es nuestro.",
+          "12 supervivientes vuelven a casa."
+        ],
+        "bossName": "Saqueadores del Yermo"
+      },
+      "movements": [
+        {
+          "exercise": "squat",
+          "targetReps": 20,
+          "restSeconds": 20,
+          "reskin": { "verb": "AFIANZA EL MURO", "meterStyle": "wall", "sfx": "clank" }
+        },
+        {
+          "exercise": "plank",
+          "holdSeconds": 30,
+          "restSeconds": 0,
+          "reskin": { "verb": "AGUANTA EL PORTÓN", "meterStyle": "hold", "sfx": "hum" }
+        }
+      ],
+      "starThresholds": { "form": 0.8, "noStop": true }
+    }
+  ]
+}
