@@ -54,7 +54,7 @@ struct WorkoutHUDView: View {
         }
         .onChange(of: counter.reps) { old, new in
             if new > old {
-                AudioManager.shared.sfx("rep", orElse: "impact")   // stone placed
+                AudioManager.shared.sfx("rep", orElse: "impact", volume: 0.9, pitchVary: 0.94...1.06)  // stone placed
                 UIImpactFeedbackGenerator(style: .rigid).impactOccurred(intensity: 1.0)  // punch
             }
             if new >= game.todayTarget { camera.stop(); onFinish(new) }

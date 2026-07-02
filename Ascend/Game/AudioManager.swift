@@ -33,24 +33,27 @@ final class AudioManager: ObservableObject {
 
     // MARK: SFX
 
-    func sfx(_ name: String, volume: Float = 1.0) {
+    /// `pitchVary` randomizes playback rate (and pitch) per hit so a sound that
+    /// fires rapidly (e.g. the rep clank) doesn't sound machine-gunned.
+    func sfx(_ name: String, volume: Float = 1.0, pitchVary: ClosedRange<Float>? = nil) {
         guard soundEnabled, let player = idlePlayer(name) else { return }
         player.volume = volume
+        player.rate = pitchVary.map { Float.random(in: $0) } ?? 1.0
         player.currentTime = 0
         player.play()
     }
 
     /// Prefers `name`, falls back to `fallback` if the first file is missing.
-    func sfx(_ name: String, orElse fallback: String, volume: Float = 1.0) {
-        if url(for: name) != nil { sfx(name, volume: volume) }
-        else { sfx(fallback, volume: volume) }
+    func sfx(_ name: String, orElse fallback: String, volume: Float = 1.0, pitchVary: ClosedRange<Float>? = nil) {
+        if url(for: name) != nil { sfx(name, volume: volume, pitchVary: pitchVary) }
+        else { sfx(fallback, volume: volume, pitchVary: pitchVary) }
     }
 
     private func idlePlayer(_ name: String) -> AVAudioPlayer? {
         if pools[name] == nil {
             guard let u = url(for: name) else { pools[name] = []; return nil }
             pools[name] = (0..<4).compactMap { _ in try? AVAudioPlayer(contentsOf: u) }
-            pools[name]?.forEach { $0.prepareToPlay() }
+            pools[name]?.forEach { $0.enableRate = true; $0.prepareToPlay() }
         }
         guard let pool = pools[name], !pool.isEmpty else { return nil }
         return pool.first { !$0.isPlaying } ?? pool.first
