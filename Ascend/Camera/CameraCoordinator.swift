@@ -1,6 +1,7 @@
 @preconcurrency import AVFoundation
 import Foundation
 import QuartzCore
+import UIKit
 
 /// Owns the capture session, runs pose detection at a throttled FPS, and feeds
 /// each snapshot to the squat counter + overlay presenter. Adapted from Senbon's
@@ -52,6 +53,9 @@ final class CameraCoordinator: NSObject, ObservableObject {
             if !session.isRunning { session.startRunning() }
         }
         isRunning = true
+        // Keep the screen awake during a workout — the user isn't touching it
+        // while doing reps, so the idle timer would otherwise dim + lock it.
+        UIApplication.shared.isIdleTimerDisabled = true
     }
 
     func stop() {
@@ -60,6 +64,7 @@ final class CameraCoordinator: NSObject, ObservableObject {
             if session.isRunning { session.stopRunning() }
         }
         isRunning = false
+        UIApplication.shared.isIdleTimerDisabled = false
     }
 
     private func configure() {
