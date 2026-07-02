@@ -42,8 +42,8 @@ struct AscendFlowView: View {
         case .workout:
             WorkoutHUDView(game: game) { reps in
                 lastReps = reps
-                lastTarget = game.todayTarget
-                game.completeToday(reps: reps)   // advances day + persists
+                lastTarget = game.todayTotalReps   // full day total across all sets
+                game.completeToday(reps: reps)     // advances day + persists
                 go(.complete)
             }
 

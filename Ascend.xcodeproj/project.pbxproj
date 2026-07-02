@@ -24,6 +24,7 @@
 		5D5A7DA7B482DE52E8C077B2 /* impact.wav in Resources */ = {isa = PBXBuildFile; fileRef = C85B4DA62901BBD5E4C3B7E5 /* impact.wav */; };
 		5F81997AEED92EEA9601E042 /* GameState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ED1A8BB38F9D52AF0E619A1 /* GameState.swift */; };
 		5FA25F1441A3C3C5835EB251 /* OnboardingKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA5B8B45C3C47F000DAA429E /* OnboardingKit.swift */; };
+		6083A72968C328BC5775654F /* WorkoutSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AE9D05D0912DB4189AFD5E4 /* WorkoutSession.swift */; };
 		6285284F3B491AAEADB81146 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB08516F54AE20554C3866AC /* PaywallView.swift */; };
 		856FEA3A699F2C78AF9132E9 /* AscendDesign.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73227EA034D1C11A87DC5D45 /* AscendDesign.swift */; };
 		865634CD555EB08288C8EF89 /* PoseDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C852A0DA390B8D66FDFBFCA /* PoseDetector.swift */; };
@@ -72,6 +73,7 @@
 		70535B00D1A98379EBC8A5C7 /* AudioManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioManager.swift; sourceTree = "<group>"; };
 		73227EA034D1C11A87DC5D45 /* AscendDesign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AscendDesign.swift; sourceTree = "<group>"; };
 		78F85A6E454B0DF9E7D13E82 /* SectorMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectorMapView.swift; sourceTree = "<group>"; };
+		7AE9D05D0912DB4189AFD5E4 /* WorkoutSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSession.swift; sourceTree = "<group>"; };
 		7AF60AC40DCDA7D01D3235FB /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		7FC3BBAE73F24ED98D1752A3 /* AscendFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AscendFlowView.swift; sourceTree = "<group>"; };
 		8A0675F87815F10AEFF32065 /* WorkoutHUDView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutHUDView.swift; sourceTree = "<group>"; };
@@ -114,6 +116,7 @@
 				288B2737A372F6B9AB57A611 /* CampaignContent.swift */,
 				5ED1A8BB38F9D52AF0E619A1 /* GameState.swift */,
 				51A3BDCEAD2F4BF3C7716173 /* ProfileStore.swift */,
+				7AE9D05D0912DB4189AFD5E4 /* WorkoutSession.swift */,
 			);
 			path = Game;
 			sourceTree = "<group>";
@@ -363,6 +366,7 @@
 				48A42A1BF4A9A8B1311AB33E /* WallProgressView.swift in Sources */,
 				B9CC970347FCEB28F912F3DD /* WorkoutAvatar.swift in Sources */,
 				B29317A4D0145B49F8CDB5EF /* WorkoutHUDView.swift in Sources */,
+				6083A72968C328BC5775654F /* WorkoutSession.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

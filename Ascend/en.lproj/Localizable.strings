@@ -177,6 +177,9 @@
 /* Workout HUD */
 "SECTOR %lld · DÍA %@" = "SECTOR %lld · DAY %@";
 "1 SENTADILLA = 1 PIEDRA" = "1 SQUAT = 1 STONE";
+"DESCANSO" = "REST";
+"SIGUIENTE · SET %lld/%lld · %lld REPS" = "NEXT · SET %lld/%lld · %lld REPS";
+"SALTAR ▶" = "SKIP ▶";
 "EN CUADRO" = "IN FRAME";
 "¡BAJA!" = "DOWN!";
 "MÁS ABAJO" = "LOWER";

@@ -9,8 +9,10 @@
         "intro": ["la brecha norte se abre otra vez.", "afianza el muro antes de que caiga la noche."],
         "outro": ["el muro aguanta. por hoy.", "tres supervivientes vuelven a Refugio."]
       },
-      "movements": [{ "exercise": "squat", "targetReps": 15, "restSeconds": 0,
-        "reskin": { "verb": "AFIANZA EL MURO", "meterStyle": "wall", "sfx": "clank" } }],
+      "movements": [
+        { "exercise": "squat", "targetReps": 12, "restSeconds": 25, "reskin": { "verb": "AFIANZA EL MURO", "meterStyle": "wall", "sfx": "clank" } },
+        { "exercise": "squat", "targetReps": 10, "restSeconds": 0, "reskin": { "verb": "REFUERZA LA BASE", "meterStyle": "wall", "sfx": "clank" } }
+      ],
       "starThresholds": { "form": 0.7, "noStop": true }
     },
     {
@@ -19,8 +21,10 @@
         "intro": ["los pilares del este están flojos.", "refuérzalos, piedra por piedra."],
         "outro": ["el este resiste.", "el óxido tendrá que buscar otra grieta."]
       },
-      "movements": [{ "exercise": "squat", "targetReps": 18, "restSeconds": 0,
-        "reskin": { "verb": "REFUERZA LOS PILARES", "meterStyle": "wall", "sfx": "clank" } }],
+      "movements": [
+        { "exercise": "squat", "targetReps": 12, "restSeconds": 25, "reskin": { "verb": "REFUERZA LOS PILARES", "meterStyle": "wall", "sfx": "clank" } },
+        { "exercise": "squat", "targetReps": 12, "restSeconds": 0, "reskin": { "verb": "SELLA LAS GRIETAS", "meterStyle": "wall", "sfx": "clank" } }
+      ],
       "starThresholds": { "form": 0.72, "noStop": true }
     },
     {
@@ -29,8 +33,11 @@
         "intro": ["cayó una torre de vigilancia.", "levántala de nuevo con tu propio peso."],
         "outro": ["la torre vuelve a ver el horizonte.", "cinco supervivientes más."]
       },
-      "movements": [{ "exercise": "squat", "targetReps": 20, "restSeconds": 0,
-        "reskin": { "verb": "LEVANTA LA TORRE", "meterStyle": "wall", "sfx": "clank" } }],
+      "movements": [
+        { "exercise": "squat", "targetReps": 14, "restSeconds": 25, "reskin": { "verb": "LEVANTA LA TORRE", "meterStyle": "wall", "sfx": "clank" } },
+        { "exercise": "squat", "targetReps": 12, "restSeconds": 25, "reskin": { "verb": "APUNTALA", "meterStyle": "wall", "sfx": "clank" } },
+        { "exercise": "squat", "targetReps": 10, "restSeconds": 0, "reskin": { "verb": "REMATA", "meterStyle": "wall", "sfx": "clank" } }
+      ],
       "starThresholds": { "form": 0.74, "noStop": true }
     },
     {
@@ -39,8 +46,11 @@
         "intro": ["el muro sur volvió a agrietarse anoche.", "cada sentadilla afianza una piedra. los supervivientes cuentan contigo."],
         "outro": ["el sur está sellado.", "esta noche se duerme sin miedo."]
       },
-      "movements": [{ "exercise": "squat", "targetReps": 24, "restSeconds": 0,
-        "reskin": { "verb": "AFIANZA EL MURO", "meterStyle": "wall", "sfx": "clank" } }],
+      "movements": [
+        { "exercise": "squat", "targetReps": 15, "restSeconds": 25, "reskin": { "verb": "AFIANZA EL MURO", "meterStyle": "wall", "sfx": "clank" } },
+        { "exercise": "squat", "targetReps": 12, "restSeconds": 25, "reskin": { "verb": "REFUERZA", "meterStyle": "wall", "sfx": "clank" } },
+        { "exercise": "squat", "targetReps": 10, "restSeconds": 0, "reskin": { "verb": "SELLA EL SUR", "meterStyle": "wall", "sfx": "clank" } }
+      ],
       "starThresholds": { "form": 0.76, "noStop": true }
     },
     {
@@ -49,8 +59,11 @@
         "intro": ["hay que cavar la zanja perimetral.", "baja firme, sube fuerte."],
         "outro": ["la zanja rodea Refugio.", "los Saqueadores lo pensarán dos veces."]
       },
-      "movements": [{ "exercise": "squat", "targetReps": 26, "restSeconds": 0,
-        "reskin": { "verb": "CAVA LA ZANJA", "meterStyle": "wall", "sfx": "clank" } }],
+      "movements": [
+        { "exercise": "squat", "targetReps": 15, "restSeconds": 25, "reskin": { "verb": "CAVA LA ZANJA", "meterStyle": "wall", "sfx": "clank" } },
+        { "exercise": "squat", "targetReps": 14, "restSeconds": 25, "reskin": { "verb": "AMONTONA TIERRA", "meterStyle": "wall", "sfx": "clank" } },
+        { "exercise": "squat", "targetReps": 12, "restSeconds": 0, "reskin": { "verb": "COMPACTA", "meterStyle": "wall", "sfx": "clank" } }
+      ],
       "starThresholds": { "form": 0.76, "noStop": true }
     },
     {
@@ -59,8 +72,11 @@
         "intro": ["la puerta principal está trabada.", "afiánzala con vigas y sudor."],
         "outro": ["la puerta cierra con un golpe seco.", "buen trabajo, superviviente."]
       },
-      "movements": [{ "exercise": "squat", "targetReps": 30, "restSeconds": 0,
-        "reskin": { "verb": "TRABA LA PUERTA", "meterStyle": "wall", "sfx": "clank" } }],
+      "movements": [
+        { "exercise": "squat", "targetReps": 16, "restSeconds": 25, "reskin": { "verb": "TRABA LA PUERTA", "meterStyle": "wall", "sfx": "clank" } },
+        { "exercise": "squat", "targetReps": 14, "restSeconds": 25, "reskin": { "verb": "CLAVA LAS VIGAS", "meterStyle": "wall", "sfx": "clank" } },
+        { "exercise": "squat", "targetReps": 12, "restSeconds": 0, "reskin": { "verb": "ASEGURA", "meterStyle": "wall", "sfx": "clank" } }
+      ],
       "starThresholds": { "form": 0.78, "noStop": true }
     },
     {
@@ -69,8 +85,11 @@
         "intro": ["se acerca una tormenta de óxido.", "sube el parapeto antes de que llegue."],
         "outro": ["el parapeto aguanta la tormenta.", "Refugio respira."]
       },
-      "movements": [{ "exercise": "squat", "targetReps": 32, "restSeconds": 0,
-        "reskin": { "verb": "SUBE EL PARAPETO", "meterStyle": "wall", "sfx": "clank" } }],
+      "movements": [
+        { "exercise": "squat", "targetReps": 16, "restSeconds": 25, "reskin": { "verb": "SUBE EL PARAPETO", "meterStyle": "wall", "sfx": "clank" } },
+        { "exercise": "squat", "targetReps": 15, "restSeconds": 25, "reskin": { "verb": "REFUERZA", "meterStyle": "wall", "sfx": "clank" } },
+        { "exercise": "squat", "targetReps": 13, "restSeconds": 0, "reskin": { "verb": "CORONA EL MURO", "meterStyle": "wall", "sfx": "clank" } }
+      ],
       "starThresholds": { "form": 0.8, "noStop": true }
     },
     {
@@ -79,8 +98,11 @@
         "intro": ["último tramo antes del portón sur.", "refuerza cada piedra, viene lo difícil."],
         "outro": ["el muro está completo.", "solo queda una cosa: ellos."]
       },
-      "movements": [{ "exercise": "squat", "targetReps": 35, "restSeconds": 0,
-        "reskin": { "verb": "REFUERZA EL MURO", "meterStyle": "wall", "sfx": "clank" } }],
+      "movements": [
+        { "exercise": "squat", "targetReps": 18, "restSeconds": 25, "reskin": { "verb": "ÚLTIMO TRAMO", "meterStyle": "wall", "sfx": "clank" } },
+        { "exercise": "squat", "targetReps": 15, "restSeconds": 25, "reskin": { "verb": "REFUERZA CADA PIEDRA", "meterStyle": "wall", "sfx": "clank" } },
+        { "exercise": "squat", "targetReps": 12, "restSeconds": 0, "reskin": { "verb": "PREPÁRATE", "meterStyle": "wall", "sfx": "clank" } }
+      ],
       "starThresholds": { "form": 0.8, "noStop": true }
     },
     {
@@ -90,8 +112,12 @@
         "outro": ["rechazados. el Sector 1 es nuestro.", "doce supervivientes vuelven a casa."],
         "bossName": "SAQUEADORES DEL YERMO"
       },
-      "movements": [{ "exercise": "squat", "targetReps": 40, "restSeconds": 0,
-        "reskin": { "verb": "AGUANTA EL PORTÓN", "meterStyle": "wall", "sfx": "clank" } }],
+      "movements": [
+        { "exercise": "squat", "targetReps": 15, "restSeconds": 20, "reskin": { "verb": "AGUANTA EL PORTÓN", "meterStyle": "wall", "sfx": "clank" } },
+        { "exercise": "squat", "targetReps": 15, "restSeconds": 20, "reskin": { "verb": "NO CEDAS", "meterStyle": "wall", "sfx": "clank" } },
+        { "exercise": "squat", "targetReps": 15, "restSeconds": 20, "reskin": { "verb": "RESISTE", "meterStyle": "wall", "sfx": "clank" } },
+        { "exercise": "squat", "targetReps": 10, "restSeconds": 0, "reskin": { "verb": "ÚLTIMO EMPUJE", "meterStyle": "wall", "sfx": "clank" } }
+      ],
       "starThresholds": { "form": 0.82, "noStop": true }
     }
   ]

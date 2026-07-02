@@ -38,6 +38,11 @@ final class GameState: ObservableObject {
     var todayVerb: String { todayMovement?.reskin.verb ?? "AFIANZA EL MURO" }
     var todayExercise: String { Self.label(for: todayMovement?.exercise) }
     var todayTarget: Int { max(1, todayNode.target) }
+
+    // Circuit (multi-set) helpers
+    var todayMovements: [MovementDef] { todayNode.movements }
+    var todaySetCount: Int { max(1, todayMovements.count) }
+    var todayTotalReps: Int { todayMovements.reduce(0) { $0 + max(0, $1.targetReps ?? $1.holdSeconds ?? 0) } }
     var todayStory: StoryDef { todayNode.story }
     var todayIsBoss: Bool { todayNode.bossFlag }
 

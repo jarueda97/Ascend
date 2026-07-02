@@ -27,11 +27,20 @@ struct LevelBriefingView: View {
                 }
                 .padding(.horizontal, 20).padding(.top, 18)
 
-                // Challenge card
-                VStack(alignment: .leading, spacing: 0) {
-                    Text("RETO DE HOY:").font(.system(size: 10, design: .monospaced))
-                        .tracking(3).foregroundStyle(AscendColor.textLow).padding(.bottom, 14)
-                    challengeLine(String(format: "%03d", game.todayTarget), game.todayExercise)
+                // Challenge card — the day's circuit
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack {
+                        Text("RETO DE HOY:").font(.system(size: 10, design: .monospaced))
+                            .tracking(3).foregroundStyle(AscendColor.textLow)
+                        Spacer()
+                        Text("\(game.todaySetCount) SETS · \(game.todayTotalReps) REPS")
+                            .font(.system(size: 10, weight: .bold, design: .monospaced))
+                            .tracking(1).foregroundStyle(AscendColor.amber)
+                    }
+                    ForEach(Array(game.todayMovements.enumerated()), id: \.offset) { i, m in
+                        challengeLine(String(format: "%02d", m.targetReps ?? m.holdSeconds ?? 0),
+                                      GameState.label(for: m.exercise), set: i + 1)
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(20)
@@ -84,17 +93,19 @@ struct LevelBriefingView: View {
         }
     }
 
-    private func challengeLine(_ num: String, _ label: String) -> some View {
+    private func challengeLine(_ num: String, _ label: String, set: Int) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
-            Text(num).font(.system(size: 46, weight: .bold, design: .monospaced))
+            Text("\(set)").font(.system(size: 12, weight: .bold, design: .monospaced))
+                .foregroundStyle(AscendColor.textLow).frame(width: 14)
+            Text(num).font(.system(size: 34, weight: .bold, design: .monospaced))
                 .foregroundStyle(AscendColor.green)
-                .shadow(color: AscendColor.green.opacity(0.8), radius: 12)
-            Text(label).font(.system(size: 16, weight: .bold, design: .monospaced))
-                .tracking(3).foregroundStyle(AscendColor.textHi)
+                .shadow(color: AscendColor.green.opacity(0.8), radius: 10)
+            Text(label).font(.system(size: 14, weight: .bold, design: .monospaced))
+                .tracking(2).foregroundStyle(AscendColor.textHi)
         }
     }
 
-    private func starThreshold(_ stars: String, _ text: String) -> some View {
+    private func starThreshold(_ stars: String, _ text: LocalizedStringKey) -> some View {
         HStack(spacing: 12) {
             Text(stars).font(.system(size: 14)).foregroundStyle(AscendColor.amber)
                 .frame(width: 64, alignment: .leading)

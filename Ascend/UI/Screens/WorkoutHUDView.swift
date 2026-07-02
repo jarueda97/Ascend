@@ -1,8 +1,8 @@
 import SwiftUI
 import UIKit
 
-/// 04 · Live workout HUD with the story build-meter. Reuses the P0 camera +
-/// squat-counter engine; each detected rep advances the "build" (1 rep = 1 stone).
+/// 04 · Live workout HUD. Runs the day as a CIRCUIT of sets via WorkoutSession:
+/// exercise → rest → next set → … → done. The wall builds across the whole day.
 struct WorkoutHUDView: View {
     @ObservedObject var game: GameState
     var demo: Bool = false
@@ -11,6 +11,9 @@ struct WorkoutHUDView: View {
     @StateObject private var counter = SquatCounter()
     @StateObject private var presenter = PosePresenter()
     @StateObject private var camera: CameraCoordinator
+    @StateObject private var session: WorkoutSession
+
+    private let restTick = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     init(game: GameState, demo: Bool = false, onFinish: @escaping (_ reps: Int) -> Void = { _ in }) {
         self.game = game
@@ -21,6 +24,7 @@ struct WorkoutHUDView: View {
         _counter = StateObject(wrappedValue: counter)
         _presenter = StateObject(wrappedValue: presenter)
         _camera = StateObject(wrappedValue: CameraCoordinator(counter: counter, presenter: presenter))
+        _session = StateObject(wrappedValue: WorkoutSession(movements: game.todayNode.movements))
     }
 
     private var effectiveDemo: Bool {
@@ -52,12 +56,19 @@ struct WorkoutHUDView: View {
             if effectiveDemo { counter.debugSeed(reps: 7, feedback: .bottom, angle: 96); return }
             await camera.requestAccessAndConfigure(); camera.start()
         }
+        .onReceive(restTick) { _ in if session.phase == .rest { session.tickRest() } }
         .onChange(of: counter.reps) { old, new in
-            if new > old {
-                AudioManager.shared.sfx("rep", orElse: "impact", volume: 0.9, pitchVary: 0.94...1.06)  // stone placed
-                UIImpactFeedbackGenerator(style: .rigid).impactOccurred(intensity: 1.0)  // punch
+            guard session.phase == .exercise, new > old else { return }
+            AudioManager.shared.sfx("rep", orElse: "impact", volume: 0.9, pitchVary: 0.94...1.06)
+            UIImpactFeedbackGenerator(style: .rigid).impactOccurred(intensity: 1.0)
+            if session.onReps(new) {            // this set is done
+                counter.reset()
+                if session.phase == .done {
+                    AudioManager.shared.sfx("clear")
+                    camera.stop()
+                    onFinish(session.dayTotal)
+                }
             }
-            if new >= game.todayTarget { camera.stop(); onFinish(new) }
         }
         .onDisappear {
             if !effectiveDemo { camera.stop() }
@@ -68,79 +79,124 @@ struct WorkoutHUDView: View {
     private var hud: some View {
         VStack(spacing: 0) {
             FakeStatusBar()
-
-            // top row
-            HStack {
-                HStack(spacing: 8) {
-                    RoundedRectangle(cornerRadius: 2).fill(AscendColor.red).frame(width: 8, height: 8)
-                        .modifier(BlinkREC())
-                    Text("SECTOR \(game.sectorIndex) · DÍA \(String(format: "%02d", game.currentDay))")
-                        .font(.system(size: 11, weight: .bold, design: .monospaced)).tracking(2)
-                        .foregroundStyle(AscendColor.textHi)
-                }
-                .padding(.horizontal, 10).padding(.vertical, 7)
-                .background(RoundedRectangle(cornerRadius: 8).fill(AscendColor.panelDeep))
-                .overlay(RoundedRectangle(cornerRadius: 8).stroke(AscendColor.border, lineWidth: 2))
-                .compositingGroup().ascendHardShadow(offset: 3)
-
-                Spacer()
-
-                Text("01:23").font(.system(size: 13, weight: .bold, design: .monospaced))
-                    .foregroundStyle(AscendColor.amber)
-                    .padding(.horizontal, 10).padding(.vertical, 7)
-                    .background(RoundedRectangle(cornerRadius: 8).fill(AscendColor.panelDeep))
-                    .overlay(RoundedRectangle(cornerRadius: 8).stroke(AscendColor.border, lineWidth: 2))
-                    .compositingGroup().ascendHardShadow(offset: 3)
-            }
-            .padding(.horizontal, 16).padding(.top, 10)
-
+            topBar
             HStack { Spacer(); CrestChip(klass: game.klass) }
                 .padding(.horizontal, 16).padding(.top, 12)
 
             Spacer()
 
-            // build meter
             VStack(spacing: 0) {
                 WorkoutAvatar(klass: game.klass, feedback: counter.feedback,
                               lastRepAt: counter.lastRepAt, size: 96)
                     .padding(.bottom, 14)
-                Text(game.todayVerb)
-                    .font(.system(size: 17, weight: .bold, design: .monospaced)).tracking(5)
-                    .foregroundStyle(AscendColor.green)
-                    .shadow(color: AscendColor.green.opacity(0.8), radius: 14)
-                WallProgressView(reps: counter.reps, target: game.todayTarget, accent: game.klass.accent)
-                    .frame(maxWidth: 230)
-                    .padding(.top, 16)
-                (Text(String(format: "%03d", counter.reps)).foregroundColor(AscendColor.textHi)
-                    + Text(" / \(String(format: "%03d", game.todayTarget))").foregroundColor(AscendColor.textFaint))
-                    .font(.system(size: 26, weight: .bold, design: .monospaced))
-                    .padding(.top, 14)
-                Text("1 SENTADILLA = 1 PIEDRA")
-                    .font(.system(size: 10, design: .monospaced)).tracking(2)
-                    .foregroundStyle(AscendColor.textLow).padding(.top, 6)
+                if session.phase == .rest { restCard } else { exerciseCenter }
             }
             .padding(.horizontal, 16)
 
             Spacer()
 
-            CoachBanner(text: LocalizedStringKey(cueText), bg: cueColor)
-                .padding(.horizontal, 16).padding(.bottom, 12)
-
-            // debug readout
-            HStack {
-                Text(counter.smoothedAngle.map { String(format: "rodilla:%03.0f°", $0) } ?? "rodilla:—")
-                Spacer()
-                Text("estado:\(stateLabel)")
-                Spacer()
-                Text("conf:0.93")
+            if session.phase == .exercise {
+                CoachBanner(text: LocalizedStringKey(cueText), bg: cueColor)
+                    .padding(.horizontal, 16).padding(.bottom, 12)
             }
-            .font(.system(size: 10, design: .monospaced)).tracking(1)
-            .foregroundStyle(AscendColor.cyan)
-            .padding(.horizontal, 12).padding(.vertical, 9)
+            debugReadout
+        }
+    }
+
+    private var topBar: some View {
+        HStack {
+            HStack(spacing: 8) {
+                RoundedRectangle(cornerRadius: 2).fill(AscendColor.red).frame(width: 8, height: 8)
+                    .modifier(BlinkREC())
+                Text("SECTOR \(game.sectorIndex) · DÍA \(String(format: "%02d", game.currentDay))")
+                    .font(.system(size: 11, weight: .bold, design: .monospaced)).tracking(2)
+                    .foregroundStyle(AscendColor.textHi)
+            }
+            .padding(.horizontal, 10).padding(.vertical, 7)
             .background(RoundedRectangle(cornerRadius: 8).fill(AscendColor.panelDeep))
             .overlay(RoundedRectangle(cornerRadius: 8).stroke(AscendColor.border, lineWidth: 2))
-            .padding(.horizontal, 16).padding(.bottom, 34)
+            .compositingGroup().ascendHardShadow(offset: 3)
+
+            Spacer()
+
+            // set counter
+            Text("SET \(session.setNumber)/\(session.setCount)")
+                .font(.system(size: 12, weight: .bold, design: .monospaced)).tracking(1)
+                .foregroundStyle(AscendColor.green)
+                .padding(.horizontal, 10).padding(.vertical, 7)
+                .background(RoundedRectangle(cornerRadius: 8).fill(AscendColor.panelDeep))
+                .overlay(RoundedRectangle(cornerRadius: 8).stroke(AscendColor.border, lineWidth: 2))
+                .compositingGroup().ascendHardShadow(offset: 3)
         }
+        .padding(.horizontal, 16).padding(.top, 10)
+    }
+
+    private var exerciseCenter: some View {
+        VStack(spacing: 0) {
+            Text(LocalizedStringKey(session.currentVerb))
+                .font(.system(size: 17, weight: .bold, design: .monospaced)).tracking(5)
+                .foregroundStyle(AscendColor.green)
+                .shadow(color: AscendColor.green.opacity(0.8), radius: 14)
+                .multilineTextAlignment(.center)
+            WallProgressView(reps: session.dayProgress(currentSetReps: counter.reps),
+                             target: session.dayTotal, accent: game.klass.accent)
+                .frame(maxWidth: 230).padding(.top, 16)
+            (Text(String(format: "%03d", counter.reps)).foregroundColor(AscendColor.textHi)
+                + Text(" / \(String(format: "%03d", session.currentTarget))").foregroundColor(AscendColor.textFaint))
+                .font(.system(size: 26, weight: .bold, design: .monospaced))
+                .padding(.top, 14)
+            Text("1 SENTADILLA = 1 PIEDRA")
+                .font(.system(size: 10, design: .monospaced)).tracking(2)
+                .foregroundStyle(AscendColor.textLow).padding(.top, 6)
+        }
+    }
+
+    private var restCard: some View {
+        VStack(spacing: 10) {
+            Text("DESCANSO").font(.system(size: 14, design: .monospaced)).tracking(3)
+                .foregroundStyle(AscendColor.textMid)
+            Text("\(session.restRemaining)")
+                .font(.system(size: 56, weight: .black, design: .monospaced))
+                .foregroundStyle(AscendColor.amber)
+                .shadow(color: AscendColor.amber.opacity(0.7), radius: 12)
+                .contentTransition(.numericText())
+            Text("SIGUIENTE · SET \(min(session.setNumber + 1, session.setCount))/\(session.setCount) · \(nextTarget) REPS")
+                .font(.system(size: 11, weight: .bold, design: .monospaced)).tracking(1)
+                .foregroundStyle(AscendColor.textHi)
+            Button { session.skipRest() } label: {
+                Text("SALTAR ▶").font(.system(size: 13, weight: .bold, design: .monospaced)).tracking(2)
+                    .foregroundStyle(AscendColor.green)
+                    .padding(.horizontal, 18).padding(.vertical, 10)
+                    .overlay(RoundedRectangle(cornerRadius: 8).stroke(AscendColor.green, lineWidth: 2))
+            }.buttonStyle(.plain).padding(.top, 4)
+        }
+        .frame(maxWidth: 260)
+        .padding(22)
+        .background(RoundedRectangle(cornerRadius: 12).fill(AscendColor.panelDeep.opacity(0.9)))
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(AscendColor.amber, lineWidth: 2))
+        .compositingGroup().ascendHardShadow(offset: 6)
+    }
+
+    private var debugReadout: some View {
+        HStack {
+            Text(counter.smoothedAngle.map { String(format: "rodilla:%03.0f°", $0) } ?? "rodilla:—")
+            Spacer()
+            Text("estado:\(stateLabel)")
+            Spacer()
+            Text("conf:0.93")
+        }
+        .font(.system(size: 10, design: .monospaced)).tracking(1)
+        .foregroundStyle(AscendColor.cyan)
+        .padding(.horizontal, 12).padding(.vertical, 9)
+        .background(RoundedRectangle(cornerRadius: 8).fill(AscendColor.panelDeep))
+        .overlay(RoundedRectangle(cornerRadius: 8).stroke(AscendColor.border, lineWidth: 2))
+        .padding(.horizontal, 16).padding(.bottom, 20)
+    }
+
+    private var nextTarget: Int {
+        let m = session.movements
+        let i = min(session.setNumber, m.count - 1)   // setNumber is 1-based == next index
+        return m[i].targetReps ?? m[i].holdSeconds ?? 0
     }
 
     // MARK: derived
