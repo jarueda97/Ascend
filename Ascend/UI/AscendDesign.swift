@@ -15,6 +15,66 @@ enum AscendColor {
     static let amber     = Color(red: 1.0,   green: 0.773, blue: 0.231)   // #FFC53B
     static let red       = Color(red: 1.0,   green: 0.231, blue: 0.231)   // #FF3B3B
     static let cyan      = Color(red: 0.298, green: 0.851, blue: 1.0)     // #4CD9FF
+
+    // Surfaces & neutrals (from the El Rebrote handoff mockup)
+    static let screen    = Color(red: 0.067, green: 0.067, blue: 0.086)   // #111116 screen bg
+    static let panel     = Color(red: 0.086, green: 0.086, blue: 0.106)   // #16161B card
+    static let panelDeep = Color(red: 0.063, green: 0.063, blue: 0.078)   // #101014 inner panel
+    static let slot      = Color(red: 0.082, green: 0.082, blue: 0.102)   // #15151A empty slot/locked
+    static let border    = Color(red: 0.149, green: 0.149, blue: 0.180)   // #26262E hairline border
+    static let textHi    = Color(red: 0.929, green: 0.929, blue: 0.949)   // #EDEDF2
+    static let textMid   = Color(red: 0.604, green: 0.604, blue: 0.647)   // #9A9AA5
+    static let textLow   = Color(red: 0.416, green: 0.416, blue: 0.459)   // #6A6A75
+    static let textFaint = Color(red: 0.290, green: 0.290, blue: 0.333)   // #4A4A55
+    static let cardSelBg = Color(red: 0.059, green: 0.102, blue: 0.075)   // #0F1A13 selected class card
+}
+
+// MARK: - Class crest glyphs (also used on HUD/map)
+
+enum AscendClass: String, CaseIterable, Identifiable {
+    case bastion, demoledor, mensajero, ingeniero
+    var id: String { rawValue }
+
+    var name: String {
+        switch self {
+        case .bastion:   return "BASTIÓN"
+        case .demoledor: return "DEMOLEDOR"
+        case .mensajero: return "MENSAJERO"
+        case .ingeniero: return "INGENIERO"
+        }
+    }
+    var role: String {
+        switch self {
+        case .bastion:   return "FUERZA · PIERNAS"
+        case .demoledor: return "POTENCIA · EMPUJE"
+        case .mensajero: return "CARDIO"
+        case .ingeniero: return "CORE · HOLDS"
+        }
+    }
+    var phrase: String {
+        switch self {
+        case .bastion:   return "\"el muro que no cae\""
+        case .demoledor: return "\"rompe concreto a mano limpia\""
+        case .mensajero: return "\"nunca deja de correr\""
+        case .ingeniero: return "\"mantiene las luces encendidas\""
+        }
+    }
+    var perk: String {
+        switch self {
+        case .bastion:   return "AGUANTE"
+        case .demoledor: return "COMBO"
+        case .mensajero: return "RACHA"
+        case .ingeniero: return "PRECISIÓN"
+        }
+    }
+    var crest: String {
+        switch self {
+        case .bastion:   return "▦"
+        case .demoledor: return "▲"
+        case .mensajero: return "»"
+        case .ingeniero: return "◈"
+        }
+    }
 }
 
 // MARK: - Hard offset shadow (no blur — the brutalist signature)
