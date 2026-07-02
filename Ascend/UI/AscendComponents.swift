@@ -6,17 +6,11 @@ import SwiftUI
 
 // MARK: - Status-bar row (09:41 · LTE)
 
+/// Small top breather below the *real* iOS status bar. (Formerly a faux status
+/// bar with clock/signal — removed; the device already renders those.)
 struct FakeStatusBar: View {
     var body: some View {
-        HStack {
-            Text("09:41")
-            Spacer()
-            Text("LTE ▮▮▮")
-        }
-        .font(.system(size: 12, design: .monospaced))
-        .foregroundStyle(AscendColor.textFaint)
-        .frame(height: 44)
-        .padding(.horizontal, 18)
+        Color.clear.frame(height: 6)
     }
 }
 
@@ -199,25 +193,19 @@ struct AscendTabBar: View {
     var activeIndex: Int = 0
 
     var body: some View {
-        VStack(spacing: 0) {
-            HStack(spacing: 0) {
-                ForEach(Array(tabs.enumerated()), id: \.offset) { idx, t in
-                    Text(LocalizedStringKey(t))
-                        .font(.system(size: 11, weight: idx == activeIndex ? .bold : .regular, design: .monospaced))
-                        .tracking(2)
-                        .foregroundStyle(idx == activeIndex ? AscendColor.green : AscendColor.textLow)
-                        .frame(maxWidth: .infinity)
-                }
+        // Tab labels only — the real iOS home indicator sits in the bottom safe
+        // area below this, so no faux indicator bar.
+        HStack(spacing: 0) {
+            ForEach(Array(tabs.enumerated()), id: \.offset) { idx, t in
+                Text(LocalizedStringKey(t))
+                    .font(.system(size: 11, weight: idx == activeIndex ? .bold : .regular, design: .monospaced))
+                    .tracking(2)
+                    .foregroundStyle(idx == activeIndex ? AscendColor.green : AscendColor.textLow)
+                    .frame(maxWidth: .infinity)
             }
-            .padding(.top, 12).padding(.bottom, 6)
-            .overlay(Rectangle().fill(AscendColor.border).frame(height: 2), alignment: .top)
-            .background(AscendColor.panelDeep)
-
-            ZStack {
-                AscendColor.panelDeep
-                Capsule().fill(AscendColor.border).frame(width: 120, height: 4)
-            }
-            .frame(height: 22)
         }
+        .padding(.top, 12).padding(.bottom, 10)
+        .overlay(Rectangle().fill(AscendColor.border).frame(height: 2), alignment: .top)
+        .background(AscendColor.panelDeep)
     }
 }
