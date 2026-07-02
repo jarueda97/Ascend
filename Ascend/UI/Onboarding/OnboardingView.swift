@@ -172,10 +172,10 @@ struct OnboardingView: View {
         let sel = c == klass
         return Button { klass = c } label: {
             HStack(spacing: 14) {
-                Text(c.crest).font(.system(size: 26)).foregroundStyle(sel ? AscendColor.green : AscendColor.textHi)
+                ClassEmblem(klass: c, size: 28, glow: sel)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(c.name).font(.system(size: 15, weight: .bold, design: .monospaced)).tracking(1)
-                        .foregroundStyle(sel ? AscendColor.green : AscendColor.textHi)
+                        .foregroundStyle(sel ? c.accent : AscendColor.textHi)
                     Text(c.role).font(.system(size: 9, design: .monospaced)).tracking(1).foregroundStyle(AscendColor.textLow)
                 }
                 Spacer()
@@ -186,7 +186,7 @@ struct OnboardingView: View {
             }
             .padding(.horizontal, 16).padding(.vertical, 15)
             .background(RoundedRectangle(cornerRadius: 10).fill(sel ? AscendColor.cardSelBg : AscendColor.panel))
-            .overlay(RoundedRectangle(cornerRadius: 10).stroke(sel ? AscendColor.green : AscendColor.border, lineWidth: sel ? 3 : 2))
+            .overlay(RoundedRectangle(cornerRadius: 10).stroke(sel ? c.accent : AscendColor.border, lineWidth: sel ? 3 : 2))
         }.buttonStyle(.plain)
     }
 
@@ -388,7 +388,7 @@ struct OnboardingView: View {
         }) {
             VStack(alignment: .leading, spacing: 18) {
                 OBHeadline(eyebrow: "TODO LISTO", title: "TU CAMPAÑA\nESTÁ LISTA", subtitle: "Sector 1 · El Muro te espera.")
-                summaryRow("CLASE", "\(klass.crest)  \(klass.name)")
+                summaryRow("CLASE", klass.name)
                 summaryRow("OBJETIVO", goals.first { $0.id == goal }?.label.uppercased() ?? "—")
                 summaryRow("RITMO", days != nil ? "\(days!) DÍAS / SEMANA" : "—")
                 summaryRow("PRIMER RETO", "AFIANZA EL MURO · 15 REPS")

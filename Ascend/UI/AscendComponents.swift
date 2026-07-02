@@ -81,7 +81,7 @@ struct CrestChip: View {
     let klass: AscendClass
     var body: some View {
         HStack(spacing: 7) {
-            Text(klass.crest).font(.system(size: 13)).foregroundStyle(AscendColor.green)
+            ClassEmblem(klass: klass, size: 15)
             Text(klass.name).font(.system(size: 9, weight: .bold, design: .monospaced))
                 .tracking(1).foregroundStyle(AscendColor.textLow)
         }

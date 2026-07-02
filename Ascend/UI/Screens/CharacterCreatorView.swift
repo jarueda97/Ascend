@@ -56,25 +56,23 @@ struct CharacterCreatorView: View {
                     .ascendHardShadow(offset: 4)
                     .offset(y: 8)
                 // visor
-                Rectangle().fill(AscendColor.green)
+                Rectangle().fill(klass.accent)
                     .frame(width: 44, height: 12)
-                    .shadow(color: AscendColor.green.opacity(0.9), radius: 6)
+                    .shadow(color: klass.accent.opacity(0.9), radius: 6)
                     .offset(y: 2)
                 // crest helmet
-                Text(klass.crest)
-                    .font(.system(size: 13, weight: .bold, design: .monospaced))
-                    .foregroundStyle(AscendColor.green)
+                ClassEmblem(klass: klass, size: 16)
                     .frame(width: 28, height: 20)
                     .background(RoundedRectangle(cornerRadius: 4).fill(Color(red: 0.063, green: 0.063, blue: 0.078)))
-                    .overlay(RoundedRectangle(cornerRadius: 4).stroke(AscendColor.green, lineWidth: 2))
+                    .overlay(RoundedRectangle(cornerRadius: 4).stroke(klass.accent, lineWidth: 2))
                     .offset(y: -36)
             }
             .frame(width: 96, height: 110)
 
             Text(klass.name)
                 .font(.system(size: 15, weight: .bold, design: .monospaced))
-                .tracking(3).foregroundStyle(AscendColor.green)
-                .shadow(color: AscendColor.green.opacity(0.7), radius: 12)
+                .tracking(3).foregroundStyle(klass.accent)
+                .shadow(color: klass.accent.opacity(0.7), radius: 12)
         }
     }
 
@@ -86,10 +84,9 @@ struct CharacterCreatorView: View {
             klass = c
         } label: {
             VStack(alignment: .leading, spacing: 6) {
-                Text(c.crest).font(.system(size: 22))
-                    .foregroundStyle(sel ? AscendColor.green : AscendColor.textHi)
+                ClassEmblem(klass: c, size: 26, glow: sel)
                 Text(c.name).font(.system(size: 14, weight: .bold, design: .monospaced))
-                    .tracking(2).foregroundStyle(sel ? AscendColor.green : AscendColor.textHi)
+                    .tracking(2).foregroundStyle(sel ? c.accent : AscendColor.textHi)
                 Text(c.role).font(.system(size: 9, design: .monospaced))
                     .tracking(2).foregroundStyle(AscendColor.textLow)
                 Text(c.phrase).font(.system(size: 10, design: .monospaced))
@@ -106,9 +103,9 @@ struct CharacterCreatorView: View {
             .padding(.horizontal, 12).padding(.vertical, 14)
             .background(RoundedRectangle(cornerRadius: 10).fill(sel ? AscendColor.cardSelBg : AscendColor.panel))
             .overlay(RoundedRectangle(cornerRadius: 10)
-                .stroke(sel ? AscendColor.green : AscendColor.border, lineWidth: 2))
+                .stroke(sel ? c.accent : AscendColor.border, lineWidth: 2))
             .compositingGroup()
-            .shadow(color: sel ? AscendColor.green.opacity(0.3) : .black, radius: sel ? 26 : 0,
+            .shadow(color: sel ? c.accent.opacity(0.3) : .black, radius: sel ? 26 : 0,
                     x: sel ? 0 : 4, y: sel ? 0 : 4)
             .offset(x: sel ? 4 : 0, y: sel ? 4 : 0)
         }

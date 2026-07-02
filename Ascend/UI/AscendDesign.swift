@@ -15,6 +15,7 @@ enum AscendColor {
     static let amber     = Color(red: 1.0,   green: 0.773, blue: 0.231)   // #FFC53B
     static let red       = Color(red: 1.0,   green: 0.231, blue: 0.231)   // #FF3B3B
     static let cyan      = Color(red: 0.298, green: 0.851, blue: 1.0)     // #4CD9FF
+    static let violet    = Color(red: 0.725, green: 0.549, blue: 1.0)     // #B98CFF (Ingeniero accent)
 
     // Surfaces & neutrals (from the El Rebrote handoff mockup)
     static let screen    = Color(red: 0.067, green: 0.067, blue: 0.086)   // #111116 screen bg
@@ -73,6 +74,26 @@ enum AscendClass: String, CaseIterable, Identifiable, Codable {
         case .demoledor: return "▲"
         case .mensajero: return "»"
         case .ingeniero: return "◈"
+        }
+    }
+
+    /// Per-class secondary accent. Green stays the app primary; these tint the
+    /// emblem detail, avatar visor, and selection glow so the 4 read as distinct.
+    var accent: Color {
+        switch self {
+        case .bastion:   return AscendColor.green
+        case .demoledor: return AscendColor.amber
+        case .mensajero: return AscendColor.cyan
+        case .ingeniero: return AscendColor.violet
+        }
+    }
+
+    var tagline: String {
+        switch self {
+        case .bastion:   return "el muro no cae."
+        case .demoledor: return "a mano limpia."
+        case .mensajero: return "no me alcanzas."
+        case .ingeniero: return "todo bajo control."
         }
     }
 }
