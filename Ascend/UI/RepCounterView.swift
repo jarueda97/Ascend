@@ -2,14 +2,24 @@ import SwiftUI
 
 /// P0 spike screen: live camera + skeleton + a big, form-gated squat rep counter.
 /// This exists to answer one question — does rep detection feel reliable and fair
-/// enough to build a game on top of? Everything here is throwaway scaffolding for
-/// the real workout screen.
+/// enough to build a game on top of? Styled in the Ascend arcade-brutalist HUD so
+/// the spike already reads like the game it's going to become.
 struct RepCounterView: View {
     @StateObject private var counter = SquatCounter()
     @StateObject private var presenter = PosePresenter()
     @StateObject private var camera: CameraCoordinator
 
     @State private var showSkeleton = true
+
+    /// DEBUG screenshot mode: skip the (nonexistent-in-sim) camera and show the
+    /// HUD over a placeholder backdrop with a seeded rep count. `-demo-hud`.
+    private var demoMode: Bool {
+        #if DEBUG
+        return CommandLine.arguments.contains("-demo-hud")
+        #else
+        return false
+        #endif
+    }
 
     init() {
         let counter = SquatCounter()
@@ -21,22 +31,34 @@ struct RepCounterView: View {
 
     var body: some View {
         ZStack {
-            Color.black.ignoresSafeArea()
+            AscendColor.ink.ignoresSafeArea()
 
-            if camera.hasPermission && !camera.configurationFailed {
+            if demoMode {
+                demoBackdrop
+                Scanlines()
+            } else if camera.hasPermission && !camera.configurationFailed {
                 CameraView(session: camera.session).ignoresSafeArea()
                 if showSkeleton {
                     PoseOverlay(snapshot: presenter.snapshot, color: skeletonColor)
                         .ignoresSafeArea()
                 }
+                Scanlines()   // CRT flavor over the live feed
             } else {
                 permissionPlaceholder
             }
 
-            overlayHUD
+            if demoMode || (camera.hasPermission && !camera.configurationFailed) {
+                overlayHUD
+            }
         }
-        .task { await camera.requestAccessAndConfigure(); camera.start() }
-        .onDisappear { camera.stop() }
+        .task {
+            if demoMode {
+                counter.debugSeed(reps: 7, feedback: .bottom, angle: 96)
+                return
+            }
+            await camera.requestAccessAndConfigure(); camera.start()
+        }
+        .onDisappear { if !demoMode { camera.stop() } }
     }
 
     // MARK: HUD
@@ -54,17 +76,12 @@ struct RepCounterView: View {
 
     private var topBar: some View {
         HStack(alignment: .top) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("SENTADILLAS")
-                    .font(.caption).fontWeight(.semibold)
-                    .foregroundStyle(.white.opacity(0.7))
-                Text("\(counter.reps)")
-                    .font(.system(size: 88, weight: .heavy, design: .rounded))
-                    .foregroundStyle(.white)
-                    .contentTransition(.numericText())
-                    .scaleEffect(repPulse ? 1.15 : 1.0)
-                    .animation(.spring(response: 0.25, dampingFraction: 0.5), value: counter.reps)
+            VStack(alignment: .leading, spacing: 4) {
+                ArcadeLabel(text: "Sentadillas")
+                ArcadeScore(value: counter.reps, pulsing: repPulse)
             }
+            .ascendPanel(padding: 12)
+
             Spacer()
             debugBadge
         }
@@ -74,58 +91,79 @@ struct RepCounterView: View {
     private var debugBadge: some View {
         VStack(alignment: .trailing, spacing: 4) {
             Text(counter.smoothedAngle.map { String(format: "%.0f°", $0) } ?? "—°")
-                .font(.system(.title3, design: .monospaced)).bold()
-                .foregroundStyle(.white)
-            Text(stateLabel)
-                .font(.caption2).fontWeight(.medium)
-                .foregroundStyle(.white.opacity(0.8))
+                .font(.system(size: 20, weight: .heavy, design: .monospaced))
+                .foregroundStyle(AscendColor.green)
+            ArcadeLabel(text: stateLabel, size: 10)
         }
-        .padding(.horizontal, 12).padding(.vertical, 8)
-        .background(.black.opacity(0.45), in: RoundedRectangle(cornerRadius: 12))
+        .ascendPanel(tone: AscendColor.greenDim, corner: 8, border: 2, shadow: 3, padding: 10)
     }
 
     private var coachingCue: some View {
         Text(cueText)
-            .font(.title2).fontWeight(.bold)
-            .foregroundStyle(.white)
+            .font(.system(size: 20, weight: .heavy, design: .monospaced))
+            .tracking(0.5)
+            .textCase(.uppercase)
+            .foregroundStyle(AscendColor.ink)
             .padding(.horizontal, 20).padding(.vertical, 12)
-            .background(cueColor.opacity(0.85), in: Capsule())
-            .shadow(radius: 8)
+            .background(
+                RoundedRectangle(cornerRadius: 10, style: .continuous).fill(cueColor)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 10, style: .continuous).stroke(AscendColor.ink, lineWidth: 3)
+            )
+            .compositingGroup()
+            .ascendHardShadow(offset: 5)
             .animation(.easeInOut(duration: 0.2), value: counter.feedback)
     }
 
     private var bottomControls: some View {
-        HStack {
+        HStack(spacing: 12) {
             Button {
                 counter.reset()
             } label: {
                 Label("Reiniciar", systemImage: "arrow.counterclockwise")
-                    .font(.subheadline.weight(.semibold))
-                    .padding(.horizontal, 16).padding(.vertical, 10)
-                    .background(.white.opacity(0.15), in: Capsule())
-                    .foregroundStyle(.white)
             }
+            .buttonStyle(ArcadeButtonStyle(tone: .dark))
+
             Spacer()
-            Toggle(isOn: $showSkeleton) {
-                Image(systemName: "figure.walk")
+
+            Button {
+                showSkeleton.toggle()
+            } label: {
+                Label("Skeleton", systemImage: showSkeleton ? "figure.walk" : "figure.stand")
             }
-            .toggleStyle(.button)
-            .tint(.white.opacity(0.2))
-            .foregroundStyle(.white)
+            .buttonStyle(ArcadeButtonStyle(tone: showSkeleton ? .primary : .dark))
         }
     }
 
+    /// Stand-in for the camera feed in screenshot mode.
+    private var demoBackdrop: some View {
+        LinearGradient(colors: [Color(red: 0.03, green: 0.09, blue: 0.06),
+                                Color(red: 0.02, green: 0.04, blue: 0.03)],
+                       startPoint: .top, endPoint: .bottom)
+            .ignoresSafeArea()
+            .overlay(
+                Image(systemName: "figure.strengthtraining.functional")
+                    .font(.system(size: 220, weight: .black))
+                    .foregroundStyle(AscendColor.green.opacity(0.06))
+            )
+    }
+
     private var permissionPlaceholder: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: 18) {
             Image(systemName: "camera.metering.none")
-                .font(.system(size: 48)).foregroundStyle(.white.opacity(0.6))
+                .font(.system(size: 48)).foregroundStyle(AscendColor.green)
+                .ascendGlow()
             Text("Necesitamos la cámara para contar tus repeticiones.")
+                .font(.system(size: 15, weight: .semibold, design: .monospaced))
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.white)
                 .padding(.horizontal, 40)
             if let url = URL(string: UIApplication.openSettingsURLString) {
-                Link("Abrir Ajustes", destination: url)
-                    .buttonStyle(.borderedProminent)
+                Button { UIApplication.shared.open(url) } label: {
+                    Text("Abrir Ajustes")
+                }
+                .buttonStyle(ArcadeButtonStyle(tone: .primary))
             }
         }
     }
@@ -140,27 +178,27 @@ struct RepCounterView: View {
 
     private var cueText: String {
         switch counter.feedback {
-        case .noBody:     return "Ponte en cuadro 📷"
-        case .standing:   return "Baja despacio ⬇️"
+        case .noBody:     return "Ponte en cuadro"
+        case .standing:   return "Baja despacio"
         case .descending: return "Más abajo…"
-        case .bottom:     return "¡Sube! ⬆️"
+        case .bottom:     return "¡Sube!"
         }
     }
 
     private var cueColor: Color {
         switch counter.feedback {
-        case .noBody:     return .gray
-        case .standing:   return .blue
-        case .descending: return .orange
-        case .bottom:     return .green
+        case .noBody:     return AscendColor.red
+        case .standing:   return AscendColor.cyan
+        case .descending: return AscendColor.amber
+        case .bottom:     return AscendColor.green
         }
     }
 
     private var skeletonColor: Color {
         switch counter.feedback {
-        case .bottom: return .green
-        case .noBody: return .red
-        default:      return .cyan
+        case .bottom: return AscendColor.green
+        case .noBody: return AscendColor.red
+        default:      return AscendColor.cyan
         }
     }
 
@@ -176,4 +214,5 @@ struct RepCounterView: View {
 
 #Preview {
     RepCounterView()
+        .preferredColorScheme(.dark)
 }

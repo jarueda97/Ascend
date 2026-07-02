@@ -91,6 +91,15 @@ final class SquatCounter: ObservableObject {
         return now - last >= minRepInterval
     }
 
+    #if DEBUG
+    /// Seeds a fixed state so the HUD can be screenshotted without a live camera.
+    func debugSeed(reps: Int, feedback: Feedback, angle: Double) {
+        self.reps = reps
+        self.feedback = feedback
+        self.smoothedAngle = angle
+    }
+    #endif
+
     /// Average knee angle across whichever legs are fully visible.
     static func kneeAngle(_ s: PoseSnapshot) -> Double? {
         var angles: [Double] = []

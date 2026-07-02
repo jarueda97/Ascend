@@ -11,6 +11,7 @@
 		1711C0A3C581225641D24976 /* RepCounterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 191C8CB56DFD9101D61B7820 /* RepCounterView.swift */; };
 		2A23262CF3FE668641674618 /* PoseOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1926812B54792681A20B092 /* PoseOverlay.swift */; };
 		582C37D2879CAAE5C9869019 /* AscendApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4D82E146BA08A123CB9CFDB /* AscendApp.swift */; };
+		856FEA3A699F2C78AF9132E9 /* AscendDesign.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73227EA034D1C11A87DC5D45 /* AscendDesign.swift */; };
 		865634CD555EB08288C8EF89 /* PoseDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C852A0DA390B8D66FDFBFCA /* PoseDetector.swift */; };
 		A0CDEF9C954955AB5E416F88 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 69508BC47C1B774C74544D0F /* Assets.xcassets */; };
 		D5BD6DFD33E4AA30AFA39E96 /* CameraCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 075D53240CEF5B068337ED3B /* CameraCoordinator.swift */; };
@@ -25,6 +26,7 @@
 		3BDADBE6C2286D193EF1AF8B /* SquatCounter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SquatCounter.swift; sourceTree = "<group>"; };
 		5C0040259AEDA8B4531B131D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		69508BC47C1B774C74544D0F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		73227EA034D1C11A87DC5D45 /* AscendDesign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AscendDesign.swift; sourceTree = "<group>"; };
 		8C852A0DA390B8D66FDFBFCA /* PoseDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PoseDetector.swift; sourceTree = "<group>"; };
 		A7EAB7C846BD00B09E2A78C3 /* Ascend.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Ascend.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D4D82E146BA08A123CB9CFDB /* AscendApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AscendApp.swift; sourceTree = "<group>"; };
@@ -59,6 +61,7 @@
 		4A733AA6C4A1F0DEF6C54005 /* UI */ = {
 			isa = PBXGroup;
 			children = (
+				73227EA034D1C11A87DC5D45 /* AscendDesign.swift */,
 				F1926812B54792681A20B092 /* PoseOverlay.swift */,
 				191C8CB56DFD9101D61B7820 /* RepCounterView.swift */,
 			);
@@ -162,6 +165,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				582C37D2879CAAE5C9869019 /* AscendApp.swift in Sources */,
+				856FEA3A699F2C78AF9132E9 /* AscendDesign.swift in Sources */,
 				D5BD6DFD33E4AA30AFA39E96 /* CameraCoordinator.swift in Sources */,
 				0AD05EEB9E6AB4EF90399675 /* CameraView.swift in Sources */,
 				865634CD555EB08288C8EF89 /* PoseDetector.swift in Sources */,
