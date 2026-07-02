@@ -23,7 +23,7 @@ struct FakeStatusBar: View {
 // MARK: - Big primary button ("EMPEZAR ►")
 
 struct ArcadePrimaryButton: View {
-    let title: String
+    let title: LocalizedStringKey
     var action: () -> Void = {}
 
     @State private var pressed = false
@@ -53,7 +53,7 @@ struct ArcadePrimaryButton: View {
 // MARK: - Stat tile (RACHA / XP / SUPERV.)
 
 struct StatTile: View {
-    let label: String
+    let label: LocalizedStringKey
     let value: String
     var valueColor: Color = AscendColor.green
 
@@ -121,7 +121,7 @@ struct BuildMeter: View {
 // MARK: - Coach banner (¡SUBE! / ¡BAJA! / ¡BUENA!)
 
 struct CoachBanner: View {
-    let text: String
+    let text: LocalizedStringKey
     let bg: Color
 
     var body: some View {
@@ -181,7 +181,7 @@ struct RuinedCityBackdrop: View {
             .background(AscendColor.ink)
 
             if let caption {
-                Text(caption)
+                Text(LocalizedStringKey(caption))
                     .font(.system(size: 11, design: .monospaced))
                     .tracking(1)
                     .foregroundStyle(AscendColor.textFaint)
@@ -202,7 +202,7 @@ struct AscendTabBar: View {
         VStack(spacing: 0) {
             HStack(spacing: 0) {
                 ForEach(Array(tabs.enumerated()), id: \.offset) { idx, t in
-                    Text(t)
+                    Text(LocalizedStringKey(t))
                         .font(.system(size: 11, weight: idx == activeIndex ? .bold : .regular, design: .monospaced))
                         .tracking(2)
                         .foregroundStyle(idx == activeIndex ? AscendColor.green : AscendColor.textLow)

@@ -38,34 +38,34 @@ enum AscendClass: String, CaseIterable, Identifiable, Codable {
 
     var name: String {
         switch self {
-        case .bastion:   return "BASTIÓN"
-        case .demoledor: return "DEMOLEDOR"
-        case .mensajero: return "MENSAJERO"
-        case .ingeniero: return "INGENIERO"
+        case .bastion:   return String(localized: "BASTIÓN")
+        case .demoledor: return String(localized: "DEMOLEDOR")
+        case .mensajero: return String(localized: "MENSAJERO")
+        case .ingeniero: return String(localized: "INGENIERO")
         }
     }
     var role: String {
         switch self {
-        case .bastion:   return "FUERZA · PIERNAS"
-        case .demoledor: return "POTENCIA · EMPUJE"
-        case .mensajero: return "CARDIO"
-        case .ingeniero: return "CORE · HOLDS"
+        case .bastion:   return String(localized: "FUERZA · PIERNAS")
+        case .demoledor: return String(localized: "POTENCIA · EMPUJE")
+        case .mensajero: return String(localized: "CARDIO")
+        case .ingeniero: return String(localized: "CORE · HOLDS")
         }
     }
     var phrase: String {
         switch self {
-        case .bastion:   return "\"el muro que no cae\""
-        case .demoledor: return "\"rompe concreto a mano limpia\""
-        case .mensajero: return "\"nunca deja de correr\""
-        case .ingeniero: return "\"mantiene las luces encendidas\""
+        case .bastion:   return String(localized: "\"el muro que no cae\"")
+        case .demoledor: return String(localized: "\"rompe concreto a mano limpia\"")
+        case .mensajero: return String(localized: "\"nunca deja de correr\"")
+        case .ingeniero: return String(localized: "\"mantiene las luces encendidas\"")
         }
     }
     var perk: String {
         switch self {
-        case .bastion:   return "AGUANTE"
-        case .demoledor: return "COMBO"
-        case .mensajero: return "RACHA"
-        case .ingeniero: return "PRECISIÓN"
+        case .bastion:   return String(localized: "AGUANTE")
+        case .demoledor: return String(localized: "COMBO")
+        case .mensajero: return String(localized: "RACHA")
+        case .ingeniero: return String(localized: "PRECISIÓN")
         }
     }
     var crest: String {
@@ -90,10 +90,10 @@ enum AscendClass: String, CaseIterable, Identifiable, Codable {
 
     var tagline: String {
         switch self {
-        case .bastion:   return "el muro no cae."
-        case .demoledor: return "a mano limpia."
-        case .mensajero: return "no me alcanzas."
-        case .ingeniero: return "todo bajo control."
+        case .bastion:   return String(localized: "el muro no cae.")
+        case .demoledor: return String(localized: "a mano limpia.")
+        case .mensajero: return String(localized: "no me alcanzas.")
+        case .ingeniero: return String(localized: "todo bajo control.")
         }
     }
 }

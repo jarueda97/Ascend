@@ -1,0 +1,209 @@
+/* Ascend — English translations. Keys are the Spanish source strings. */
+
+/* Classes */
+"BASTIÓN" = "BASTION";
+"DEMOLEDOR" = "BREAKER";
+"MENSAJERO" = "RUNNER";
+"INGENIERO" = "ENGINEER";
+"FUERZA · PIERNAS" = "STRENGTH · LEGS";
+"POTENCIA · EMPUJE" = "POWER · PUSH";
+"CARDIO" = "CARDIO";
+"CORE · HOLDS" = "CORE · HOLDS";
+"AGUANTE" = "ENDURE";
+"COMBO" = "COMBO";
+"RACHA" = "STREAK";
+"PRECISIÓN" = "PRECISION";
+"\"el muro que no cae\"" = "\"the wall that won't fall\"";
+"\"rompe concreto a mano limpia\"" = "\"breaks concrete bare-handed\"";
+"\"nunca deja de correr\"" = "\"never stops running\"";
+"\"mantiene las luces encendidas\"" = "\"keeps the lights on\"";
+"el muro no cae." = "the wall won't fall.";
+"a mano limpia." = "bare-handed.";
+"no me alcanzas." = "you can't catch me.";
+"todo bajo control." = "all under control.";
+
+/* Exercises */
+"SENTADILLAS" = "SQUATS";
+"FLEXIONES" = "PUSH-UPS";
+"PLANCHA" = "PLANK";
+"REPS" = "REPS";
+
+/* Onboarding — welcome */
+"EL REBROTE · AÑO 15" = "THE REGROWTH · YEAR 15";
+"RECONSTRUYE\nLA CIUDAD.\nUN DÍA A LA VEZ." = "REBUILD\nTHE CITY.\nONE DAY AT A TIME.";
+"un juego de calistenia. cada nivel es un día. la cámara cuenta tus reps y no te deja hacer trampa." = "a calisthenics game. each level is a day. the camera counts your reps and won't let you cheat.";
+"EMPEZAR ►" = "START ►";
+
+/* Onboarding — questionnaire */
+"¿QUÉ QUIERES\nLOGRAR?" = "WHAT DO YOU\nWANT TO ACHIEVE?";
+"elige tu objetivo principal." = "pick your main goal.";
+"CONTINUAR" = "CONTINUE";
+"Perder grasa" = "Lose fat";
+"Ganar fuerza" = "Build strength";
+"Crear el hábito" = "Build the habit";
+"Tener más energía" = "Have more energy";
+"Mantenerme activo" = "Stay active";
+
+"¿TU NIVEL\nAHORA MISMO?" = "YOUR LEVEL\nRIGHT NOW?";
+"ajustamos la dificultad a ti." = "we tune the difficulty to you.";
+"Principiante" = "Beginner";
+"Intermedio" = "Intermediate";
+"Avanzado" = "Advanced";
+
+"¿QUÉ TE HA\nFRENADO ANTES?" = "WHAT'S HELD\nYOU BACK BEFORE?";
+"elige todas las que apliquen." = "pick all that apply.";
+"Falta de tiempo" = "No time";
+"Me aburro y lo dejo" = "I get bored and quit";
+"No tengo motivación" = "No motivation";
+"No veo resultados" = "I see no results";
+"El gimnasio es caro" = "The gym is expensive";
+"No sé qué hacer" = "I don't know what to do";
+
+"ELIGE TU\nSUPERVIVIENTE" = "CHOOSE YOUR\nSURVIVOR";
+"define tu estilo. podrás cambiar cada sector." = "define your style. you can switch each sector.";
+"ELEGIR CLASE" = "CHOOSE CLASS";
+
+"¿CUÁNTO TE\nVAS A COMPROMETER?" = "HOW MUCH WILL\nYOU COMMIT?";
+"la constancia gana la campaña." = "consistency wins the campaign.";
+"3 días / semana" = "3 days / week";
+"4 días / semana" = "4 days / week";
+"5 días / semana" = "5 days / week";
+"Todos los días" = "Every day";
+
+"+12.000 SUPERVIVIENTES" = "+12,000 SURVIVORS";
+"NO ESTÁS\nSOLO EN ESTO" = "YOU'RE NOT\nIN THIS ALONE";
+"otros como tú ya reconstruyen su ciudad." = "others like you are already rebuilding their city.";
+"\"llevo 40 días seguidos. nunca había durado tanto.\"" = "\"40 days straight. I've never lasted this long.\"";
+"empezó de cero" = "started from zero";
+"\"la cámara me obliga a hacerlo bien. se siente un juego.\"" = "\"the camera makes me do it right. it feels like a game.\"";
+"trabaja 10h al día" = "works 10h a day";
+
+"¿TE IDENTIFICAS?" = "SOUND LIKE YOU?";
+"empiezo con todo y a la semana lo dejo." = "I start strong and quit within a week.";
+"no tengo tiempo para ir a un gimnasio." = "I don't have time to go to a gym.";
+"necesito que algo me obligue a ser constante." = "I need something to keep me consistent.";
+"✗  NO" = "✗  NO";
+"✓  YO" = "✓  ME";
+
+"HECHO PARA\nCÓMO FALLAS" = "BUILT FOR\nHOW YOU FAIL";
+"tomamos lo que te frena y lo convertimos en el juego." = "we take what stops you and turn it into the game.";
+"no tengo tiempo" = "no time";
+"sesiones de 4-6 min. un nivel al día." = "4-6 min sessions. one level a day.";
+"me aburro y lo dejo" = "I get bored and quit";
+"una campaña finita con final. la terminas." = "a finite campaign with an ending. you finish it.";
+"la cámara valida cada rep. progreso real, no honor." = "the camera validates every rep. real progress, no honor system.";
+
+"LA CÁMARA ES\nTU ÁRBITRO" = "THE CAMERA IS\nYOUR REFEREE";
+"cuenta tus reps automáticamente" = "counts your reps automatically";
+"valida tu técnica en tiempo real" = "validates your form in real time";
+"todo en tu dispositivo — nada se sube" = "all on your device — nothing is uploaded";
+"ACTIVAR CÁMARA" = "ENABLE CAMERA";
+"ahora no" = "not now";
+
+"NO PIERDAS\nTU RACHA" = "DON'T LOSE\nYOUR STREAK";
+"te recordamos tu misión del día" = "we remind you of your daily mission";
+"avisos de incursión antes de un jefe" = "raid alerts before a boss";
+"puedes apagarlas cuando quieras" = "turn them off anytime";
+"ACTIVAR AVISOS" = "ENABLE ALERTS";
+
+"CONSTRUYENDO TU CAMPAÑA…" = "BUILDING YOUR CAMPAIGN…";
+"adaptando el Sector 1 a tu nivel" = "adapting Sector 1 to your level";
+
+"CALIBRACIÓN" = "CALIBRATION";
+"HAZ %lld SENTADILLAS\nA TU RITMO" = "DO %lld SQUATS\nAT YOUR PACE";
+"saltar calibración" = "skip calibration";
+
+"TODO LISTO" = "ALL SET";
+"TU CAMPAÑA\nESTÁ LISTA" = "YOUR CAMPAIGN\nIS READY";
+"Sector 1 · El Muro te espera." = "Sector 1 · The Wall awaits.";
+"VER MI PLAN ►" = "SEE MY PLAN ►";
+"CLASE" = "CLASS";
+"OBJETIVO" = "GOAL";
+"RITMO" = "PACE";
+"PRIMER RETO" = "FIRST CHALLENGE";
+"%lld DÍAS / SEMANA" = "%lld DAYS / WEEK";
+"AFIANZA EL MURO · 15 REPS" = "SECURE THE WALL · 15 REPS";
+
+/* Paywall */
+"DESBLOQUEA LA CAMPAÑA" = "UNLOCK THE CAMPAIGN";
+"reconstruye la ciudad, un día a la vez.\nla cámara no te deja hacer trampa." = "rebuild the city, one day at a time.\nthe camera won't let you cheat.";
+"\"la única app de ejercicio que no abandoné. quiero terminar el mapa.\"" = "\"the only workout app I didn't quit. I want to finish the map.\"";
+"— DIEGO R. · principiante" = "— DIEGO R. · beginner";
+"ANUAL" = "ANNUAL";
+"MENSUAL" = "MONTHLY";
+"SEMANAL" = "WEEKLY";
+"MÁS POPULAR" = "MOST POPULAR";
+"7 días gratis" = "7 days free";
+"/año" = "/yr";
+"/mes" = "/mo";
+"/semana" = "/wk";
+"EMPEZAR PRUEBA GRATIS" = "START FREE TRIAL";
+"DESBLOQUEAR" = "UNLOCK";
+"7 días gratis, luego se renueva. cancela cuando quieras." = "7 days free, then it renews. cancel anytime.";
+"se renueva automáticamente. cancela cuando quieras." = "auto-renews. cancel anytime.";
+"RESTAURAR COMPRA" = "RESTORE PURCHASE";
+"Términos" = "Terms";
+"Privacidad" = "Privacy";
+"DEBUG: simular compra" = "DEBUG: simulate purchase";
+"Producto no disponible (¿falta configurar StoreKit?)." = "Product unavailable (StoreKit not configured?).";
+
+/* Map */
+"SUPERV." = "SURV.";
+"SECTOR %@ · %@/%@ DÍAS" = "SECTOR %@ · %@/%@ DAYS";
+"▼ HOY" = "▼ TODAY";
+"DÍA" = "DAY";
+"▓ INCURSIÓN ▓" = "▓ RAID ▓";
+"SECTOR" = "SECTOR";
+"REFUGIO" = "SHELTER";
+"PERFIL" = "PROFILE";
+
+/* Story card */
+"[ A ] CONTINUAR ▸" = "[ A ] CONTINUE ▸";
+"[ A ] PELEAR ▸" = "[ A ] FIGHT ▸";
+"▓▓ ALERTA DE INCURSIÓN ▓▓" = "▓▓ RAID ALERT ▓▓";
+"[ arte del sector · ciudad en ruinas ]" = "[ sector art · ruined city ]";
+"[ arte de incursión · portón sur ]" = "[ raid art · south gate ]";
+
+/* Briefing */
+"◄ MAPA" = "◄ MAP";
+"RETO DE HOY:" = "TODAY'S CHALLENGE:";
+"completa el reto" = "complete the challenge";
+"en menos de 04:00" = "in under 04:00";
+"sin pausas de +10s" = "no pauses over 10s";
+"la cámara es el árbitro. colócala a 2m y que se vea tu cuerpo completo." = "the camera is the referee. place it 2m away with your full body in frame.";
+"RECOMPENSA: +150 XP · RACHA +1" = "REWARD: +150 XP · STREAK +1";
+"hoy no puedo — congelar racha (1)" = "can't today — freeze streak (1)";
+
+/* Workout HUD */
+"SECTOR %lld · DÍA %@" = "SECTOR %lld · DAY %@";
+"1 SENTADILLA = 1 PIEDRA" = "1 SQUAT = 1 STONE";
+"EN CUADRO" = "IN FRAME";
+"¡BAJA!" = "DOWN!";
+"MÁS ABAJO" = "LOWER";
+"¡SUBE!" = "UP!";
+"estado:%@" = "state:%@";
+"SIN CUERPO" = "NO BODY";
+"DE PIE" = "STANDING";
+"BAJANDO" = "GOING DOWN";
+"ABAJO" = "DOWN";
+"[ cámara en vivo · silueta del jugador ]" = "[ live camera · player silhouette ]";
+"[ activa la cámara para empezar ]" = "[ enable camera to start ]";
+"[ activa la cámara para calibrar ]" = "[ enable camera to calibrate ]";
+
+/* Interpolated keys */
+"DÍA %@" = "DAY %@";
+"%lld de %lld" = "%lld of %lld";
+"▓ INCURSIÓN ▓ · %@" = "▓ RAID ▓ · %@";
+"JEFE · DÍA %lld" = "BOSS · DAY %lld";
+"JEFE" = "BOSS";
+
+/* Complete */
+"SECTOR %@ · DÍA %@" = "SECTOR %@ · DAY %@";
+"¡SUPERADO!" = "CLEARED!";
+"TIEMPO" = "TIME";
+"FORMA OK" = "FORM OK";
+"GANASTE" = "YOU EARNED";
+"RACHA +1" = "STREAK +1";
+"SIGUIENTE ►" = "NEXT ►";
+"COMPARTIR" = "SHARE";
+"volver al mapa" = "back to map";

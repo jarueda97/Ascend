@@ -23,10 +23,10 @@ struct OBProgressBar: View {
 struct OBScaffold<Content: View>: View {
     let progress: Double
     var onBack: (() -> Void)? = nil
-    var ctaTitle: String? = nil
+    var ctaTitle: LocalizedStringKey? = nil
     var ctaEnabled: Bool = true
     var onCTA: (() -> Void)? = nil
-    var secondary: (title: String, action: () -> Void)? = nil
+    var secondary: (title: LocalizedStringKey, action: () -> Void)? = nil
     @ViewBuilder var content: Content
 
     var body: some View {
@@ -65,9 +65,9 @@ struct OBScaffold<Content: View>: View {
 }
 
 struct OBHeadline: View {
-    var eyebrow: String? = nil
-    let title: String
-    var subtitle: String? = nil
+    var eyebrow: LocalizedStringKey? = nil
+    let title: LocalizedStringKey
+    var subtitle: LocalizedStringKey? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {

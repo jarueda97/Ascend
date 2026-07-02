@@ -5,6 +5,11 @@ options:
     iOS: "17.0"
   xcodeVersion: "16.0"
   groupSortPosition: top
+  developmentLanguage: es
+  knownRegions:
+    - es
+    - en
+    - Base
 
 settings:
   base:

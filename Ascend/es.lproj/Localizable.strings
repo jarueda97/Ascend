@@ -1,0 +1,4 @@
+/* Ascend — Spanish (development language). Keys ARE the Spanish source strings,
+   so this table is intentionally minimal: any unlisted key falls back to itself
+   (the Spanish text). Kept so `es` is a registered localization. */
+"SECTOR" = "SECTOR";

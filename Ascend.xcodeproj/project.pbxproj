@@ -15,6 +15,7 @@
 		2A23262CF3FE668641674618 /* PoseOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1926812B54792681A20B092 /* PoseOverlay.swift */; };
 		47958CF8B650A8A11D931F4D /* LevelBriefingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3332150EC64C7F7D4B38E188 /* LevelBriefingView.swift */; };
 		4CDE66DC551CFCEB10AB8D10 /* SectorMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78F85A6E454B0DF9E7D13E82 /* SectorMapView.swift */; };
+		4CEA80BCBF8DE701A6DDEFEA /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 53291B3F568248D576D4C747 /* Localizable.strings */; };
 		582C37D2879CAAE5C9869019 /* AscendApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4D82E146BA08A123CB9CFDB /* AscendApp.swift */; };
 		5F81997AEED92EEA9601E042 /* GameState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ED1A8BB38F9D52AF0E619A1 /* GameState.swift */; };
 		5FA25F1441A3C3C5835EB251 /* OnboardingKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA5B8B45C3C47F000DAA429E /* OnboardingKit.swift */; };
@@ -23,6 +24,7 @@
 		865634CD555EB08288C8EF89 /* PoseDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C852A0DA390B8D66FDFBFCA /* PoseDetector.swift */; };
 		885003816593416074F1142A /* StoryCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A584C661DACFB9B751F4CC5E /* StoryCardView.swift */; };
 		8A3699376EE334CAEA334041 /* sector1.json in Resources */ = {isa = PBXBuildFile; fileRef = 4E215EA29AE1931D806D42A4 /* sector1.json */; };
+		9107A77E00D4ACB73ED982E9 /* sector1_en.json in Resources */ = {isa = PBXBuildFile; fileRef = C0469379F4FF427F35B7C808 /* sector1_en.json */; };
 		A0CDEF9C954955AB5E416F88 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 69508BC47C1B774C74544D0F /* Assets.xcassets */; };
 		B09BC8A50911407C9F7E32C8 /* CharacterCreatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95EF3D0ED4401A68BA9C1AA9 /* CharacterCreatorView.swift */; };
 		B29317A4D0145B49F8CDB5EF /* WorkoutHUDView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A0675F87815F10AEFF32065 /* WorkoutHUDView.swift */; };
@@ -65,7 +67,10 @@
 		A7EAB7C846BD00B09E2A78C3 /* Ascend.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Ascend.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BA5B8B45C3C47F000DAA429E /* OnboardingKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingKit.swift; sourceTree = "<group>"; };
 		BB08516F54AE20554C3866AC /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
+		C0469379F4FF427F35B7C808 /* sector1_en.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = sector1_en.json; sourceTree = "<group>"; };
+		C485AB210C83BB224CA2138B /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
 		D4D82E146BA08A123CB9CFDB /* AscendApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AscendApp.swift; sourceTree = "<group>"; };
+		DBF2EE474D64377FA53D271A /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		F1926812B54792681A20B092 /* PoseOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PoseOverlay.swift; sourceTree = "<group>"; };
 		FDA6068CABBF0525E8086885 /* CameraView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -117,6 +122,7 @@
 				D4D82E146BA08A123CB9CFDB /* AscendApp.swift */,
 				69508BC47C1B774C74544D0F /* Assets.xcassets */,
 				5C0040259AEDA8B4531B131D /* Info.plist */,
+				53291B3F568248D576D4C747 /* Localizable.strings */,
 			);
 			path = Ascend;
 			sourceTree = "<group>";
@@ -174,6 +180,7 @@
 		CD20B2A019DD17C64723904F /* Content */ = {
 			isa = PBXGroup;
 			children = (
+				C0469379F4FF427F35B7C808 /* sector1_en.json */,
 				4E215EA29AE1931D806D42A4 /* sector1.json */,
 			);
 			path = Content;
@@ -225,11 +232,12 @@
 			};
 			buildConfigurationList = F8CC7C5EBE7E6B5872A0ECEB /* Build configuration list for PBXProject "Ascend" */;
 			compatibilityVersion = "Xcode 14.0";
-			developmentRegion = en;
+			developmentRegion = es;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
 				en,
+				es,
 			);
 			mainGroup = 66B2524C87E50AF41A9BD951;
 			minimizedProjectReferenceProxies = 1;
@@ -248,7 +256,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				A0CDEF9C954955AB5E416F88 /* Assets.xcassets in Resources */,
+				4CEA80BCBF8DE701A6DDEFEA /* Localizable.strings in Resources */,
 				8A3699376EE334CAEA334041 /* sector1.json in Resources */,
+				9107A77E00D4ACB73ED982E9 /* sector1_en.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -289,6 +299,18 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		53291B3F568248D576D4C747 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				DBF2EE474D64377FA53D271A /* en */,
+				C485AB210C83BB224CA2138B /* es */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		2D451A5AB3F208FF47C6F862 /* Release */ = {

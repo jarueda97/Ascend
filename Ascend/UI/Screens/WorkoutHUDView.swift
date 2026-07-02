@@ -110,7 +110,7 @@ struct WorkoutHUDView: View {
 
             Spacer()
 
-            CoachBanner(text: cueText, bg: cueColor)
+            CoachBanner(text: LocalizedStringKey(cueText), bg: cueColor)
                 .padding(.horizontal, 16).padding(.bottom, 12)
 
             // debug readout
@@ -156,10 +156,10 @@ struct WorkoutHUDView: View {
     }
     private var stateLabel: String {
         switch counter.feedback {
-        case .noBody: return "SIN CUERPO"
-        case .standing: return "DE PIE"
-        case .descending: return "BAJANDO"
-        case .bottom: return "ABAJO"
+        case .noBody: return String(localized: "SIN CUERPO")
+        case .standing: return String(localized: "DE PIE")
+        case .descending: return String(localized: "BAJANDO")
+        case .bottom: return String(localized: "ABAJO")
         }
     }
 }

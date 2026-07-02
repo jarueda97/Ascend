@@ -87,11 +87,11 @@ struct OnboardingView: View {
     // MARK: 1 · Goal
 
     private let goals: [OBOption] = [
-        .init(id: "grasa", emoji: "🔥", label: "Perder grasa"),
-        .init(id: "fuerza", emoji: "💪", label: "Ganar fuerza"),
-        .init(id: "habito", emoji: "📅", label: "Crear el hábito"),
-        .init(id: "energia", emoji: "⚡", label: "Tener más energía"),
-        .init(id: "activo", emoji: "🏃", label: "Mantenerme activo"),
+        .init(id: "grasa", emoji: "🔥", label: String(localized: "Perder grasa")),
+        .init(id: "fuerza", emoji: "💪", label: String(localized: "Ganar fuerza")),
+        .init(id: "habito", emoji: "📅", label: String(localized: "Crear el hábito")),
+        .init(id: "energia", emoji: "⚡", label: String(localized: "Tener más energía")),
+        .init(id: "activo", emoji: "🏃", label: String(localized: "Mantenerme activo")),
     ]
     private var goalStep: some View {
         OBScaffold(progress: progress, onBack: back, ctaTitle: "CONTINUAR", ctaEnabled: goal != nil, onCTA: {
@@ -109,9 +109,9 @@ struct OnboardingView: View {
     // MARK: 2 · Level
 
     private let levels: [OBOption] = [
-        .init(id: "principiante", emoji: "🌱", label: "Principiante"),
-        .init(id: "intermedio", emoji: "⚙️", label: "Intermedio"),
-        .init(id: "avanzado", emoji: "🔥", label: "Avanzado"),
+        .init(id: "principiante", emoji: "🌱", label: String(localized: "Principiante")),
+        .init(id: "intermedio", emoji: "⚙️", label: String(localized: "Intermedio")),
+        .init(id: "avanzado", emoji: "🔥", label: String(localized: "Avanzado")),
     ]
     private var levelStep: some View {
         OBScaffold(progress: progress, onBack: back, ctaTitle: "CONTINUAR", ctaEnabled: level != nil, onCTA: {
@@ -129,12 +129,12 @@ struct OnboardingView: View {
     // MARK: 3 · Pain points (multi)
 
     private let painOptions: [OBOption] = [
-        .init(id: "tiempo", emoji: "⏰", label: "Falta de tiempo"),
-        .init(id: "aburro", emoji: "😴", label: "Me aburro y lo dejo"),
-        .init(id: "motiv", emoji: "📉", label: "No tengo motivación"),
-        .init(id: "results", emoji: "🤷", label: "No veo resultados"),
-        .init(id: "caro", emoji: "💸", label: "El gimnasio es caro"),
-        .init(id: "nose", emoji: "❓", label: "No sé qué hacer"),
+        .init(id: "tiempo", emoji: "⏰", label: String(localized: "Falta de tiempo")),
+        .init(id: "aburro", emoji: "😴", label: String(localized: "Me aburro y lo dejo")),
+        .init(id: "motiv", emoji: "📉", label: String(localized: "No tengo motivación")),
+        .init(id: "results", emoji: "🤷", label: String(localized: "No veo resultados")),
+        .init(id: "caro", emoji: "💸", label: String(localized: "El gimnasio es caro")),
+        .init(id: "nose", emoji: "❓", label: String(localized: "No sé qué hacer")),
     ]
     private var painsStep: some View {
         OBScaffold(progress: progress, onBack: back, ctaTitle: "CONTINUAR", ctaEnabled: !pains.isEmpty, onCTA: {
@@ -193,10 +193,10 @@ struct OnboardingView: View {
     // MARK: 5 · Commitment
 
     private let dayOptions: [OBOption] = [
-        .init(id: "3", emoji: "🟩", label: "3 días / semana"),
-        .init(id: "4", emoji: "🟩", label: "4 días / semana"),
-        .init(id: "5", emoji: "🟩", label: "5 días / semana"),
-        .init(id: "7", emoji: "🔥", label: "Todos los días"),
+        .init(id: "3", emoji: "🟩", label: String(localized: "3 días / semana")),
+        .init(id: "4", emoji: "🟩", label: String(localized: "4 días / semana")),
+        .init(id: "5", emoji: "🟩", label: String(localized: "5 días / semana")),
+        .init(id: "7", emoji: "🔥", label: String(localized: "Todos los días")),
     ]
     private var commitmentStep: some View {
         OBScaffold(progress: progress, onBack: back, ctaTitle: "CONTINUAR", ctaEnabled: days != nil, onCTA: {
@@ -223,11 +223,12 @@ struct OnboardingView: View {
         }
     }
 
-    private func testimonialCard(_ text: String, _ name: String, _ tag: String) -> some View {
+    private func testimonialCard(_ text: LocalizedStringKey, _ name: LocalizedStringKey, _ tag: LocalizedStringKey) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("★★★★★").font(.system(size: 12)).foregroundStyle(AscendColor.amber)
             Text(text).font(.system(size: 12, design: .monospaced)).lineSpacing(4).foregroundStyle(AscendColor.textHi)
-            Text("— \(name) · \(tag)").font(.system(size: 10, design: .monospaced)).foregroundStyle(AscendColor.textLow)
+            (Text(verbatim: "— ") + Text(name) + Text(verbatim: " · ") + Text(tag))
+                .font(.system(size: 10, design: .monospaced)).foregroundStyle(AscendColor.textLow)
         }
         .frame(maxWidth: .infinity, alignment: .leading).padding(16)
         .background(RoundedRectangle(cornerRadius: 10).fill(AscendColor.panel))
@@ -237,9 +238,9 @@ struct OnboardingView: View {
     // MARK: 7 · Relate cards
 
     private let relateStatements = [
-        "empiezo con todo y a la semana lo dejo.",
-        "no tengo tiempo para ir a un gimnasio.",
-        "necesito que algo me obligue a ser constante.",
+        String(localized: "empiezo con todo y a la semana lo dejo."),
+        String(localized: "no tengo tiempo para ir a un gimnasio."),
+        String(localized: "necesito que algo me obligue a ser constante."),
     ]
     private var relateStep: some View {
         OBScaffold(progress: progress, onBack: back) {
@@ -261,7 +262,7 @@ struct OnboardingView: View {
         }
     }
 
-    private func relateButton(_ label: String, _ color: Color) -> some View {
+    private func relateButton(_ label: LocalizedStringKey, _ color: Color) -> some View {
         Button {
             if relateIndex + 1 < relateStatements.count { withAnimation { relateIndex += 1 } } else { next() }
         } label: {
@@ -286,7 +287,7 @@ struct OnboardingView: View {
         }
     }
 
-    private func solutionRow(_ pain: String, _ fix: String) -> some View {
+    private func solutionRow(_ pain: LocalizedStringKey, _ fix: LocalizedStringKey) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Text("▸").font(.system(size: 16, weight: .bold)).foregroundStyle(AscendColor.green)
             VStack(alignment: .leading, spacing: 3) {
@@ -328,7 +329,7 @@ struct OnboardingView: View {
             })
     }
 
-    private func permissionScreen(icon: String, title: String, bullets: [String], cta: String, action: @escaping () -> Void) -> some View {
+    private func permissionScreen(icon: String, title: LocalizedStringKey, bullets: [String], cta: LocalizedStringKey, action: @escaping () -> Void) -> some View {
         OBScaffold(progress: progress, onBack: back, ctaTitle: cta, onCTA: action,
                    secondary: (title: "ahora no", action: next)) {
             VStack(alignment: .leading, spacing: 22) {
@@ -339,7 +340,7 @@ struct OnboardingView: View {
                     ForEach(bullets, id: \.self) { b in
                         HStack(alignment: .top, spacing: 10) {
                             Text("▸").foregroundStyle(AscendColor.green)
-                            Text(b).font(.system(size: 13, design: .monospaced)).lineSpacing(3).foregroundStyle(AscendColor.textHi)
+                            Text(LocalizedStringKey(b)).font(.system(size: 13, design: .monospaced)).lineSpacing(3).foregroundStyle(AscendColor.textHi)
                         }
                     }
                 }
@@ -390,13 +391,13 @@ struct OnboardingView: View {
                 OBHeadline(eyebrow: "TODO LISTO", title: "TU CAMPAÑA\nESTÁ LISTA", subtitle: "Sector 1 · El Muro te espera.")
                 summaryRow("CLASE", klass.name)
                 summaryRow("OBJETIVO", goals.first { $0.id == goal }?.label.uppercased() ?? "—")
-                summaryRow("RITMO", days != nil ? "\(days!) DÍAS / SEMANA" : "—")
-                summaryRow("PRIMER RETO", "AFIANZA EL MURO · 15 REPS")
+                summaryRow("RITMO", days != nil ? String(localized: "\(days!) DÍAS / SEMANA") : "—")
+                summaryRow("PRIMER RETO", String(localized: "AFIANZA EL MURO · 15 REPS"))
             }
         }
     }
 
-    private func summaryRow(_ label: String, _ value: String) -> some View {
+    private func summaryRow(_ label: LocalizedStringKey, _ value: String) -> some View {
         HStack {
             Text(label).font(.system(size: 10, design: .monospaced)).tracking(2).foregroundStyle(AscendColor.textLow)
             Spacer()

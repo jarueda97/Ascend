@@ -1,0 +1,98 @@
+{
+  "id": "sector-1",
+  "name": "THE WALL",
+  "theme": "wall",
+  "nodes": [
+    {
+      "id": "s1-d1", "index": 1, "bossFlag": false,
+      "story": {
+        "intro": ["the north breach is opening again.", "secure the wall before nightfall."],
+        "outro": ["the wall holds. for now.", "three survivors return to the Shelter."]
+      },
+      "movements": [{ "exercise": "squat", "targetReps": 15, "restSeconds": 0,
+        "reskin": { "verb": "SECURE THE WALL", "meterStyle": "wall", "sfx": "clank" } }],
+      "starThresholds": { "form": 0.7, "noStop": true }
+    },
+    {
+      "id": "s1-d2", "index": 2, "bossFlag": false,
+      "story": {
+        "intro": ["the eastern pillars are loose.", "reinforce them, stone by stone."],
+        "outro": ["the east holds.", "the rust will have to find another crack."]
+      },
+      "movements": [{ "exercise": "squat", "targetReps": 18, "restSeconds": 0,
+        "reskin": { "verb": "REINFORCE THE PILLARS", "meterStyle": "wall", "sfx": "clank" } }],
+      "starThresholds": { "form": 0.72, "noStop": true }
+    },
+    {
+      "id": "s1-d3", "index": 3, "bossFlag": false,
+      "story": {
+        "intro": ["a watchtower collapsed.", "raise it again with your own weight."],
+        "outro": ["the tower sees the horizon again.", "five more survivors."]
+      },
+      "movements": [{ "exercise": "squat", "targetReps": 20, "restSeconds": 0,
+        "reskin": { "verb": "RAISE THE TOWER", "meterStyle": "wall", "sfx": "clank" } }],
+      "starThresholds": { "form": 0.74, "noStop": true }
+    },
+    {
+      "id": "s1-d4", "index": 4, "bossFlag": false,
+      "story": {
+        "intro": ["the south wall cracked again last night.", "every squat secures one stone. the survivors are counting on you."],
+        "outro": ["the south is sealed.", "tonight everyone sleeps without fear."]
+      },
+      "movements": [{ "exercise": "squat", "targetReps": 24, "restSeconds": 0,
+        "reskin": { "verb": "SECURE THE WALL", "meterStyle": "wall", "sfx": "clank" } }],
+      "starThresholds": { "form": 0.76, "noStop": true }
+    },
+    {
+      "id": "s1-d5", "index": 5, "bossFlag": false,
+      "story": {
+        "intro": ["the perimeter trench must be dug.", "down firm, up strong."],
+        "outro": ["the trench rings the Shelter.", "the Raiders will think twice."]
+      },
+      "movements": [{ "exercise": "squat", "targetReps": 26, "restSeconds": 0,
+        "reskin": { "verb": "DIG THE TRENCH", "meterStyle": "wall", "sfx": "clank" } }],
+      "starThresholds": { "form": 0.76, "noStop": true }
+    },
+    {
+      "id": "s1-d6", "index": 6, "bossFlag": false,
+      "story": {
+        "intro": ["the main gate is jammed.", "brace it with beams and sweat."],
+        "outro": ["the gate shuts with a dull slam.", "good work, survivor."]
+      },
+      "movements": [{ "exercise": "squat", "targetReps": 30, "restSeconds": 0,
+        "reskin": { "verb": "BRACE THE GATE", "meterStyle": "wall", "sfx": "clank" } }],
+      "starThresholds": { "form": 0.78, "noStop": true }
+    },
+    {
+      "id": "s1-d7", "index": 7, "bossFlag": false,
+      "story": {
+        "intro": ["a rust storm is coming.", "raise the parapet before it hits."],
+        "outro": ["the parapet withstands the storm.", "the Shelter breathes."]
+      },
+      "movements": [{ "exercise": "squat", "targetReps": 32, "restSeconds": 0,
+        "reskin": { "verb": "RAISE THE PARAPET", "meterStyle": "wall", "sfx": "clank" } }],
+      "starThresholds": { "form": 0.8, "noStop": true }
+    },
+    {
+      "id": "s1-d8", "index": 8, "bossFlag": false,
+      "story": {
+        "intro": ["last stretch before the south gate.", "reinforce every stone — the hard part is coming."],
+        "outro": ["the wall is complete.", "only one thing left: them."]
+      },
+      "movements": [{ "exercise": "squat", "targetReps": 35, "restSeconds": 0,
+        "reskin": { "verb": "REINFORCE THE WALL", "meterStyle": "wall", "sfx": "clank" } }],
+      "starThresholds": { "form": 0.8, "noStop": true }
+    },
+    {
+      "id": "s1-boss", "index": 9, "bossFlag": true,
+      "story": {
+        "intro": ["RAID. the Raiders reached the south gate.", "hold the raid without giving up or the sector falls tonight."],
+        "outro": ["repelled. Sector 1 is ours.", "twelve survivors come home."],
+        "bossName": "WASTELAND RAIDERS"
+      },
+      "movements": [{ "exercise": "squat", "targetReps": 40, "restSeconds": 0,
+        "reskin": { "verb": "HOLD THE GATE", "meterStyle": "wall", "sfx": "clank" } }],
+      "starThresholds": { "form": 0.82, "noStop": true }
+    }
+  ]
+}

@@ -84,24 +84,24 @@ struct PaywallView: View {
                 }
                 VStack(alignment: .leading, spacing: 3) {
                     HStack(spacing: 8) {
-                        Text(m.title).font(.system(size: 15, weight: .bold, design: .monospaced)).tracking(1)
+                        Text(LocalizedStringKey(m.title)).font(.system(size: 15, weight: .bold, design: .monospaced)).tracking(1)
                             .foregroundStyle(AscendColor.textHi)
                         if !m.badge.isEmpty {
-                            Text(m.badge).font(.system(size: 8, weight: .bold, design: .monospaced)).tracking(1)
+                            Text(LocalizedStringKey(m.badge)).font(.system(size: 8, weight: .bold, design: .monospaced)).tracking(1)
                                 .foregroundStyle(AscendColor.ink)
                                 .padding(.horizontal, 6).padding(.vertical, 2)
                                 .background(Capsule().fill(AscendColor.green))
                         }
                     }
                     if let trial = m.trial {
-                        Text(trial).font(.system(size: 10, design: .monospaced)).foregroundStyle(AscendColor.amber)
+                        Text(LocalizedStringKey(trial)).font(.system(size: 10, design: .monospaced)).foregroundStyle(AscendColor.amber)
                     }
                 }
                 Spacer()
                 HStack(spacing: 0) {
                     Text(priceText).font(.system(size: 16, weight: .bold, design: .monospaced))
                         .foregroundStyle(sel ? AscendColor.green : AscendColor.textHi)
-                    Text(m.period).font(.system(size: 10, design: .monospaced)).foregroundStyle(AscendColor.textLow)
+                    Text(LocalizedStringKey(m.period)).font(.system(size: 10, design: .monospaced)).foregroundStyle(AscendColor.textLow)
                 }
             }
             .padding(.horizontal, 16).padding(.vertical, 16)
@@ -113,7 +113,7 @@ struct PaywallView: View {
 
     private var cta: some View {
         VStack(spacing: 8) {
-            ArcadePrimaryButton(title: ctaTitle) { Task { await buy() } }
+            ArcadePrimaryButton(title: LocalizedStringKey(ctaTitle)) { Task { await buy() } }
                 .padding(.horizontal, 20)
             Text(selectedID == StoreManager.annualID
                  ? "7 días gratis, luego se renueva. cancela cuando quieras."

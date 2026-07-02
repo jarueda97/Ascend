@@ -30,10 +30,10 @@ struct AscendFlowView: View {
             StoryCardView(
                 variant: game.todayIsBoss ? .incursion : .intro,
                 sectorLabel: game.todayIsBoss
-                    ? "▓ INCURSIÓN ▓ · \(game.todayStory.bossName ?? "JEFE")"
+                    ? String(localized: "▓ INCURSIÓN ▓ · \(game.todayStory.bossName ?? String(localized: "JEFE"))")
                     : "SECTOR \(game.sectorIndex) · \(game.sectorName)",
                 body_: game.todayStory.introText,
-                bossMeta: game.todayIsBoss ? "JEFE · DÍA \(game.currentDay)" : nil
+                bossMeta: game.todayIsBoss ? String(localized: "JEFE · DÍA \(game.currentDay)") : nil
             ) { go(.briefing) }
 
         case .briefing:

@@ -85,12 +85,12 @@ final class GameState: ObservableObject {
 
     static func label(for exercise: String?) -> String {
         switch exercise {
-        case "squat":  return "SENTADILLAS"
-        case "pushup": return "FLEXIONES"
-        case "plank":  return "PLANCHA"
+        case "squat":  return String(localized: "SENTADILLAS")
+        case "pushup": return String(localized: "FLEXIONES")
+        case "plank":  return String(localized: "PLANCHA")
         case "jack":   return "JUMPING JACKS"
         case "burpee": return "BURPEES"
-        default:       return "REPS"
+        default:       return String(localized: "REPS")
         }
     }
 }

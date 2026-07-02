@@ -52,13 +52,18 @@ struct StarThresholds: Decodable {
 }
 
 enum CampaignLoader {
-    /// Loads Sector 1 from the bundle. Falls back to a tiny built-in sector if the
-    /// resource is missing so the app is never empty.
+    /// Loads Sector 1 from the bundle, picking the localized content file for the
+    /// current language (English → sector1_en, otherwise Spanish sector1). Falls
+    /// back to a tiny built-in sector if the resource is missing.
     static func loadSector1() -> SectorDef {
-        if let url = Bundle.main.url(forResource: "sector1", withExtension: "json"),
-           let data = try? Data(contentsOf: url),
-           let sector = try? JSONDecoder().decode(SectorDef.self, from: data) {
-            return sector
+        let english = Locale.current.language.languageCode?.identifier == "en"
+        let names = english ? ["sector1_en", "sector1"] : ["sector1", "sector1_en"]
+        for name in names {
+            if let url = Bundle.main.url(forResource: name, withExtension: "json"),
+               let data = try? Data(contentsOf: url),
+               let sector = try? JSONDecoder().decode(SectorDef.self, from: data) {
+                return sector
+            }
         }
         return fallback
     }
