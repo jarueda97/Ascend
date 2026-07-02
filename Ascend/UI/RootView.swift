@@ -19,7 +19,10 @@ struct RootView: View {
         let args = CommandLine.arguments
         if args.contains("-reset") { s.reset() }
         if let i = args.firstIndex(of: "-day"), i + 1 < args.count, let d = Int(args[i + 1]) {
-            var p = s.profile; p.currentDay = d; p.onboardingDone = true; s.profile = p   // showcase progress
+            var p = s.profile
+            p.currentDay = d; p.onboardingDone = true
+            p.lastShownDay = args.contains("-walk") ? max(1, d - 1) : d   // -walk demos the map walk
+            s.profile = p
         }
         #endif
         _store = StateObject(wrappedValue: s)

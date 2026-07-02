@@ -9,6 +9,7 @@ struct Profile: Codable {
     var xp: Int = 0
     var survivors: Int = 0
     var currentDay: Int = 1
+    var lastShownDay: Int = 1          // where the character sprite last stood on the map (for the walk animation)
     var clearedNodeIds: [String] = []
 
     // Onboarding

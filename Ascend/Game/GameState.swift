@@ -88,6 +88,15 @@ final class GameState: ObservableObject {
 
     func syncClass(_ k: AscendClass) { klass = k; persist() }
 
+    /// Where the character sprite last stood (drives the map walk animation).
+    var lastShownDay: Int { store?.profile.lastShownDay ?? currentDay }
+    func markMapSeen() {
+        guard let store else { return }
+        var p = store.profile
+        p.lastShownDay = currentDay
+        store.profile = p
+    }
+
     static func label(for exercise: String?) -> String {
         switch exercise {
         case "squat":  return String(localized: "SENTADILLAS")

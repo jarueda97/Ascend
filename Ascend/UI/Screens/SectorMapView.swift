@@ -1,44 +1,46 @@
 import SwiftUI
 
-/// Sector map — "La Cuadrícula". A grid of city blocks (buildings); each cleared
-/// block's windows light up green (with ✓ + stars), today's block pulses, locked
-/// blocks are dim, and the boss (incursión) is a locked row at the bottom.
+/// Sector map — a classic platformer overworld (Super Mario World / Crash / DK).
+/// A winding trail across the ruined city; your character stands on today's node
+/// and WALKS along the path to the next node when you clear a level.
 struct SectorMapView: View {
     @ObservedObject var game: GameState
     var onPlayToday: () -> Void = {}
 
-    private var blocks: [LevelDef] {          // non-boss days, ascending (01…)
-        game.sector.nodes.filter { !$0.bossFlag }.sorted { $0.index < $1.index }
-    }
-    private var boss: LevelDef? { game.sector.nodes.first { $0.bossFlag } }
+    // Node centers in a 390×520 design space (day 1 bottom-left → boss top).
+    private let pos: [Int: CGPoint] = [
+        1: .init(x: 70, y: 470), 2: .init(x: 185, y: 444), 3: .init(x: 300, y: 414),
+        4: .init(x: 250, y: 332), 5: .init(x: 118, y: 300), 6: .init(x: 88, y: 206),
+        7: .init(x: 216, y: 186), 8: .init(x: 316, y: 140), 9: .init(x: 192, y: 66),
+    ]
+    private var days: [Int] { game.sector.nodes.map(\.index).sorted() }
 
-    private let cols = [GridItem(.flexible(), spacing: 14),
-                        GridItem(.flexible(), spacing: 14),
-                        GridItem(.flexible(), spacing: 14)]
+    @State private var walk: CGPoint = .zero      // character position (design space)
+    @State private var facing: CGFloat = 1
+    @State private var bob: CGFloat = 0
+    @State private var walking = false
 
     var body: some View {
         ArcadeScreen(background: AscendColor.screen) {
             VStack(spacing: 0) {
                 FakeStatusBar()
                 header
-                Spacer(minLength: 0)
-                grid
-                Spacer(minLength: 0)
+                GeometryReader { geo in mapContent(geo.size) }
                 AscendTabBar(tabs: ["SECTOR", "REFUGIO", "PERFIL"], activeIndex: 0)
             }
         }
-        .onAppear { AudioManager.shared.playMusic("map") }
+        .onAppear { startWalk(); AudioManager.shared.playMusic("map") }
     }
+
+    // MARK: header
 
     private var header: some View {
         HStack(alignment: .top) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("SECTOR \(String(format: "%02d", game.sectorIndex)) · \(String(format: "%02d", game.currentDay))/\(String(format: "%02d", game.totalDays)) MANZANAS")
-                    .font(.system(size: 10, weight: .regular, design: .monospaced))
-                    .tracking(3).foregroundStyle(AscendColor.green)
+                Text("SECTOR \(String(format: "%02d", game.sectorIndex)) · \(String(format: "%02d", game.currentDay))/\(String(format: "%02d", game.totalDays))")
+                    .font(.system(size: 10, design: .monospaced)).tracking(3).foregroundStyle(AscendColor.green)
                 Text(game.sectorName)
-                    .font(.system(size: 24, weight: .bold, design: .monospaced))
-                    .tracking(2).foregroundStyle(AscendColor.textHi)
+                    .font(.system(size: 24, weight: .bold, design: .monospaced)).tracking(2).foregroundStyle(AscendColor.textHi)
             }
             Spacer()
             HStack(spacing: 8) {
@@ -46,7 +48,7 @@ struct SectorMapView: View {
                 miniStat("SUPERV.", String(format: "%03d", game.survivors), AscendColor.green)
             }
         }
-        .padding(.horizontal, 16).padding(.top, 8)
+        .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 4)
     }
 
     private func miniStat(_ label: LocalizedStringKey, _ value: String, _ color: Color) -> some View {
@@ -60,117 +62,130 @@ struct SectorMapView: View {
         .compositingGroup().ascendHardShadow(offset: 3)
     }
 
-    // MARK: Grid
+    // MARK: map
 
-    private var grid: some View {
-        VStack(spacing: 14) {
-            LazyVGrid(columns: cols, spacing: 14) {
-                ForEach(blocks) { blockCard($0) }
-            }
-            if let boss { bossRow(boss) }
-        }
-        .padding(.horizontal, 20)
+    private func S(_ p: CGPoint, _ size: CGSize) -> CGPoint {
+        CGPoint(x: p.x / 390 * size.width, y: p.y / 520 * size.height)
     }
 
-    private func blockCard(_ node: LevelDef) -> some View {
-        let state = game.nodeState(index: node.index)
-        let active = state == .today
-        let border: Color = state == .cleared ? AscendColor.greenDeep
-                          : active ? AscendColor.green : AscendColor.border
-        return VStack(spacing: 6) {
-            windows(state: state, index: node.index)
-            HStack {
-                if state == .cleared {
-                    Text("✓ \(String(format: "%02d", node.index))")
-                        .font(.system(size: 10, weight: .bold, design: .monospaced)).foregroundStyle(AscendColor.green)
-                    Spacer()
-                    Text("★★★").font(.system(size: 8)).foregroundStyle(AscendColor.amber)
-                } else if active {
-                    Text(String(format: "%02d", node.index))
-                        .font(.system(size: 11, weight: .bold, design: .monospaced)).foregroundStyle(AscendColor.green)
-                    Spacer()
-                    Text("▼ HOY").font(.system(size: 8, weight: .bold, design: .monospaced)).tracking(1).foregroundStyle(AscendColor.green)
-                } else {
-                    Text(String(format: "%02d", node.index))
-                        .font(.system(size: 11, weight: .bold, design: .monospaced)).foregroundStyle(AscendColor.textFaint)
-                    Spacer()
-                }
+    private func mapContent(_ size: CGSize) -> some View {
+        ZStack {
+            backdrop(size)
+            paths(size)
+            ForEach(days, id: \.self) { d in
+                nodeMarker(d).position(S(pos[d] ?? .zero, size))
+            }
+            character(size)
+        }
+    }
+
+    private func backdrop(_ size: CGSize) -> some View {
+        Canvas { ctx, _ in
+            // faint ruined skyline
+            let b = AscendColor.slot
+            let rects: [CGRect] = [
+                .init(x: 14, y: size.height * 0.10, width: 42, height: size.height * 0.16),
+                .init(x: size.width - 52, y: size.height * 0.30, width: 34, height: size.height * 0.12),
+                .init(x: 10, y: size.height * 0.52, width: 28, height: size.height * 0.10),
+                .init(x: size.width - 40, y: size.height * 0.62, width: 30, height: size.height * 0.14),
+            ]
+            for r in rects { ctx.fill(Path(r), with: .color(b.opacity(0.5))) }
+        }
+    }
+
+    private func paths(_ size: CGSize) -> some View {
+        Canvas { ctx, _ in
+            let pts = days.compactMap { pos[$0] }.map { S($0, size) }
+            guard pts.count > 1 else { return }
+            var full = Path(); full.move(to: pts[0]); pts.dropFirst().forEach { full.addLine(to: $0) }
+            ctx.stroke(full, with: .color(AscendColor.border), style: .init(lineWidth: 5, lineCap: .round, dash: [2, 10]))
+            // walked (solid) up to current
+            let cleared = days.filter { $0 <= game.currentDay }.compactMap { pos[$0] }.map { S($0, size) }
+            if cleared.count > 1 {
+                var solid = Path(); solid.move(to: cleared[0]); cleared.dropFirst().forEach { solid.addLine(to: $0) }
+                ctx.stroke(solid, with: .color(AscendColor.greenDeep), style: .init(lineWidth: 5, lineCap: .round))
             }
         }
-        .padding(10)
-        .aspectRatio(1, contentMode: .fit)
-        .background(RoundedRectangle(cornerRadius: 10).fill(active ? AscendColor.cardSelBg : AscendColor.panelDeep))
-        .overlay(RoundedRectangle(cornerRadius: 10).stroke(border, lineWidth: active ? 3 : 2))
-        .opacity(state == .locked ? 0.75 : 1)
-        .compositingGroup().ascendHardShadow(offset: state == .locked ? 4 : 4)
-        .modifier(CardPulse(active: active))
+    }
+
+    @ViewBuilder
+    private func nodeMarker(_ day: Int) -> some View {
+        let state = game.nodeState(index: day)
+        let isBoss = game.sector.nodes.first { $0.index == day }?.bossFlag ?? false
+        let size: CGFloat = isBoss ? 52 : 42
+        ZStack {
+            RoundedRectangle(cornerRadius: 10)
+                .fill(state == .cleared ? AscendColor.greenDeep : (state == .today ? AscendColor.green.opacity(0.25) : AscendColor.slot))
+            RoundedRectangle(cornerRadius: 10)
+                .stroke(isBoss ? AscendColor.red : (state == .cleared ? AscendColor.green : (state == .today ? AscendColor.green : AscendColor.border)),
+                        lineWidth: isBoss || state == .today ? 3 : 2)
+            content(state: state, day: day, isBoss: isBoss)
+        }
+        .frame(width: size, height: size)
+        .compositingGroup().ascendHardShadow(offset: 4)
         .contentShape(Rectangle())
-        .onTapGesture { if active { onPlayToday() } }
-    }
-
-    private func windows(state: GameState.NodeState, index: Int) -> some View {
-        VStack(spacing: 5) {
-            ForEach(0..<2, id: \.self) { row in
-                HStack(spacing: 5) {
-                    ForEach(0..<3, id: \.self) { c in window(state: state, index: index, i: row * 3 + c) }
-                }
+        .onTapGesture { if state == .today { onPlayToday() } }
+        // stars above cleared nodes
+        .overlay(alignment: .top) {
+            if state == .cleared {
+                Text("★★★").font(.system(size: 8)).foregroundStyle(AscendColor.amber).offset(y: -12)
             }
         }
     }
 
-    private func window(state: GameState.NodeState, index: Int, i: Int) -> some View {
-        let lit: Bool
-        let color: Color
-        switch state {
-        case .cleared: lit = (index + i) % 2 == 0; color = lit ? AscendColor.green : AscendColor.greenDeep
-        case .today:   lit = i % 3 == 0; color = lit ? AscendColor.green : AscendColor.slot
-        default:       lit = false; color = AscendColor.slot
-        }
-        return Rectangle().fill(color)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .overlay(state == .locked ? Rectangle().stroke(AscendColor.border, lineWidth: 1) : nil)
-            .shadow(color: lit ? AscendColor.green.opacity(0.6) : .clear, radius: lit ? 5 : 0)
-    }
-
-    private func bossRow(_ node: LevelDef) -> some View {
-        let state = game.nodeState(index: node.index)
-        let active = state == .today
-        return HStack {
-            VStack(alignment: .leading, spacing: 3) {
-                Text("▓ INCURSIÓN ▓")
-                    .font(.system(size: 12, weight: .bold, design: .monospaced)).tracking(2)
-                    .foregroundStyle(active ? AscendColor.green : AscendColor.red)
-                Text("\(node.story.bossName ?? "JEFE") · DÍA \(String(format: "%02d", node.index))")
-                    .font(.system(size: 9, design: .monospaced)).tracking(2).foregroundStyle(AscendColor.textFaint)
+    @ViewBuilder
+    private func content(state: GameState.NodeState, day: Int, isBoss: Bool) -> some View {
+        if isBoss {
+            VStack(spacing: 0) {
+                Text("▓").font(.system(size: 12)).foregroundStyle(AscendColor.red)
+                Text(String(format: "%02d", day)).font(.system(size: 9, weight: .bold, design: .monospaced)).foregroundStyle(AscendColor.textFaint)
             }
-            Spacer()
-            Text(active ? "▼ HOY" : (state == .cleared ? "★★★" : "BLOQUEADO"))
-                .font(.system(size: 10, weight: .bold, design: .monospaced)).tracking(1)
-                .foregroundStyle(active ? AscendColor.green : (state == .cleared ? AscendColor.amber : AscendColor.textFaint))
+        } else if state == .cleared {
+            Text("✓").font(.system(size: 18, weight: .bold)).foregroundStyle(AscendColor.ink)
+        } else if state == .today {
+            Color.clear   // the character stands here
+        } else {
+            Text(String(format: "%02d", day)).font(.system(size: 14, weight: .bold, design: .monospaced)).foregroundStyle(AscendColor.textFaint)
         }
-        .padding(.horizontal, 16).padding(.vertical, 14)
-        .background(RoundedRectangle(cornerRadius: 10).fill(AscendColor.slot))
-        .overlay(RoundedRectangle(cornerRadius: 10).stroke(active ? AscendColor.green : AscendColor.red, lineWidth: 3))
-        .compositingGroup().ascendHardShadow(offset: 5)
-        .modifier(CardPulse(active: active))
-        .contentShape(Rectangle())
-        .onTapGesture { if active { onPlayToday() } }
+    }
+
+    // MARK: character
+
+    private func character(_ size: CGSize) -> some View {
+        VStack(spacing: 2) {
+            if !walking {
+                Text("▼ HOY").font(.system(size: 9, weight: .bold, design: .monospaced)).tracking(1)
+                    .foregroundStyle(AscendColor.green)
+                    .padding(.horizontal, 6).padding(.vertical, 2)
+                    .background(RoundedRectangle(cornerRadius: 5).fill(AscendColor.green.opacity(0.15)))
+            }
+            ClassAvatar(klass: game.klass, size: 54, glow: true)
+                .scaleEffect(x: facing, y: 1)
+        }
+        .offset(y: bob)
+        .position(S(CGPoint(x: walk.x, y: walk.y - 30), size))
+        .onTapGesture { if !walking { onPlayToday() } }
+        .allowsHitTesting(!walking)
+    }
+
+    // MARK: walk
+
+    private func startWalk() {
+        let to = game.currentDay
+        let from = min(game.lastShownDay, to)
+        walk = pos[from] ?? pos[to] ?? .zero
+        let toP = pos[to] ?? walk
+        facing = (toP.x >= (pos[from]?.x ?? toP.x)) ? 1 : -1
+        guard from != to else { walk = toP; return }
+        walking = true
+        withAnimation(.easeInOut(duration: 0.3).repeatForever(autoreverses: true)) { bob = -6 }
+        withAnimation(.easeInOut(duration: 1.1)) { walk = toP }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.1) {
+            walking = false
+            withAnimation(.easeInOut(duration: 0.2)) { bob = 0 }
+            game.markMapSeen()
+        }
     }
 }
 
-/// Pulsing border for the active card.
-private struct CardPulse: ViewModifier {
-    let active: Bool
-    @State private var on = false
-    func body(content: Content) -> some View {
-        content
-            .overlay(active
-                ? RoundedRectangle(cornerRadius: 10).stroke(AscendColor.green.opacity(on ? 0.15 : 0.85), lineWidth: 3)
-                : nil)
-            .onAppear { if active { withAnimation(.easeInOut(duration: 1.0).repeatForever()) { on = true } } }
-    }
-}
-
-#Preview {
-    SectorMapView(game: GameState()).preferredColorScheme(.dark)
-}
+#Preview { SectorMapView(game: GameState()).preferredColorScheme(.dark) }
