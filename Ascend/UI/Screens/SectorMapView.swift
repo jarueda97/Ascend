@@ -59,6 +59,7 @@ struct SectorMapView: View {
                 AscendTabBar(tabs: ["SECTOR", "REFUGIO", "PERFIL"], activeIndex: 0)
             }
         }
+        .onAppear { AudioManager.shared.playMusic("map") }
     }
 
     private var mapRegion: some View {

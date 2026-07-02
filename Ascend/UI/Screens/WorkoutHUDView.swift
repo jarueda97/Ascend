@@ -47,13 +47,18 @@ struct WorkoutHUDView: View {
             Scanlines()
         }
         .task {
+            AudioManager.shared.playMusic("workout")
             if effectiveDemo { counter.debugSeed(reps: 7, feedback: .bottom, angle: 96); return }
             await camera.requestAccessAndConfigure(); camera.start()
         }
-        .onChange(of: counter.reps) { _, new in
+        .onChange(of: counter.reps) { old, new in
+            if new > old { AudioManager.shared.sfx("rep", orElse: "impact") }   // stone placed
             if new >= game.todayTarget { camera.stop(); onFinish(new) }
         }
-        .onDisappear { if !effectiveDemo { camera.stop() } }
+        .onDisappear {
+            if !effectiveDemo { camera.stop() }
+            AudioManager.shared.stopMusic()
+        }
     }
 
     private var hud: some View {
@@ -99,8 +104,9 @@ struct WorkoutHUDView: View {
                     .font(.system(size: 17, weight: .bold, design: .monospaced)).tracking(5)
                     .foregroundStyle(AscendColor.green)
                     .shadow(color: AscendColor.green.opacity(0.8), radius: 14)
-                BuildMeter(value: counter.reps, target: game.todayTarget)
-                    .padding(.top, 18)
+                WallProgressView(reps: counter.reps, target: game.todayTarget, accent: game.klass.accent)
+                    .frame(maxWidth: 230)
+                    .padding(.top, 16)
                 (Text(String(format: "%03d", counter.reps)).foregroundColor(AscendColor.textHi)
                     + Text(" / \(String(format: "%03d", game.todayTarget))").foregroundColor(AscendColor.textFaint))
                     .font(.system(size: 26, weight: .bold, design: .monospaced))

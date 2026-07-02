@@ -11,6 +11,10 @@ struct LevelCompleteView: View {
     var onMap: () -> Void = {}
 
     var body: some View {
+        content.onAppear { AudioManager.shared.sfx("clear") }
+    }
+
+    private var content: some View {
         ArcadeScreen(background: AscendColor.screen) {
             VStack(spacing: 0) {
                 FakeStatusBar()
