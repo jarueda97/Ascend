@@ -97,11 +97,12 @@ final class ExerciseCounter: ObservableObject {
         return now - last >= minRepInterval
     }
 
-    #if DEBUG
+    /// Seeds a fixed state for screenshots/previews. Only invoked behind runtime
+    /// demo flags, so it's inert in production (kept out of #if DEBUG so the demo
+    /// call sites still compile in Release).
     func debugSeed(reps: Int, feedback: Feedback, angle: Double) {
         self.reps = reps; self.feedback = feedback; self.smoothedAngle = angle
     }
-    #endif
 
     // MARK: joint angles
 

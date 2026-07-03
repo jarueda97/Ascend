@@ -49,6 +49,7 @@ targets:
         UIRequiredDeviceCapabilities:
           - front-facing-camera
         UIRequiresFullScreen: true
+        ITSAppUsesNonExemptEncryption: false
         NSCameraUsageDescription: Ascend usa la cámara para contar tus repeticiones y verificar tu técnica en cada nivel.
 
 schemes:
