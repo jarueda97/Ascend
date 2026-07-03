@@ -91,4 +91,25 @@ final class StoreManager: ObservableObject {
     /// Unlock in the simulator without a StoreKit config attached.
     func debugUnlock() { isSubscribed = true }
     #endif
+
+    /// Beta/TestFlight escape hatch so testers aren't trapped by the hard paywall
+    /// before the App Store Connect products exist. No-op consequence on the real
+    /// store (gated by AppEnv.isBeta at the call site).
+    func grantBetaAccess() { isSubscribed = true }
+}
+
+/// Build-environment detection.
+enum AppEnv {
+    /// The app was installed from TestFlight (or is running in a StoreKit sandbox).
+    static var isSandbox: Bool {
+        Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
+    }
+    /// Debug builds or TestFlight/sandbox builds — NOT a real App Store install.
+    static var isBeta: Bool {
+        #if DEBUG
+        return true
+        #else
+        return isSandbox
+        #endif
+    }
 }

@@ -147,12 +147,13 @@ struct PaywallView: View {
                     .multilineTextAlignment(.center).padding(.horizontal, 24)
             }
 
-            #if DEBUG
-            Button { store.debugUnlock() } label: {
-                Text("DEBUG: simular compra").font(.system(size: 10, design: .monospaced))
-                    .foregroundStyle(AscendColor.textFaint)
-            }.buttonStyle(.plain)
-            #endif
+            // Beta/TestFlight escape hatch (hidden on the real App Store).
+            if AppEnv.isBeta {
+                Button { store.grantBetaAccess() } label: {
+                    Text("CONTINUAR (BETA) →").font(.system(size: 11, weight: .bold, design: .monospaced))
+                        .tracking(2).foregroundStyle(AscendColor.textLow)
+                }.buttonStyle(.plain)
+            }
         }
         .padding(.top, 4)
     }
