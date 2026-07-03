@@ -11,7 +11,7 @@ struct MainView: View {
         Group {
             switch tab {
             case 2: ProfileView(game: game, onTab: select)
-            case 1: ShelterView(onTab: select)
+            case 1: ShelterView(game: game, onTab: select)
             default: AscendFlowView(game: game, onTab: select)
             }
         }

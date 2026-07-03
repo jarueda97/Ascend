@@ -17,6 +17,7 @@ struct Profile: Codable {
 
     // Onboarding
     var onboardingDone: Bool = false
+    var introSeen: Bool = false        // the campaign intro cinematic (plays once)
     var goal: String? = nil
     var fitnessLevel: String? = nil
     var daysPerWeek: Int? = nil

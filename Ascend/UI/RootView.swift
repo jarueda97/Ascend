@@ -12,6 +12,7 @@ struct RootView: View {
     @StateObject private var game: GameState
 
     @State private var onboardingDone: Bool
+    @State private var introSeen: Bool
 
     init() {
         let s = ProfileStore()
@@ -28,12 +29,14 @@ struct RootView: View {
         _store = StateObject(wrappedValue: s)
         _game = StateObject(wrappedValue: GameState(store: s))
         _onboardingDone = State(initialValue: s.profile.onboardingDone)
+        _introSeen = State(initialValue: s.profile.introSeen)
     }
 
     var body: some View {
         routed
             .preferredColorScheme(.dark)
             .animation(.easeInOut(duration: 0.3), value: onboardingDone)
+            .animation(.easeInOut(duration: 0.3), value: introSeen)
             .animation(.easeInOut(duration: 0.3), value: storeKit.isSubscribed)
     }
 
@@ -52,6 +55,10 @@ struct RootView: View {
             ProfileView(game: game)
         } else if CommandLine.arguments.contains("-share") {
             ShareView(game: game, stars: 3, reps: 40)
+        } else if CommandLine.arguments.contains("-intro") {
+            IntroStoryView(onDone: {})
+        } else if CommandLine.arguments.contains("-shelter") {
+            ShelterView(game: game)
         } else if CommandLine.arguments.contains("-main") {
             MainView(game: game)
         } else if let s = debugScreen {
@@ -70,6 +77,11 @@ struct RootView: View {
             OnboardingView(store: store) {
                 game.syncClass(store.profile.klass)
                 onboardingDone = true
+            }
+        } else if !introSeen {
+            IntroStoryView {
+                store.profile.introSeen = true
+                introSeen = true
             }
         } else if !storeKit.isSubscribed {
             PaywallView(store: storeKit, klass: game.klass)

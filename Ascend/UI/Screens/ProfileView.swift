@@ -156,24 +156,4 @@ struct ProfileView: View {
     }
 }
 
-/// Refugio (shelter) — not designed yet; placeholder so the tab is real.
-struct ShelterView: View {
-    var onTab: (Int) -> Void = { _ in }
-    var body: some View {
-        ArcadeScreen(background: AscendColor.screen) {
-            VStack(spacing: 0) {
-                FakeStatusBar()
-                Spacer()
-                VStack(spacing: 14) {
-                    Image(systemName: "house.fill").font(.system(size: 44)).foregroundStyle(AscendColor.green).ascendGlow()
-                    Text("REFUGIO").font(.system(size: 22, weight: .bold, design: .monospaced)).tracking(3).foregroundStyle(AscendColor.textHi)
-                    Text("PRÓXIMAMENTE").font(.system(size: 11, design: .monospaced)).tracking(3).foregroundStyle(AscendColor.textLow)
-                }
-                Spacer()
-                AscendTabBar(tabs: ["SECTOR", "REFUGIO", "PERFIL"], activeIndex: 1, onTap: onTab)
-            }
-        }
-    }
-}
-
 #Preview { ProfileView(game: GameState()).preferredColorScheme(.dark) }

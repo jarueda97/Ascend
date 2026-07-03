@@ -211,6 +211,28 @@
 "JEFE · DÍA %lld" = "BOSS · DAY %lld";
 "JEFE" = "BOSS";
 
+/* Intro cinematic */
+"AÑO 15 DESPUÉS DEL COLAPSO." = "YEAR 15 AFTER THE COLLAPSE.";
+"el mundo se apagó. las ciudades murieron. el óxido lo cubrió todo." = "the world went dark. the cities died. the rust covered everything.";
+"quedan pocos que aún pueden hacer el trabajo de reconstruir. los llaman Ascendentes." = "few remain who can still do the work of rebuilding. they call them Ascendants.";
+"Refugio, tu hogar, se está muriendo. muros rotos, sin luz, sin agua." = "the Shelter, your home, is dying. broken walls, no power, no water.";
+"reclama la ciudad, sector por sector. cada repetición levanta una piedra." = "reclaim the city, sector by sector. every rep raises a stone.";
+"la cámara es el árbitro. empieza a subir." = "the camera is the referee. start climbing.";
+"ENTRAR AL REBROTE ►" = "ENTER THE REGROWTH ►";
+"toca para continuar" = "tap to continue";
+
+/* Shelter */
+"TU HOGAR" = "YOUR HOME";
+"SUPERVIVIENTES" = "SURVIVORS";
+"POBLACIÓN" = "POPULATION";
+"cada nivel que superas rescata supervivientes." = "every level you clear rescues survivors.";
+"EL MURO" = "THE WALL";
+"GENERADOR" = "GENERATOR";
+"POZO DE AGUA" = "WATER WELL";
+"ENFERMERÍA" = "INFIRMARY";
+"TORRE DE VIGÍA" = "WATCHTOWER";
+"CONSTRUIDO" = "BUILT";
+
 /* Profile */
 "SUPERVIVIENTE" = "SURVIVOR";
 "%@ · NV %@" = "%@ · LV %@";
