@@ -26,13 +26,14 @@ struct LevelCompleteView: View {
                 FakeStatusBar()
 
                 VStack(spacing: 8) {
-                    Text("SECTOR \(String(format: "%02d", game.sectorIndex)) · DÍA \(String(format: "%02d", game.currentDay))")
+                    Text("SECTOR \(String(format: "%02d", game.sectorIndex)) · DÍA \(String(format: "%02d", max(1, min(game.currentDay - 1, game.totalDays))))")
                         .font(.system(size: 11, design: .monospaced)).tracking(3)
                         .foregroundStyle(AscendColor.textMid)
-                    Text("¡SUPERADO!")
-                        .font(.system(size: 40, weight: .bold, design: .monospaced)).tracking(3)
+                    Text(game.sectorCleared ? "¡SECTOR SUPERADO!" : "¡SUPERADO!")
+                        .font(.system(size: game.sectorCleared ? 32 : 40, weight: .bold, design: .monospaced)).tracking(3)
                         .foregroundStyle(AscendColor.green)
                         .shadow(color: AscendColor.green.opacity(0.9), radius: 14)
+                        .multilineTextAlignment(.center)
                 }
                 .padding(.top, 40)
 
@@ -62,7 +63,7 @@ struct LevelCompleteView: View {
                 Spacer(minLength: 12)
 
                 VStack(spacing: 12) {
-                    ArcadePrimaryButton(title: "SIGUIENTE ►", action: onNext)
+                    ArcadePrimaryButton(title: (game.sectorCleared && game.hasNextSector) ? "SIGUIENTE SECTOR ►" : "SIGUIENTE ►", action: onNext)
                     Button { showShare = true } label: {
                         Text("COMPARTIR").font(.system(size: 14, weight: .bold, design: .monospaced))
                             .tracking(4).foregroundStyle(AscendColor.cyan)

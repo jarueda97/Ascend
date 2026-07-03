@@ -53,7 +53,9 @@ struct AscendFlowView: View {
             LevelCompleteView(game: game, stars: 3,
                               reps: lastReps > 0 ? lastReps : lastTarget,
                               target: max(lastTarget, 1),
-                              onNext: { go(.map) }, onShare: {}, onMap: { go(.map) })
+                              onNext: { game.advanceSectorIfComplete(); go(.map) },
+                              onShare: {},
+                              onMap: { game.advanceSectorIfComplete(); go(.map) })
         }
     }
 

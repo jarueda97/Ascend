@@ -263,6 +263,8 @@
 /* Complete */
 "SECTOR %@ · DÍA %@" = "SECTOR %@ · DAY %@";
 "¡SUPERADO!" = "CLEARED!";
+"¡SECTOR SUPERADO!" = "SECTOR CLEARED!";
+"SIGUIENTE SECTOR ►" = "NEXT SECTOR ►";
 "TIEMPO" = "TIME";
 "FORMA OK" = "FORM OK";
 "GANASTE" = "YOU EARNED";

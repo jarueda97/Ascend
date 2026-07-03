@@ -1,0 +1,124 @@
+{
+  "id": "sector-2",
+  "name": "THE GRID",
+  "theme": "grid",
+  "nodes": [
+    {
+      "id": "s2-d1", "index": 1, "bossFlag": false,
+      "story": {
+        "intro": ["the Shelter's lights flicker and die.", "restore the grid's first line."],
+        "outro": ["one street has light again.", "the kids see the ceiling for the first time in years."]
+      },
+      "movements": [
+        { "exercise": "squat", "targetReps": 14, "restSeconds": 25, "reskin": { "verb": "RESTORE THE LINE", "meterStyle": "wall", "sfx": "clank" } },
+        { "exercise": "squat", "targetReps": 12, "restSeconds": 0, "reskin": { "verb": "TENSION THE CABLE", "meterStyle": "wall", "sfx": "clank" } }
+      ],
+      "starThresholds": { "form": 0.72, "noStop": true }
+    },
+    {
+      "id": "s2-d2", "index": 2, "bossFlag": false,
+      "story": {
+        "intro": ["the north transformer is dead.", "bring it back to life."],
+        "outro": ["the transformer hums again.", "the north breathes electricity."]
+      },
+      "movements": [
+        { "exercise": "squat", "targetReps": 14, "restSeconds": 25, "reskin": { "verb": "RESTORE THE LINE", "meterStyle": "wall", "sfx": "clank" } },
+        { "exercise": "pushup", "targetReps": 10, "restSeconds": 0, "reskin": { "verb": "WIRE THE TRANSFORMER", "meterStyle": "forge", "sfx": "clang" } }
+      ],
+      "starThresholds": { "form": 0.74, "noStop": true }
+    },
+    {
+      "id": "s2-d3", "index": 3, "bossFlag": false,
+      "story": {
+        "intro": ["a whole district in the dark.", "light it up, block by block."],
+        "outro": ["the district glows.", "ten survivors step out of the shadows."]
+      },
+      "movements": [
+        { "exercise": "squat", "targetReps": 16, "restSeconds": 25, "reskin": { "verb": "LIGHT THE DISTRICT", "meterStyle": "wall", "sfx": "clank" } },
+        { "exercise": "pushup", "targetReps": 12, "restSeconds": 25, "reskin": { "verb": "WIRE THE CABLE", "meterStyle": "forge", "sfx": "clang" } },
+        { "exercise": "plank", "holdSeconds": 25, "restSeconds": 0, "reskin": { "verb": "STABILIZE THE VOLTAGE", "meterStyle": "hold", "sfx": "hum" } }
+      ],
+      "starThresholds": { "form": 0.76, "noStop": true }
+    },
+    {
+      "id": "s2-d4", "index": 4, "bossFlag": false,
+      "story": {
+        "intro": ["the substation needs more load.", "feed it with your own effort."],
+        "outro": ["the substation holds.", "the grid reaches east."]
+      },
+      "movements": [
+        { "exercise": "squat", "targetReps": 16, "restSeconds": 25, "reskin": { "verb": "CHARGE THE SUBSTATION", "meterStyle": "wall", "sfx": "clank" } },
+        { "exercise": "pushup", "targetReps": 12, "restSeconds": 25, "reskin": { "verb": "WIRE THE CABLE", "meterStyle": "forge", "sfx": "clang" } },
+        { "exercise": "plank", "holdSeconds": 25, "restSeconds": 0, "reskin": { "verb": "STABILIZE THE VOLTAGE", "meterStyle": "hold", "sfx": "hum" } }
+      ],
+      "starThresholds": { "form": 0.78, "noStop": true }
+    },
+    {
+      "id": "s2-d5", "index": 5, "bossFlag": false,
+      "story": {
+        "intro": ["sparks on the main grid.", "hold the surge."],
+        "outro": ["the main grid is stable.", "good pulse, Ascendant."]
+      },
+      "movements": [
+        { "exercise": "squat", "targetReps": 18, "restSeconds": 25, "reskin": { "verb": "RESTORE THE GRID", "meterStyle": "wall", "sfx": "clank" } },
+        { "exercise": "pushup", "targetReps": 12, "restSeconds": 25, "reskin": { "verb": "WIRE THE CABLE", "meterStyle": "forge", "sfx": "clang" } },
+        { "exercise": "plank", "holdSeconds": 30, "restSeconds": 0, "reskin": { "verb": "HOLD THE SURGE", "meterStyle": "hold", "sfx": "hum" } }
+      ],
+      "starThresholds": { "form": 0.8, "noStop": true }
+    },
+    {
+      "id": "s2-d6", "index": 6, "bossFlag": false,
+      "story": {
+        "intro": ["the hospital needs power now.", "every second counts."],
+        "outro": ["the hospital machines beat.", "today no one dies for lack of light."]
+      },
+      "movements": [
+        { "exercise": "squat", "targetReps": 18, "restSeconds": 25, "reskin": { "verb": "POWER THE HOSPITAL", "meterStyle": "wall", "sfx": "clank" } },
+        { "exercise": "pushup", "targetReps": 14, "restSeconds": 25, "reskin": { "verb": "WIRE THE TRANSFORMER", "meterStyle": "forge", "sfx": "clang" } },
+        { "exercise": "plank", "holdSeconds": 30, "restSeconds": 0, "reskin": { "verb": "HOLD THE CURRENT", "meterStyle": "hold", "sfx": "hum" } }
+      ],
+      "starThresholds": { "form": 0.8, "noStop": true }
+    },
+    {
+      "id": "s2-d7", "index": 7, "bossFlag": false,
+      "story": {
+        "intro": ["overload imminent on the grid.", "spread the load or it all goes dark."],
+        "outro": ["the overload dissipates.", "the city shines brighter than ever."]
+      },
+      "movements": [
+        { "exercise": "squat", "targetReps": 20, "restSeconds": 25, "reskin": { "verb": "SPREAD THE LOAD", "meterStyle": "wall", "sfx": "clank" } },
+        { "exercise": "pushup", "targetReps": 14, "restSeconds": 25, "reskin": { "verb": "WIRE THE CABLE", "meterStyle": "forge", "sfx": "clang" } },
+        { "exercise": "plank", "holdSeconds": 35, "restSeconds": 0, "reskin": { "verb": "STABILIZE", "meterStyle": "hold", "sfx": "hum" } }
+      ],
+      "starThresholds": { "form": 0.82, "noStop": true }
+    },
+    {
+      "id": "s2-d8", "index": 8, "bossFlag": false,
+      "story": {
+        "intro": ["last line before the core.", "ready the grid for what's coming."],
+        "outro": ["the grid is ready.", "something wakes in the core."]
+      },
+      "movements": [
+        { "exercise": "squat", "targetReps": 20, "restSeconds": 25, "reskin": { "verb": "REINFORCE THE GRID", "meterStyle": "wall", "sfx": "clank" } },
+        { "exercise": "pushup", "targetReps": 16, "restSeconds": 25, "reskin": { "verb": "WIRE THE CORE", "meterStyle": "forge", "sfx": "clang" } },
+        { "exercise": "plank", "holdSeconds": 35, "restSeconds": 0, "reskin": { "verb": "HOLD FIRM", "meterStyle": "hold", "sfx": "hum" } }
+      ],
+      "starThresholds": { "form": 0.82, "noStop": true }
+    },
+    {
+      "id": "s2-boss", "index": 9, "bossFlag": true,
+      "story": {
+        "intro": ["THE SENTINEL awoke. the old security AI guards the core.", "hold the grid until it goes dark."],
+        "outro": ["the Sentinel falls silent.", "the whole city lights up. Sector 2 is ours."],
+        "bossName": "THE SENTINEL"
+      },
+      "movements": [
+        { "exercise": "squat", "targetReps": 18, "restSeconds": 20, "reskin": { "verb": "DEFEND THE CORE", "meterStyle": "wall", "sfx": "clank" } },
+        { "exercise": "pushup", "targetReps": 14, "restSeconds": 20, "reskin": { "verb": "OVERLOAD IT", "meterStyle": "forge", "sfx": "clang" } },
+        { "exercise": "plank", "holdSeconds": 40, "restSeconds": 20, "reskin": { "verb": "RESIST ITS PULSE", "meterStyle": "hold", "sfx": "hum" } },
+        { "exercise": "squat", "targetReps": 12, "restSeconds": 0, "reskin": { "verb": "SHUT IT DOWN", "meterStyle": "wall", "sfx": "clank" } }
+      ],
+      "starThresholds": { "form": 0.85, "noStop": true }
+    }
+  ]
+}

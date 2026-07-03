@@ -10,6 +10,7 @@
 		018E6AE06B96DF8D54FF1C87 /* PixelSprite.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFCEE4A940A27A280816DFD0 /* PixelSprite.swift */; };
 		0AD05EEB9E6AB4EF90399675 /* CameraView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDA6068CABBF0525E8086885 /* CameraView.swift */; };
 		1711C0A3C581225641D24976 /* RepCounterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 191C8CB56DFD9101D61B7820 /* RepCounterView.swift */; };
+		17D6D36577A6B086A4684723 /* sector2_en.json in Resources */ = {isa = PBXBuildFile; fileRef = 7A1867363B61658907E8A9E5 /* sector2_en.json */; };
 		186E12368737F578552B5813 /* AscendFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FC3BBAE73F24ED98D1752A3 /* AscendFlowView.swift */; };
 		1918E0FD28167F35CB65EBFB /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A95735E9369EF0116018EC2 /* MainView.swift */; };
 		1A5FF5B9597BE21F46F5BF2C /* ClassEmblem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B9C7873D77DE8B2BCC8B0A6 /* ClassEmblem.swift */; };
@@ -44,6 +45,7 @@
 		B9CC970347FCEB28F912F3DD /* WorkoutAvatar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DB828D2E8F76BBCC92D4272 /* WorkoutAvatar.swift */; };
 		B9F8124111A365AB1F793839 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96DF11549848878CC899CCA5 /* RootView.swift */; };
 		BA88BC74FC897198B216DF30 /* ExerciseCounter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ABFEB33DA0D4B15468602ED /* ExerciseCounter.swift */; };
+		C20A3390E9D32E7C5BFEA697 /* sector2.json in Resources */ = {isa = PBXBuildFile; fileRef = 9E0AEBC6500272FEDFC02D24 /* sector2.json */; };
 		C446AC394A647B06269813B5 /* ShelterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64DA4E983F488D057CA39CB9 /* ShelterView.swift */; };
 		C5614E82B1CF3F0E94618B3E /* rep.wav in Resources */ = {isa = PBXBuildFile; fileRef = 37C5E0D1FADBD4A296E11ED8 /* rep.wav */; };
 		D37777BEC36DB116468EAD85 /* AscendComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46BD09F9A37E15A15E5F50D9 /* AscendComponents.swift */; };
@@ -81,6 +83,7 @@
 		70535B00D1A98379EBC8A5C7 /* AudioManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioManager.swift; sourceTree = "<group>"; };
 		73227EA034D1C11A87DC5D45 /* AscendDesign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AscendDesign.swift; sourceTree = "<group>"; };
 		78F85A6E454B0DF9E7D13E82 /* SectorMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectorMapView.swift; sourceTree = "<group>"; };
+		7A1867363B61658907E8A9E5 /* sector2_en.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = sector2_en.json; sourceTree = "<group>"; };
 		7AE9D05D0912DB4189AFD5E4 /* WorkoutSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSession.swift; sourceTree = "<group>"; };
 		7AF60AC40DCDA7D01D3235FB /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		7FC3BBAE73F24ED98D1752A3 /* AscendFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AscendFlowView.swift; sourceTree = "<group>"; };
@@ -90,6 +93,7 @@
 		8FA5E8B9C16FA4A4F7B6E725 /* StoreManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreManager.swift; sourceTree = "<group>"; };
 		95EF3D0ED4401A68BA9C1AA9 /* CharacterCreatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterCreatorView.swift; sourceTree = "<group>"; };
 		96DF11549848878CC899CCA5 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		9E0AEBC6500272FEDFC02D24 /* sector2.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = sector2.json; sourceTree = "<group>"; };
 		A584C661DACFB9B751F4CC5E /* StoryCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryCardView.swift; sourceTree = "<group>"; };
 		A7EAB7C846BD00B09E2A78C3 /* Ascend.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Ascend.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AFCEE4A940A27A280816DFD0 /* PixelSprite.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PixelSprite.swift; sourceTree = "<group>"; };
@@ -257,6 +261,8 @@
 			children = (
 				C0469379F4FF427F35B7C808 /* sector1_en.json */,
 				4E215EA29AE1931D806D42A4 /* sector1.json */,
+				7A1867363B61658907E8A9E5 /* sector2_en.json */,
+				9E0AEBC6500272FEDFC02D24 /* sector2.json */,
 			);
 			path = Content;
 			sourceTree = "<group>";
@@ -339,6 +345,8 @@
 				C5614E82B1CF3F0E94618B3E /* rep.wav in Resources */,
 				8A3699376EE334CAEA334041 /* sector1.json in Resources */,
 				9107A77E00D4ACB73ED982E9 /* sector1_en.json in Resources */,
+				C20A3390E9D32E7C5BFEA697 /* sector2.json in Resources */,
+				17D6D36577A6B086A4684723 /* sector2_en.json in Resources */,
 				3D45052BD92A8A01AC5DFAC9 /* workout.mp3 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

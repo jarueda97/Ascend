@@ -15,7 +15,7 @@ struct ShelterView: View {
         .init(name: "TORRE DE VIGÍA", unlockDay: 9, accent: AscendColor.violet),
     ]
 
-    private var daysCleared: Int { max(0, game.currentDay - 1) }
+    private var daysCleared: Int { game.totalDaysCleared }
 
     var body: some View {
         ArcadeScreen(background: AscendColor.screen) {

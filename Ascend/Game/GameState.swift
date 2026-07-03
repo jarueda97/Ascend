@@ -9,26 +9,46 @@ final class GameState: ObservableObject {
     @Published var xp: Int
     @Published var survivors: Int
     @Published var currentDay: Int
+    @Published private(set) var currentSector: Int
+    @Published private(set) var sector: SectorDef
 
-    let sector: SectorDef
-    let sectorIndex = 1
     private let store: ProfileStore?
 
     init(store: ProfileStore? = nil) {
         self.store = store
-        self.sector = CampaignLoader.loadSector1()
         let p = store?.profile ?? Profile()
+        let sec = max(1, p.currentSector)
+        currentSector = sec
+        sector = CampaignLoader.loadSector(sec)
         klass = p.klass
         streak = p.streak
         xp = p.xp
         survivors = p.survivors
-        currentDay = min(max(1, p.currentDay), max(1, CampaignLoader.loadSector1().nodes.count))
+        currentDay = min(max(1, p.currentDay), max(1, CampaignLoader.loadSector(sec).nodes.count) + 1)
     }
 
     // MARK: Sector-derived
 
+    var sectorIndex: Int { currentSector }
     var sectorName: String { sector.name }
     var totalDays: Int { sector.nodes.count }
+    var totalDaysCleared: Int { store?.profile.clearedNodeIds.count ?? (currentDay - 1) }
+    var sectorCleared: Bool { currentDay > totalDays }
+    var hasNextSector: Bool { currentSector < CampaignLoader.sectorCount() }
+
+    /// After clearing a sector's boss, advance into the next sector (if any).
+    func advanceSectorIfComplete() {
+        guard sectorCleared, hasNextSector else { return }
+        currentSector += 1
+        currentDay = 1
+        sector = CampaignLoader.loadSector(currentSector)
+        guard let store else { return }
+        var pr = store.profile
+        pr.currentSector = currentSector
+        pr.currentDay = 1
+        pr.lastShownDay = 1
+        store.profile = pr
+    }
 
     var todayNode: LevelDef {
         sector.nodes.first(where: { $0.index == currentDay }) ?? sector.nodes.last ?? sector.nodes[0]
@@ -75,7 +95,8 @@ final class GameState: ObservableObject {
 
         guard let store else { return }
         var p = store.profile
-        p.klass = klass; p.streak = streak; p.xp = xp; p.survivors = survivors; p.currentDay = currentDay
+        p.klass = klass; p.streak = streak; p.xp = xp; p.survivors = survivors
+        p.currentSector = currentSector; p.currentDay = currentDay
         if !p.clearedNodeIds.contains(id) { p.clearedNodeIds.append(id) }
         p.totalReps += reps
         if wasBoss { p.raidsWon += 1 }
@@ -111,6 +132,7 @@ final class GameState: ObservableObject {
         p.streak = streak
         p.xp = xp
         p.survivors = survivors
+        p.currentSector = currentSector
         p.currentDay = currentDay
         if let cleared, !p.clearedNodeIds.contains(cleared) { p.clearedNodeIds.append(cleared) }
         store.profile = p

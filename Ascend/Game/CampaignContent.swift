@@ -52,12 +52,13 @@ struct StarThresholds: Decodable {
 }
 
 enum CampaignLoader {
-    /// Loads Sector 1 from the bundle, picking the localized content file for the
-    /// current language (English → sector1_en, otherwise Spanish sector1). Falls
-    /// back to a tiny built-in sector if the resource is missing.
-    static func loadSector1() -> SectorDef {
+    /// Loads a sector (1-based) from the bundle, picking the localized file for the
+    /// current language (English → sectorN_en, otherwise Spanish sectorN). Falls
+    /// back to sector 1, then a tiny built-in sector.
+    static func loadSector(_ index: Int) -> SectorDef {
         let english = Locale.current.language.languageCode?.identifier == "en"
-        let names = english ? ["sector1_en", "sector1"] : ["sector1", "sector1_en"]
+        let base = "sector\(max(1, index))"
+        let names = english ? ["\(base)_en", base] : [base, "\(base)_en"]
         for name in names {
             if let url = Bundle.main.url(forResource: name, withExtension: "json"),
                let data = try? Data(contentsOf: url),
@@ -65,7 +66,19 @@ enum CampaignLoader {
                 return sector
             }
         }
-        return fallback
+        return index == 1 ? fallback : loadSector(1)
+    }
+
+    static func loadSector1() -> SectorDef { loadSector(1) }
+
+    /// How many sectorN.json files ship in the bundle (probes 1…20).
+    static func sectorCount() -> Int {
+        var n = 0
+        for i in 1...20 {
+            if Bundle.main.url(forResource: "sector\(i)", withExtension: "json") != nil
+                || Bundle.main.url(forResource: "sector\(i)_en", withExtension: "json") != nil { n = i } else { break }
+        }
+        return max(1, n)
     }
 
     private static let fallback = SectorDef(

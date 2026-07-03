@@ -21,8 +21,9 @@ struct RootView: View {
         if args.contains("-reset") { s.reset() }
         if let i = args.firstIndex(of: "-day"), i + 1 < args.count, let d = Int(args[i + 1]) {
             var p = s.profile
-            p.currentDay = d; p.onboardingDone = true
+            p.currentDay = d; p.onboardingDone = true; p.introSeen = true
             p.lastShownDay = args.contains("-walk") ? max(1, d - 1) : d   // -walk demos the map walk
+            if let j = args.firstIndex(of: "-sector"), j + 1 < args.count, let sec = Int(args[j + 1]) { p.currentSector = sec }
             s.profile = p
         }
         #endif
