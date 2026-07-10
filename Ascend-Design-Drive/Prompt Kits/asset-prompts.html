@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascend — Asset Prompts</title>
+<style>
+  :root{ --green:#2EE66D; --deep:#0EA34E; --screen:#050508; --panel:#101015;
+         --panel2:#15151a; --border:#26262e; --text:#EDEDF2; --mid:#A6A6B2;
+         --low:#6b6b78; --amber:#FFC24B; --red:#FF3B3B; --cyan:#57e0ff; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--screen);color:var(--text);
+    font-family:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;line-height:1.55;
+    background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px);}
+  .wrap{max-width:900px;margin:0 auto;padding:26px 20px 90px}
+  h1{font-size:26px;letter-spacing:1px;margin:6px 0 2px}
+  h1 span{color:var(--green);text-shadow:0 0 14px rgba(46,230,109,.5)}
+  .sub{color:var(--low);font-size:13px;margin-bottom:26px}
+  .batch{margin-top:34px}
+  .batchhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    border-bottom:2px solid var(--border);padding-bottom:8px;margin-bottom:16px}
+  .batchhead h2{font-size:14px;letter-spacing:3px;color:var(--deep);margin:0}
+  .tool{font-size:10px;letter-spacing:1px;color:var(--screen);background:var(--green);
+    padding:3px 8px;border-radius:5px;font-weight:700}
+  .batchhead .count{color:var(--low);font-size:11px}
+  .copyall{margin-left:auto;font-family:inherit;font-size:11px;font-weight:700;letter-spacing:1px;
+    color:var(--cyan);background:transparent;border:2px solid var(--border);border-radius:8px;
+    padding:6px 12px;cursor:pointer}
+  .copyall:hover{border-color:var(--cyan)}
+  .card{background:var(--panel);border:2px solid var(--border);border-radius:12px;
+    box-shadow:6px 6px 0 #000;padding:16px 18px;margin-bottom:14px}
+  .card .top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .card .name{font-size:15px;font-weight:700;letter-spacing:.5px}
+  .card .file{font-size:11px;color:var(--amber)}
+  .card .desc{font-size:12px;color:var(--mid);margin-bottom:10px}
+  .prompt{background:var(--panel2);border:1px solid var(--border);border-radius:8px;
+    padding:12px 14px;font-size:12.5px;color:var(--text);white-space:pre-wrap;user-select:all}
+  .copy{margin-top:10px;font-family:inherit;font-size:12px;font-weight:700;letter-spacing:1px;
+    color:var(--screen);background:var(--green);border:0;border-radius:8px;
+    padding:8px 16px;cursor:pointer;box-shadow:3px 3px 0 #000}
+  .copy:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+  .copy.done{background:var(--cyan)}
+  .foot{margin-top:40px;color:var(--low);font-size:11px;border-top:2px solid var(--border);padding-top:14px}
+  .foot code{color:var(--mid)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ASCEND — <span>ASSET PROMPTS</span></h1>
+  <div class="sub">Generation prompts for the missing assets, by batch. Tap a prompt's button to copy it, or "Copy batch" to grab a whole set. Drop the generated files at the paths shown.</div>
+
+  <!-- ===================== MUSIC ===================== -->
+  <div class="batch" id="batch-music">
+    <div class="batchhead">
+      <h2>MUSIC</h2><span class="tool">SUNO</span>
+      <span class="count">3 tracks · instrumental · loop where noted</span>
+      <button class="copyall" onclick="copyBatch('music')">COPY BATCH ▸</button>
+    </div>
+
+    <div class="card" data-batch="music">
+      <div class="top"><span class="name">Boss Raid theme</span><span class="file">→ Ascend/Audio/music/boss.mp3</span></div>
+      <div class="desc">Plays on boss / raid days — should feel higher-stakes than the normal workout track.</div>
+      <div class="prompt">Dark aggressive retro synthwave boss-battle theme, driving 140 BPM, distorted arpeggiated synth bass, pounding electronic drums, tense minor key, industrial post-apocalyptic, sharp chiptune stabs, urgent but heroic, no vocals, instrumental, seamless loop</div>
+      <button class="copy" onclick="copyOne(this)">COPY PROMPT</button>
+    </div>
+
+    <div class="card" data-batch="music">
+      <div class="top"><span class="name">Sector Cleared / Victory</span><span class="file">→ Ascend/Audio/music/victory.mp3</span></div>
+      <div class="desc">Short triumphant sting when a sector is fully cleared.</div>
+      <div class="prompt">Triumphant retro arcade victory fanfare, bright major-key chiptune synths over warm synthwave pads, rising heroic melody, celebratory, 8-bit + synthwave, short (8–12s), no vocals, instrumental</div>
+      <button class="copy" onclick="copyOne(this)">COPY PROMPT</button>
+    </div>
+
+    <div class="card" data-batch="music">
+      <div class="top"><span class="name">Shelter / Refugio ambient</span><span class="file">→ Ascend/Audio/music/shelter.mp3</span></div>
+      <div class="desc">Calm background for the Refugio tab — rebuilding-after-the-apocalypse mood.</div>
+      <div class="prompt">Calm hopeful ambient synthwave, slow 80 BPM, warm analog pads, gentle repeating arpeggio, reflective rebuilding-after-the-apocalypse mood, minimal and spacious, no vocals, instrumental, seamless loop</div>
+      <button class="copy" onclick="copyOne(this)">COPY PROMPT</button>
+    </div>
+  </div>
+
+  <!-- ===================== SFX ===================== -->
+  <div class="batch" id="batch-sfx">
+    <div class="batchhead">
+      <h2>SOUND EFFECTS</h2><span class="tool">ELEVENLABS</span>
+      <span class="count">7 effects · short · export WAV</span>
+      <button class="copyall" onclick="copyBatch('sfx')">COPY BATCH ▸</button>
+    </div>
+
+    <div class="card" data-batch="sfx">
+      <div class="top"><span class="name">Achievement unlock</span><span class="file">→ Ascend/Audio/sfx/unlock.wav</span></div>
+      <div class="desc">Plays when a medal/badge is earned.</div>
+      <div class="prompt">Bright rewarding arcade achievement-unlock chime, quick ascending sparkle with a soft shimmer tail, retro 8-bit, celebratory, ~1 second</div>
+      <button class="copy" onclick="copyOne(this)">COPY PROMPT</button>
+    </div>
+
+    <div class="card" data-batch="sfx">
+      <div class="top"><span class="name">Level up</span><span class="file">→ Ascend/Audio/sfx/levelup.wav</span></div>
+      <div class="desc">XP level-up / rank-up moment.</div>
+      <div class="prompt">Ascending arcade power-up, retro synth glissando rising in pitch, triumphant, punchy, ~1 second</div>
+      <button class="copy" onclick="copyOne(this)">COPY PROMPT</button>
+    </div>
+
+    <div class="card" data-batch="sfx">
+      <div class="top"><span class="name">Boss hit / raid impact</span><span class="file">→ Ascend/Audio/sfx/boss_hit.wav</span></div>
+      <div class="desc">Heavy impact during boss reps.</div>
+      <div class="prompt">Heavy aggressive impact, distorted sub-bass thud with a sharp metallic clang, arcade boss hit, punchy and short, ~0.6 second</div>
+      <button class="copy" onclick="copyOne(this)">COPY PROMPT</button>
+    </div>
+
+    <div class="card" data-batch="sfx">
+      <div class="top"><span class="name">Streak ignite</span><span class="file">→ Ascend/Audio/sfx/streak.wav</span></div>
+      <div class="desc">When the streak counter ticks up / a streak milestone hits.</div>
+      <div class="prompt">Short whoosh igniting into a warm fire crackle, energetic and bright, arcade flavour, ~0.8 second</div>
+      <button class="copy" onclick="copyOne(this)">COPY PROMPT</button>
+    </div>
+
+    <div class="card" data-batch="sfx">
+      <div class="top"><span class="name">Rest countdown beep</span><span class="file">→ Ascend/Audio/sfx/countdown.wav</span></div>
+      <div class="desc">Ticks during the rest timer between sets.</div>
+      <div class="prompt">Single short clean UI beep, crisp retro arcade tone, neutral pitch, ~0.2 second</div>
+      <button class="copy" onclick="copyOne(this)">COPY PROMPT</button>
+    </div>
+
+    <div class="card" data-batch="sfx">
+      <div class="top"><span class="name">Wall stone placed</span><span class="file">→ Ascend/Audio/sfx/stone.wav</span></div>
+      <div class="desc">Each rep lays a stone on the wall meter.</div>
+      <div class="prompt">Chunky heavy stone block slamming into place, deep thud with a small gravel/debris tail, satisfying and weighty, ~0.5 second</div>
+      <button class="copy" onclick="copyOne(this)">COPY PROMPT</button>
+    </div>
+
+    <div class="card" data-batch="sfx">
+      <div class="top"><span class="name">Sector clear fanfare</span><span class="file">→ Ascend/Audio/sfx/fanfare.wav</span></div>
+      <div class="desc">Short flourish on the level-complete screen.</div>
+      <div class="prompt">Short triumphant arcade fanfare, bright synth-brass stabs resolving upward, victory feel, 8-bit + synthwave, ~1.5 seconds</div>
+      <button class="copy" onclick="copyOne(this)">COPY PROMPT</button>
+    </div>
+  </div>
+
+  <!-- ===================== PATCHES ===================== -->
+  <div class="batch" id="batch-patches">
+    <div class="batchhead">
+      <h2>ACHIEVEMENT PATCHES</h2><span class="tool">IMAGE</span>
+      <span class="count">9 badges · 1024×1024 · transparent bg · no text · one style for consistency</span>
+      <button class="copyall" onclick="copyBatch('patches')">COPY BATCH ▸</button>
+    </div>
+
+    <div class="card" data-batch="patches">
+      <div class="top"><span class="name">First Day</span><span class="file">→ patch_first_day</span></div>
+      <div class="desc">Earned on your first cleared day.</div>
+      <div class="prompt">Cool video-game achievement patch, circular embroidered morale-patch emblem with a bold stitched border, retro-arcade CRT aesthetic, neon green (#2EE66D) with amber accents on near-black, post-apocalyptic city-rebuild theme, high-contrast iconic centered symbol, readable at small size, transparent background, no text, 1024x1024. Central emblem: a single glowing brick being set in place with a sunrise cresting over a ruined skyline — a first step.</div>
+      <button class="copy" onclick="copyOne(this)">COPY PROMPT</button>
+    </div>
+
+    <div class="card" data-batch="patches">
+      <div class="top"><span class="name">Bricklayer</span><span class="file">→ patch_builder</span></div>
+      <div class="desc">Clear 5 days.</div>
+      <div class="prompt">Cool video-game achievement patch, circular embroidered morale-patch emblem with a bold stitched border, retro-arcade CRT aesthetic, neon green (#2EE66D) with amber accents on near-black, post-apocalyptic city-rebuild theme, high-contrast iconic centered symbol, transparent background, no text, 1024x1024. Central emblem: a mason's trowel crossed over a stack of bricks with a half-built wall behind it.</div>
+      <button class="copy" onclick="copyOne(this)">COPY PROMPT</button>
+    </div>
+
+    <div class="card" data-batch="patches">
+      <div class="top"><span class="name">On a Streak</span><span class="file">→ patch_streak3</span></div>
+      <div class="desc">3-day streak.</div>
+      <div class="prompt">Cool video-game achievement patch, circular embroidered morale-patch emblem with a bold stitched border, retro-arcade CRT aesthetic, amber and neon-green flames on near-black, post-apocalyptic theme, high-contrast iconic centered symbol, transparent background, no text, 1024x1024. Central emblem: three stylized rising flames, energetic and clean.</div>
+      <button class="copy" onclick="copyOne(this)">COPY PROMPT</button>
+    </div>
+
+    <div class="card" data-batch="patches">
+      <div class="top"><span class="name">Unstoppable</span><span class="file">→ patch_streak7</span></div>
+      <div class="desc">7-day streak.</div>
+      <div class="prompt">Cool video-game achievement patch, circular embroidered morale-patch emblem with a bold stitched border, retro-arcade CRT aesthetic, blazing amber-green on near-black, post-apocalyptic theme, high-contrast iconic centered symbol, transparent background, no text, 1024x1024. Central emblem: a roaring comet / a single large flame with motion streaks — pure momentum and speed.</div>
+      <button class="copy" onclick="copyOne(this)">COPY PROMPT</button>
+    </div>
+
+    <div class="card" data-batch="patches">
+      <div class="top"><span class="name">1st Raid</span><span class="file">→ patch_raid1</span></div>
+      <div class="desc">Win your first boss raid.</div>
+      <div class="prompt">Cool video-game achievement patch, circular embroidered morale-patch emblem with a bold stitched border, retro-arcade CRT aesthetic, red and neon-green on near-black, gritty post-apocalyptic theme, high-contrast iconic centered symbol, transparent background, no text, 1024x1024. Central emblem: a battered riot shield with a lightning-bolt crack across it — a first battle survived.</div>
+      <button class="copy" onclick="copyOne(this)">COPY PROMPT</button>
+    </div>
+
+    <div class="card" data-batch="patches">
+      <div class="top"><span class="name">Warlord</span><span class="file">→ patch_raid2</span></div>
+      <div class="desc">Win 2 boss raids.</div>
+      <div class="prompt">Cool video-game achievement patch, circular embroidered morale-patch emblem with a bold stitched border, retro-arcade CRT aesthetic, menacing red and neon-green on near-black, gritty post-apocalyptic wasteland theme, high-contrast iconic centered symbol, transparent background, no text, 1024x1024. Central emblem: a wasteland raider skull wearing a jagged scrap-metal crown, crossed sledgehammers behind it.</div>
+      <button class="copy" onclick="copyOne(this)">COPY PROMPT</button>
+    </div>
+
+    <div class="card" data-batch="patches">
+      <div class="top"><span class="name">Wall x100</span><span class="file">→ patch_wall</span></div>
+      <div class="desc">100 total reps.</div>
+      <div class="prompt">Cool video-game achievement patch, circular embroidered morale-patch emblem with a bold stitched border, retro-arcade CRT aesthetic, neon green on near-black, post-apocalyptic city-rebuild theme, high-contrast iconic centered symbol, transparent background, no text, 1024x1024. Central emblem: a tall, sturdy fortified city wall / rampart, complete and standing strong.</div>
+      <button class="copy" onclick="copyOne(this)">COPY PROMPT</button>
+    </div>
+
+    <div class="card" data-batch="patches">
+      <div class="top"><span class="name">Quarry</span><span class="file">→ patch_quarry</span></div>
+      <div class="desc">500 total reps.</div>
+      <div class="prompt">Cool video-game achievement patch, circular embroidered morale-patch emblem with a bold stitched border, retro-arcade CRT aesthetic, cyan and neon-green on near-black, post-apocalyptic theme, high-contrast iconic centered symbol, transparent background, no text, 1024x1024. Central emblem: a pickaxe striking a face of stone blocks, chips flying — raw material for the rebuild.</div>
+      <button class="copy" onclick="copyOne(this)">COPY PROMPT</button>
+    </div>
+
+    <div class="card" data-batch="patches">
+      <div class="top"><span class="name">Legend</span><span class="file">→ patch_legend</span></div>
+      <div class="desc">1,000 total reps.</div>
+      <div class="prompt">Cool video-game achievement patch, circular embroidered morale-patch emblem with a bold stitched border, retro-arcade CRT aesthetic, violet and gold on near-black, epic post-apocalyptic theme, high-contrast iconic centered symbol, transparent background, no text, 1024x1024. Central emblem: a laurel wreath encircling a bright star above a heroic monument-statue silhouette — legendary status.</div>
+      <button class="copy" onclick="copyOne(this)">COPY PROMPT</button>
+    </div>
+  </div>
+
+  <!-- ===================== ALT ICONS ===================== -->
+  <div class="batch" id="batch-icons">
+    <div class="batchhead">
+      <h2>ALTERNATE APP ICONS</h2><span class="tool">IMAGE</span>
+      <span class="count">4 class icons · 1024×1024 · OPAQUE full-bleed · no transparency · no rounded corners (iOS masks)</span>
+      <button class="copyall" onclick="copyBatch('icons')">COPY BATCH ▸</button>
+    </div>
+
+    <div class="card" data-batch="icons">
+      <div class="top"><span class="name">Bastion (green)</span><span class="file">→ AppIcon-Bastion</span></div>
+      <div class="desc">Strength / legs class. Unlockable icon perk.</div>
+      <div class="prompt">iOS app icon, 1024x1024, OPAQUE full-bleed square (NO transparency, NO rounded corners — the system masks it), retro-arcade CRT aesthetic with subtle scanlines, near-black #0B0B0E background, centered bold emblem of a fortified wall / bastion shield, neon green (#2EE66D) glow, high contrast, iconic, no text.</div>
+      <button class="copy" onclick="copyOne(this)">COPY PROMPT</button>
+    </div>
+
+    <div class="card" data-batch="icons">
+      <div class="top"><span class="name">Demolisher (amber)</span><span class="file">→ AppIcon-Demolisher</span></div>
+      <div class="desc">Power / push class.</div>
+      <div class="prompt">iOS app icon, 1024x1024, OPAQUE full-bleed square (NO transparency, NO rounded corners), retro-arcade CRT aesthetic with subtle scanlines, near-black #0B0B0E background, centered bold emblem of crossed sledgehammers / a clenched demolition fist, amber (#FFC24B) glow, high contrast, iconic, no text.</div>
+      <button class="copy" onclick="copyOne(this)">COPY PROMPT</button>
+    </div>
+
+    <div class="card" data-batch="icons">
+      <div class="top"><span class="name">Messenger (cyan)</span><span class="file">→ AppIcon-Messenger</span></div>
+      <div class="desc">Cardio class.</div>
+      <div class="prompt">iOS app icon, 1024x1024, OPAQUE full-bleed square (NO transparency, NO rounded corners), retro-arcade CRT aesthetic with subtle scanlines, near-black #0B0B0E background, centered bold emblem of a winged boot / a forward speed-bolt with motion streaks, cyan (#57e0ff) glow, high contrast, iconic, no text.</div>
+      <button class="copy" onclick="copyOne(this)">COPY PROMPT</button>
+    </div>
+
+    <div class="card" data-batch="icons">
+      <div class="top"><span class="name">Engineer (violet)</span><span class="file">→ AppIcon-Engineer</span></div>
+      <div class="desc">Core / holds class.</div>
+      <div class="prompt">iOS app icon, 1024x1024, OPAQUE full-bleed square (NO transparency, NO rounded corners), retro-arcade CRT aesthetic with subtle scanlines, near-black #0B0B0E background, centered bold emblem of an interlocking gear with a wrench, violet (#B98CFF) glow, high contrast, iconic, no text.</div>
+      <button class="copy" onclick="copyOne(this)">COPY PROMPT</button>
+    </div>
+  </div>
+
+  <!-- ===================== VIDEO ===================== -->
+  <div class="batch" id="batch-video">
+    <div class="batchhead">
+      <h2>APP PREVIEW VIDEO</h2><span class="tool">SCREEN RECORD</span>
+      <span class="count">~28s · portrait 886×1920 · record from the app, add captions</span>
+      <button class="copyall" onclick="copyBatch('video')">COPY BATCH ▸</button>
+    </div>
+
+    <div class="card" data-batch="video">
+      <div class="top"><span class="name">Shot 1 · Hook</span><span class="file">0–3s · Workout HUD</span></div>
+      <div class="desc">Open on the money shot — the camera judging a real rep.</div>
+      <div class="prompt">RECORD: Workout HUD mid-squat — the blue pose skeleton tracking the body, the "DOWN!" cue, the rep counter ticking 003 → 004, a stone dropping on the wall meter.
+CAPTION: "The camera counts every rep."</div>
+      <button class="copy" onclick="copyOne(this)">COPY SHOT</button>
+    </div>
+
+    <div class="card" data-batch="video">
+      <div class="top"><span class="name">Shot 2 · No cheating</span><span class="file">3–7s · Workout HUD</span></div>
+      <div class="desc">The differentiator — shallow reps don't count.</div>
+      <div class="prompt">RECORD: A half-depth squat that does NOT increment the counter, then a full-depth rep that DOES (counter jumps, rep flash).
+CAPTION: "No cheat reps. Ever."</div>
+      <button class="copy" onclick="copyOne(this)">COPY SHOT</button>
+    </div>
+
+    <div class="card" data-batch="video">
+      <div class="top"><span class="name">Shot 3 · The map</span><span class="file">7–12s · Sector map</span></div>
+      <div class="desc">Show it's a game, not a workout log.</div>
+      <div class="prompt">RECORD: The sector overworld map — the survivor sprite walking node → node along the trail, cleared nodes glowing green, the red boss node at the top.
+CAPTION: "Every day is a level."</div>
+      <button class="copy" onclick="copyOne(this)">COPY SHOT</button>
+    </div>
+
+    <div class="card" data-batch="video">
+      <div class="top"><span class="name">Shot 4 · Rebuild</span><span class="file">12–16s · Level complete</span></div>
+      <div class="desc">Payoff — the city comes back.</div>
+      <div class="prompt">RECORD: The wall meter filling as reps complete, into the "¡SECTOR SUPERADO!" / "SECTOR CLEARED" screen with stars.
+CAPTION: "Rebuild the city, one rep at a time."</div>
+      <button class="copy" onclick="copyOne(this)">COPY SHOT</button>
+    </div>
+
+    <div class="card" data-batch="video">
+      <div class="top"><span class="name">Shot 5 · Choose your survivor</span><span class="file">16–20s · Character / classes</span></div>
+      <div class="desc">Identity + replayability.</div>
+      <div class="prompt">RECORD: The character creator / class select — switching between the 4 classes, each pixel avatar + emblem animating in.
+CAPTION: "Choose your survivor."</div>
+      <button class="copy" onclick="copyOne(this)">COPY SHOT</button>
+    </div>
+
+    <div class="card" data-batch="video">
+      <div class="top"><span class="name">Shot 6 · Build the habit</span><span class="file">20–25s · Profile</span></div>
+      <div class="desc">Retention hook — streak + badges.</div>
+      <div class="prompt">RECORD: The Profile tab — the streak counter, the THIS WEEK strip, and the MEDALS badge grid lighting up (a badge unlocking).
+CAPTION: "Build the habit. Earn the medals."</div>
+      <button class="copy" onclick="copyOne(this)">COPY SHOT</button>
+    </div>
+
+    <div class="card" data-batch="video">
+      <div class="top"><span class="name">Shot 7 · CTA</span><span class="file">25–28s · Logo</span></div>
+      <div class="desc">Close on the brand + call to action.</div>
+      <div class="prompt">RECORD: The app icon / "ASCEND — THE REGROWTH" wordmark on the CRT-green background, scanline shimmer.
+CAPTION: "Start Sector 1 today. Free to begin."</div>
+      <button class="copy" onclick="copyOne(this)">COPY SHOT</button>
+    </div>
+  </div>
+
+  <div class="foot">
+    After generating: music → <code>Ascend/Audio/music/</code> (mp3), SFX → <code>Ascend/Audio/sfx/</code> (wav). Trim silence + normalize before dropping in (see <code>docs/AUDIO.md</code>). ElevenLabs SFX keep it short; Suno set to "Instrumental."
+  </div>
+</div>
+
+<script>
+  function flash(btn, label){
+    const old = btn.textContent;
+    btn.textContent = label; btn.classList.add('done');
+    setTimeout(()=>{ btn.textContent = old; btn.classList.remove('done'); }, 1200);
+  }
+  function copyOne(btn){
+    const text = btn.parentElement.querySelector('.prompt').textContent;
+    navigator.clipboard.writeText(text).then(()=>flash(btn,'COPIED ✓'));
+  }
+  function copyBatch(id){
+    const cards = document.querySelectorAll('.card[data-batch="'+id+'"]');
+    const lines = [];
+    cards.forEach(c=>{
+      const name = c.querySelector('.name').textContent;
+      const p = c.querySelector('.prompt').textContent;
+      lines.push('# '+name+'\n'+p);
+    });
+    const btn = document.querySelector('#batch-'+id+' .copyall');
+    navigator.clipboard.writeText(lines.join('\n\n')).then(()=>flash(btn,'COPIED ✓'));
+  }
+</script>
+</body>
+</html>
