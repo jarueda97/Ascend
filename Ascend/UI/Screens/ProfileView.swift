@@ -16,6 +16,7 @@ struct ProfileView: View {
                         statsGrid
                         thisWeek
                         medals
+                        iconPicker
                         settingsRow
                     }
                     .padding(.horizontal, 20).padding(.top, 8).padding(.bottom, 20)
@@ -67,7 +68,7 @@ struct ProfileView: View {
 
     private var statsGrid: some View {
         LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
-            statCard("RACHA ACTUAL", String(format: "%03d", game.streak), AscendColor.amber)
+            statCard("RACHA ACTUAL", String(format: "%03d", game.currentStreak), AscendColor.amber)
             statCard("REPS TOTALES", String(format: "%05d", game.totalReps), AscendColor.green)
             statCard("SECTORES", String(format: "%03d", game.currentDay > game.totalDays ? 1 : 0), AscendColor.textHi)
             statCard("INCURSIONES", String(format: "%03d", game.raidsWon), AscendColor.red)
@@ -115,34 +116,98 @@ struct ProfileView: View {
     }
 
     private var medals: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("MEDALLAS").font(.system(size: 9, design: .monospaced)).tracking(2).foregroundStyle(AscendColor.textLow)
-            HStack(spacing: 12) {
-                medal("★", "PERFECTO", AscendColor.amber, unlocked: game.streak > 0)
-                medal("▦", "MURO x100", AscendColor.green, unlocked: game.totalReps >= 100)
-                medal("▓", "1ª INCURSIÓN", AscendColor.red, unlocked: game.raidsWon >= 1)
-                lockedMedal()
-                lockedMedal()
+        let unlocked = Achievements.unlockedCount(game)
+        return VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text("MEDALLAS").font(.system(size: 9, design: .monospaced)).tracking(2).foregroundStyle(AscendColor.textLow)
+                Spacer()
+                Text("\(unlocked)/\(Achievements.all.count)")
+                    .font(.system(size: 9, weight: .bold, design: .monospaced)).tracking(1)
+                    .foregroundStyle(AscendColor.textMid)
+            }
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 3), spacing: 14) {
+                ForEach(Achievements.all) { badge($0) }
             }
         }
     }
 
-    private func medal(_ icon: String, _ label: String, _ color: Color, unlocked: Bool) -> some View {
-        VStack(spacing: 2) {
-            Text(unlocked ? icon : "?").font(.system(size: 16, weight: .bold)).foregroundStyle(unlocked ? color : AscendColor.textFaint)
-            if unlocked {
-                Text(LocalizedStringKey(label)).font(.system(size: 6, design: .monospaced)).tracking(1)
-                    .foregroundStyle(AscendColor.textMid).lineLimit(1).minimumScaleFactor(0.7)
-            }
+    @ViewBuilder private func badgeIcon(_ a: Achievement, done: Bool) -> some View {
+        Image(a.imageName).resizable().scaledToFit().padding(7)
+            .grayscale(done ? 0 : 1).opacity(done ? 1 : 0.4)
+    }
+
+    private func badge(_ a: Achievement) -> some View {
+        let val = a.current(game)
+        let done = a.isUnlocked(game)
+        return VStack(spacing: 6) {
+            badgeIcon(a, done: done)
+                .frame(maxWidth: .infinity).frame(height: 58)
+                .background(RoundedRectangle(cornerRadius: 10).fill(done ? a.accent.opacity(0.14) : AscendColor.panel))
+                .overlay(RoundedRectangle(cornerRadius: 10).stroke(done ? a.accent : AscendColor.border, lineWidth: 2))
+                .compositingGroup().ascendHardShadow(offset: 3)
+            Text(a.title)
+                .font(.system(size: 7, weight: .bold, design: .monospaced)).tracking(0.5)
+                .foregroundStyle(done ? AscendColor.textHi : AscendColor.textLow)
+                .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.75)
+                .frame(height: 18)
+            Text(done ? "✓" : "\(min(val, a.goal))/\(a.goal)")
+                .font(.system(size: 8, weight: .bold, design: .monospaced))
+                .foregroundStyle(done ? a.accent : AscendColor.textMid)
         }
-        .frame(width: 58, height: 58)
+    }
+
+    // MARK: app icon picker
+
+    /// Class-emblem alternate icons (Kling-generated). nil = default Visor icon.
+    /// `preview` is a plain imageset copy — compiled alternate appiconsets can't
+    /// be loaded via UIImage(named:).
+    private static let icons: [(label: String, name: String?, preview: String)] = [
+        ("VISOR", nil, "icon_preview_visor"),
+        ("BASTIÓN", "AppIcon-Bastion", "icon_preview_bastion"),
+        ("DEMOLEDOR", "AppIcon-Demolisher", "icon_preview_demolisher"),
+        ("MENSAJERO", "AppIcon-Messenger", "icon_preview_messenger"),
+        ("INGENIERO", "AppIcon-Engineer", "icon_preview_engineer"),
+    ]
+
+    @State private var currentIcon: String? = UIApplication.shared.alternateIconName
+
+    private var iconPicker: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("ICONO DE LA APP")
+                .font(.system(size: 9, design: .monospaced)).tracking(2)
+                .foregroundStyle(AscendColor.textLow)
+            HStack(spacing: 10) {
+                ForEach(Self.icons, id: \.label) { icon in
+                    Button {
+                        UIApplication.shared.setAlternateIconName(icon.name) { error in
+                            if error == nil { currentIcon = icon.name }
+                        }
+                    } label: {
+                        VStack(spacing: 5) {
+                            Image(icon.preview)
+                                .resizable()
+                                .frame(width: 52, height: 52)
+                            .clipShape(RoundedRectangle(cornerRadius: 12))
+                            .overlay(RoundedRectangle(cornerRadius: 12)
+                                .stroke(currentIcon == icon.name ? AscendColor.green : AscendColor.border,
+                                        lineWidth: currentIcon == icon.name ? 3 : 2))
+                            Text(icon.label)
+                                .font(.system(size: 7, weight: .bold, design: .monospaced)).tracking(1)
+                                .foregroundStyle(currentIcon == icon.name ? AscendColor.green : AscendColor.textLow)
+                        }
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .frame(maxWidth: .infinity)
+        }
+        .padding(14)
         .background(RoundedRectangle(cornerRadius: 10).fill(AscendColor.panel))
-        .overlay(RoundedRectangle(cornerRadius: 10).stroke(unlocked ? color : AscendColor.border, lineWidth: 2))
-        .compositingGroup().ascendHardShadow(offset: 3)
-        .opacity(unlocked ? 1 : 0.7)
+        .overlay(RoundedRectangle(cornerRadius: 10).stroke(AscendColor.border, lineWidth: 2))
+        .compositingGroup().ascendHardShadow(offset: 4)
     }
 
-    private func lockedMedal() -> some View { medal("", "", AscendColor.textFaint, unlocked: false) }
+    // MARK: settings
 
     private var settingsRow: some View {
         HStack {

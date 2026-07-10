@@ -9,6 +9,7 @@ struct StoryCardView: View {
     let sectorLabel: String        // "SECTOR 1 · EL MURO" or "▓ INCURSIÓN ▓ · SAQUEADORES DEL YERMO"
     let body_: String
     var bossMeta: String? = nil    // "JEFE · NIVEL 08"
+    var artName: String? = nil     // .intro → full-bleed scene · .incursion → framed boss portrait
     var onContinue: () -> Void = {}
 
     @State private var cursorOn = true
@@ -17,11 +18,18 @@ struct StoryCardView: View {
 
     var body: some View {
         ZStack {
-            RuinedCityBackdrop(
-                tint: variant == .intro ? Color(red: 0.055, green: 0.055, blue: 0.075)
-                                        : Color(red: 0.071, green: 0.051, blue: 0.055),
-                caption: variant == .intro ? "[ arte del sector · ciudad en ruinas ]"
-                                           : "[ arte de incursión · portón sur ]")
+            if variant == .intro, let artName {
+                Color.clear
+                    .overlay(Image(artName).resizable().scaledToFill())
+                    .clipped()
+                    .overlay(AscendColor.ink.opacity(0.5))
+                    .ignoresSafeArea()
+            } else {
+                RuinedCityBackdrop(
+                    tint: variant == .intro ? Color(red: 0.055, green: 0.055, blue: 0.075)
+                                            : Color(red: 0.071, green: 0.051, blue: 0.055),
+                    caption: "")
+            }
 
             VStack(spacing: 0) {
                 FakeStatusBar()
@@ -39,6 +47,10 @@ struct StoryCardView: View {
                 }
 
                 Spacer()
+                if variant == .incursion, let artName {
+                    bossPortrait(artName)
+                    Spacer()
+                }
                 textbox
                     .padding(.horizontal, 16).padding(.bottom, 28)
             }
@@ -49,6 +61,17 @@ struct StoryCardView: View {
         .overlay(alignment: .center) { Scanlines() }
         .contentShape(Rectangle())
         .onTapGesture(perform: onContinue)
+    }
+
+    /// The boss reveal — framed portrait between the alert banner and the textbox.
+    private func bossPortrait(_ name: String) -> some View {
+        Image(name)
+            .resizable().scaledToFit()
+            .frame(maxWidth: 290)
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+            .overlay(RoundedRectangle(cornerRadius: 12).stroke(AscendColor.red, lineWidth: 3))
+            .compositingGroup().ascendHardShadow(offset: 6)
+            .padding(.top, 14)
     }
 
     private var textbox: some View {

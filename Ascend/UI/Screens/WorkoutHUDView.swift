@@ -52,7 +52,7 @@ struct WorkoutHUDView: View {
             Scanlines()
         }
         .task {
-            AudioManager.shared.playMusic("workout")
+            AudioManager.shared.playMusic(game.todayIsBoss ? "boss" : "workout")
             if effectiveDemo { counter.debugSeed(reps: 7, feedback: .bottom, angle: 96); return }
             counter.configure(for: session.current.exercise)   // first set
             await camera.requestAccessAndConfigure(); camera.start()
@@ -63,7 +63,7 @@ struct WorkoutHUDView: View {
         .onReceive(restTick) { _ in if session.phase == .rest { session.tickRest() } }
         .onChange(of: counter.reps) { old, new in
             guard session.phase == .exercise, new > old else { return }
-            AudioManager.shared.sfx("rep", orElse: "impact", volume: 0.9, pitchVary: 0.94...1.06)
+            AudioManager.shared.sfx(game.todayIsBoss ? "boss_hit" : "rep", orElse: "impact", volume: 0.9, pitchVary: 0.94...1.06)
             UIImpactFeedbackGenerator(style: .rigid).impactOccurred(intensity: 1.0)
             if session.onReps(new) {            // this set is done
                 counter.reset()

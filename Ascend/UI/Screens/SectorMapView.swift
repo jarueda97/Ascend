@@ -6,6 +6,7 @@ import SwiftUI
 struct SectorMapView: View {
     @ObservedObject var game: GameState
     var onPlayToday: () -> Void = {}
+    var onEndless: () -> Void = {}
     var onTab: (Int) -> Void = { _ in }
 
     // Node centers in a 390×520 design space (day 1 bottom-left → boss top).
@@ -45,11 +46,32 @@ struct SectorMapView: View {
             }
             Spacer()
             HStack(spacing: 8) {
-                miniStat("RACHA", String(format: "%03d", game.streak), AscendColor.amber)
+                hordeChip
+                miniStat("RACHA", String(format: "%03d", game.currentStreak), AscendColor.amber)
                 miniStat("SUPERV.", String(format: "%03d", game.survivors), AscendColor.green)
             }
         }
         .padding(.horizontal, 16).padding(.top, 8).padding(.bottom, 4)
+    }
+
+    /// Daily endless-mode entry — dimmed once today's run is spent.
+    private var hordeChip: some View {
+        Button(action: onEndless) {
+            VStack(spacing: 1) {
+                Text("HORDA").font(.system(size: 8, design: .monospaced)).tracking(1)
+                    .foregroundStyle(AscendColor.textLow)
+                Text("∞").font(.system(size: 14, weight: .bold, design: .monospaced))
+                    .foregroundStyle(game.endlessPlayedToday ? AscendColor.textFaint : AscendColor.red)
+            }
+            .padding(.horizontal, 9).padding(.vertical, 6)
+            .background(RoundedRectangle(cornerRadius: 8).fill(AscendColor.panel))
+            .overlay(RoundedRectangle(cornerRadius: 8)
+                .stroke(game.endlessPlayedToday ? AscendColor.border : AscendColor.red, lineWidth: 2))
+            .compositingGroup().ascendHardShadow(offset: 3)
+            .frame(minWidth: 44, minHeight: 44)   // HIG hit target; visual chip stays small
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 
     private func miniStat(_ label: LocalizedStringKey, _ value: String, _ color: Color) -> some View {
@@ -81,17 +103,12 @@ struct SectorMapView: View {
     }
 
     private func backdrop(_ size: CGSize) -> some View {
-        Canvas { ctx, _ in
-            // faint ruined skyline
-            let b = AscendColor.slot
-            let rects: [CGRect] = [
-                .init(x: 14, y: size.height * 0.10, width: 42, height: size.height * 0.16),
-                .init(x: size.width - 52, y: size.height * 0.30, width: 34, height: size.height * 0.12),
-                .init(x: 10, y: size.height * 0.52, width: 28, height: size.height * 0.10),
-                .init(x: size.width - 40, y: size.height * 0.62, width: 30, height: size.height * 0.14),
-            ]
-            for r in rects { ctx.fill(Path(r), with: .color(b.opacity(0.5))) }
-        }
+        // A city that visibly rebuilds as you clear the sector.
+        CityBackdrop(theme: game.sector.theme,
+                     cleared: max(0, game.currentDay - 1),
+                     total: game.totalDays,
+                     accent: game.klass.accent)
+            .frame(width: size.width, height: size.height)
     }
 
     private func paths(_ size: CGSize) -> some View {

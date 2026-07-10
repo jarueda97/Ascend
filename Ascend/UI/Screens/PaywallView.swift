@@ -4,7 +4,7 @@ import StoreKit
 /// Hard paywall shown after onboarding. No dismiss — the only ways forward are
 /// subscribing or restoring a purchase. Three plans (semanal / mensual / anual
 /// con prueba), annual highlighted.
-struct PaywallView: View {
+struct LegacyPaywallView: View {
     @ObservedObject var store: StoreManager
     var klass: AscendClass
 
@@ -146,14 +146,6 @@ struct PaywallView: View {
                 Text(err).font(.system(size: 9, design: .monospaced)).foregroundStyle(AscendColor.red)
                     .multilineTextAlignment(.center).padding(.horizontal, 24)
             }
-
-            // Beta/TestFlight escape hatch (hidden on the real App Store).
-            if AppEnv.isBeta {
-                Button { store.grantBetaAccess() } label: {
-                    Text("CONTINUAR (BETA) →").font(.system(size: 11, weight: .bold, design: .monospaced))
-                        .tracking(2).foregroundStyle(AscendColor.textLow)
-                }.buttonStyle(.plain)
-            }
         }
         .padding(.top, 4)
     }
@@ -170,5 +162,5 @@ struct PaywallView: View {
 }
 
 #Preview {
-    PaywallView(store: StoreManager(), klass: .bastion).preferredColorScheme(.dark)
+    LegacyPaywallView(store: StoreManager(), klass: .bastion).preferredColorScheme(.dark)
 }

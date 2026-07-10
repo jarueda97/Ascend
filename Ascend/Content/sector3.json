@@ -1,0 +1,416 @@
+{
+  "id": "sector-3",
+  "name": "LOS CAMPOS",
+  "theme": "fields",
+  "nodes": [
+    {
+      "id": "s3-d1",
+      "index": 1,
+      "bossFlag": false,
+      "story": {
+        "intro": [
+          "la tierra es ceniza muerta.",
+          "rómpela y despiértala."
+        ],
+        "outro": [
+          "el primer surco respira.",
+          "algo verde podría crecer aquí."
+        ]
+      },
+      "movements": [
+        {
+          "exercise": "squat",
+          "targetReps": 16,
+          "restSeconds": 25,
+          "reskin": {
+            "verb": "ARA LA TIERRA",
+            "meterStyle": "wall",
+            "sfx": "clank"
+          }
+        },
+        {
+          "exercise": "squat",
+          "targetReps": 14,
+          "restSeconds": 0,
+          "reskin": {
+            "verb": "ROMPE EL SURCO",
+            "meterStyle": "wall",
+            "sfx": "clank"
+          }
+        }
+      ],
+      "starThresholds": {
+        "form": 0.75,
+        "noStop": true
+      }
+    },
+    {
+      "id": "s3-d2",
+      "index": 2,
+      "bossFlag": false,
+      "story": {
+        "intro": [
+          "tienes semillas del viejo mundo.",
+          "siémbralas hondo."
+        ],
+        "outro": [
+          "las semillas duermen bajo tierra.",
+          "ahora esperan la lluvia."
+        ]
+      },
+      "movements": [
+        {
+          "exercise": "pushup",
+          "targetReps": 12,
+          "restSeconds": 20,
+          "reskin": {
+            "verb": "HUNDE LA SEMILLA",
+            "meterStyle": "forge",
+            "sfx": "clang"
+          }
+        },
+        {
+          "exercise": "squat",
+          "targetReps": 16,
+          "restSeconds": 0,
+          "reskin": {
+            "verb": "CUBRE EL SURCO",
+            "meterStyle": "wall",
+            "sfx": "clank"
+          }
+        }
+      ],
+      "starThresholds": {
+        "form": 0.75,
+        "noStop": true
+      }
+    },
+    {
+      "id": "s3-d3",
+      "index": 3,
+      "bossFlag": false,
+      "story": {
+        "intro": [
+          "el campo no beberá sin agua.",
+          "cava el canal desde el pozo."
+        ],
+        "outro": [
+          "el agua corre por el surco.",
+          "la tierra bebe por primera vez."
+        ]
+      },
+      "movements": [
+        {
+          "exercise": "plank",
+          "holdSeconds": 25,
+          "restSeconds": 20,
+          "reskin": {
+            "verb": "SOSTÉN EL CANAL",
+            "meterStyle": "hold",
+            "sfx": "hum"
+          }
+        },
+        {
+          "exercise": "squat",
+          "targetReps": 16,
+          "restSeconds": 0,
+          "reskin": {
+            "verb": "ABRE LA COMPUERTA",
+            "meterStyle": "wall",
+            "sfx": "clank"
+          }
+        }
+      ],
+      "starThresholds": {
+        "form": 0.75,
+        "noStop": true
+      }
+    },
+    {
+      "id": "s3-d4",
+      "index": 4,
+      "bossFlag": false,
+      "story": {
+        "intro": [
+          "la maleza del yermo lo ahoga todo.",
+          "arráncala de raíz."
+        ],
+        "outro": [
+          "el sembradío queda limpio.",
+          "los brotes ven el sol."
+        ]
+      },
+      "movements": [
+        {
+          "exercise": "squat",
+          "targetReps": 18,
+          "restSeconds": 20,
+          "reskin": {
+            "verb": "ARRANCA LA MALEZA",
+            "meterStyle": "wall",
+            "sfx": "clank"
+          }
+        },
+        {
+          "exercise": "squat",
+          "targetReps": 16,
+          "restSeconds": 20,
+          "reskin": {
+            "verb": "LIMPIA EL SURCO",
+            "meterStyle": "wall",
+            "sfx": "clank"
+          }
+        },
+        {
+          "exercise": "squat",
+          "targetReps": 14,
+          "restSeconds": 0,
+          "reskin": {
+            "verb": "REMUEVE LA RAÍZ",
+            "meterStyle": "wall",
+            "sfx": "clank"
+          }
+        }
+      ],
+      "starThresholds": {
+        "form": 0.75,
+        "noStop": true
+      }
+    },
+    {
+      "id": "s3-d5",
+      "index": 5,
+      "bossFlag": false,
+      "story": {
+        "intro": [
+          "las heladas del yermo matan lo tierno.",
+          "levanta el invernadero."
+        ],
+        "outro": [
+          "el cristal atrapa el calor.",
+          "dentro, siempre es primavera."
+        ]
+      },
+      "movements": [
+        {
+          "exercise": "pushup",
+          "targetReps": 14,
+          "restSeconds": 20,
+          "reskin": {
+            "verb": "LEVANTA EL INVERNADERO",
+            "meterStyle": "forge",
+            "sfx": "clang"
+          }
+        },
+        {
+          "exercise": "plank",
+          "holdSeconds": 25,
+          "restSeconds": 0,
+          "reskin": {
+            "verb": "APUNTALA EL MARCO",
+            "meterStyle": "hold",
+            "sfx": "hum"
+          }
+        }
+      ],
+      "starThresholds": {
+        "form": 0.75,
+        "noStop": true
+      }
+    },
+    {
+      "id": "s3-d6",
+      "index": 6,
+      "bossFlag": false,
+      "story": {
+        "intro": [
+          "la presa está seca.",
+          "aguanta la compuerta mientras se llena."
+        ],
+        "outro": [
+          "el embalse rebosa.",
+          "el campo tendrá agua todo el año."
+        ]
+      },
+      "movements": [
+        {
+          "exercise": "squat",
+          "targetReps": 18,
+          "restSeconds": 20,
+          "reskin": {
+            "verb": "CARGA LA PRESA",
+            "meterStyle": "wall",
+            "sfx": "clank"
+          }
+        },
+        {
+          "exercise": "plank",
+          "holdSeconds": 30,
+          "restSeconds": 0,
+          "reskin": {
+            "verb": "AGUANTA LA COMPUERTA",
+            "meterStyle": "hold",
+            "sfx": "hum"
+          }
+        }
+      ],
+      "starThresholds": {
+        "form": 0.75,
+        "noStop": true
+      }
+    },
+    {
+      "id": "s3-d7",
+      "index": 7,
+      "bossFlag": false,
+      "story": {
+        "intro": [
+          "la cosecha madura atrae carroñeros.",
+          "monta guardia toda la noche."
+        ],
+        "outro": [
+          "el amanecer llega intacto.",
+          "ni un grano perdido."
+        ]
+      },
+      "movements": [
+        {
+          "exercise": "squat",
+          "targetReps": 20,
+          "restSeconds": 20,
+          "reskin": {
+            "verb": "DEFIENDE EL SEMBRADÍO",
+            "meterStyle": "wall",
+            "sfx": "clank"
+          }
+        },
+        {
+          "exercise": "pushup",
+          "targetReps": 16,
+          "restSeconds": 0,
+          "reskin": {
+            "verb": "EMPUJA LA CERCA",
+            "meterStyle": "forge",
+            "sfx": "clang"
+          }
+        }
+      ],
+      "starThresholds": {
+        "form": 0.75,
+        "noStop": true
+      }
+    },
+    {
+      "id": "s3-d8",
+      "index": 8,
+      "bossFlag": false,
+      "story": {
+        "intro": [
+          "está lista.",
+          "trae toda la cosecha antes de que caiga la lluvia."
+        ],
+        "outro": [
+          "el granero está lleno.",
+          "Refugio no pasará hambre este invierno."
+        ]
+      },
+      "movements": [
+        {
+          "exercise": "squat",
+          "targetReps": 18,
+          "restSeconds": 20,
+          "reskin": {
+            "verb": "SIEGA EL TRIGO",
+            "meterStyle": "wall",
+            "sfx": "clank"
+          }
+        },
+        {
+          "exercise": "pushup",
+          "targetReps": 14,
+          "restSeconds": 20,
+          "reskin": {
+            "verb": "CARGA LOS SACOS",
+            "meterStyle": "forge",
+            "sfx": "clang"
+          }
+        },
+        {
+          "exercise": "plank",
+          "holdSeconds": 25,
+          "restSeconds": 0,
+          "reskin": {
+            "verb": "APUNTALA EL GRANERO",
+            "meterStyle": "hold",
+            "sfx": "hum"
+          }
+        }
+      ],
+      "starThresholds": {
+        "form": 0.75,
+        "noStop": true
+      }
+    },
+    {
+      "id": "s3-d9",
+      "index": 9,
+      "bossFlag": true,
+      "story": {
+        "intro": [
+          "LA PLAGA desciende sobre los campos —",
+          "una nube viva que devora todo lo verde. defiéndelos."
+        ],
+        "outro": [
+          "la plaga se dispersa, hambrienta y rota.",
+          "los campos sobreviven. la ciudad comerá."
+        ]
+      },
+      "movements": [
+        {
+          "exercise": "squat",
+          "targetReps": 22,
+          "restSeconds": 20,
+          "reskin": {
+            "verb": "DEFIENDE EL SEMBRADÍO",
+            "meterStyle": "wall",
+            "sfx": "clank"
+          }
+        },
+        {
+          "exercise": "pushup",
+          "targetReps": 18,
+          "restSeconds": 20,
+          "reskin": {
+            "verb": "APLASTA EL ENJAMBRE",
+            "meterStyle": "forge",
+            "sfx": "clang"
+          }
+        },
+        {
+          "exercise": "plank",
+          "holdSeconds": 30,
+          "restSeconds": 20,
+          "reskin": {
+            "verb": "PROTEGE EL GRANERO",
+            "meterStyle": "hold",
+            "sfx": "hum"
+          }
+        },
+        {
+          "exercise": "squat",
+          "targetReps": 20,
+          "restSeconds": 0,
+          "reskin": {
+            "verb": "ÚLTIMA COSECHA",
+            "meterStyle": "wall",
+            "sfx": "clank"
+          }
+        }
+      ],
+      "starThresholds": {
+        "form": 0.85,
+        "noStop": true
+      }
+    }
+  ]
+}

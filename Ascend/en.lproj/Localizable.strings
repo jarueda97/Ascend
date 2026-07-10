@@ -273,3 +273,59 @@
 "SIGUIENTE ►" = "NEXT ►";
 "COMPARTIR" = "SHARE";
 "volver al mapa" = "back to map";
+
+/* Streak reminder notifications */
+"🔥 Racha de %d días" = "🔥 %d-day streak";
+"No la rompas — el nivel de hoy te espera." = "Don't break it — today's level is waiting.";
+"La ciudad te necesita" = "The city needs you";
+"Empieza el nivel de hoy y comienza tu racha." = "Start today's level and begin your streak.";
+"Tu racha está en riesgo" = "Your streak is at risk";
+"Un nivel al día mantiene la ciudad en pie. No la abandones." = "One level a day keeps the city standing. Don't abandon it.";
+"El muro se está cayendo" = "The wall is crumbling";
+"Tus sobrevivientes te esperan. Vuelve a la campaña hoy." = "Your survivors are waiting. Come back to the campaign today.";
+
+/* Achievement badge titles */
+"PRIMER DÍA" = "FIRST DAY";
+"ALBAÑIL" = "BRICKLAYER";
+"EN RACHA" = "ON A STREAK";
+"IMPARABLE" = "UNSTOPPABLE";
+"1ª INCURSIÓN" = "1ST RAID";
+"SEÑOR DE LA GUERRA" = "WARLORD";
+"MURO x100" = "WALL x100";
+"CANTERA" = "QUARRY";
+"LEYENDA" = "LEGEND";
+
+/* Endless mode — LA HORDA */
+"APLASTA LA HORDA" = "CRUSH THE HORDE";
+"DERRIBA LA HORDA" = "KNOCK DOWN THE HORDE";
+"AGUANTA LA LÍNEA" = "HOLD THE LINE";
+"∞ MODO INFINITO ∞" = "∞ ENDLESS MODE ∞";
+"LA HORDA" = "THE HORDE";
+"OLEADAS SIN FIN · CADA VEZ MÁS DURAS" = "ENDLESS WAVES · EACH ONE HARDER";
+"1 REP VERIFICADA = 1 PUNTO" = "1 VERIFIED REP = 1 POINT";
+"RETÍRATE CUANDO NO PUEDAS MÁS" = "RETREAT WHEN YOU CAN'T GO ON";
+"SOLO 1 INTENTO POR DÍA" = "ONLY 1 ATTEMPT PER DAY";
+"TU RÉCORD" = "YOUR BEST";
+"HOY" = "TODAY";
+"USADO" = "USED";
+"LISTO" = "READY";
+"YA LUCHASTE HOY · VUELVE MAÑANA" = "YOU ALREADY FOUGHT TODAY · COME BACK TOMORROW";
+"ENFRENTAR LA HORDA ►" = "FACE THE HORDE ►";
+"CLASIFICACIÓN 🏆" = "LEADERBOARD 🏆";
+"HORDA" = "HORDE";
+"LA HORDA · OLEADA %@" = "THE HORDE · WAVE %@";
+"PTS %@" = "PTS %@";
+"OLEADA REPELIDA" = "WAVE REPELLED";
+"SIGUIENTE · OLEADA %@ · %lld %@" = "NEXT · WAVE %@ · %lld %@";
+"SEG" = "SEC";
+"■ RETIRADA" = "■ RETREAT";
+"1 SENTADILLA = 1 PUNTO" = "1 SQUAT = 1 POINT";
+"1 FLEXIÓN = 1 PUNTO" = "1 PUSH-UP = 1 POINT";
+"1 SEGUNDO = 1 PUNTO" = "1 SECOND = 1 POINT";
+"∞ LA HORDA ∞" = "∞ THE HORDE ∞";
+"¡NUEVO RÉCORD!" = "NEW RECORD!";
+"RETIRADA" = "RETREAT";
+"PUNTUACIÓN" = "SCORE";
+"OLEADAS" = "WAVES";
+"XP GANADA" = "XP EARNED";
+"PUNTUACIÓN ENVIADA A LA CLASIFICACIÓN" = "SCORE SUBMITTED TO THE LEADERBOARD";

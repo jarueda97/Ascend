@@ -14,7 +14,12 @@ struct LevelCompleteView: View {
 
     var body: some View {
         content
-            .onAppear { AudioManager.shared.sfx("clear") }
+            .onAppear {
+                if game.sectorCleared {
+                    AudioManager.shared.playMusic("victory", volume: 0.5)
+                    AudioManager.shared.sfx("fanfare", orElse: "clear")
+                } else { AudioManager.shared.sfx("clear") }
+            }
             .sheet(isPresented: $showShare) {
                 ShareView(game: game, stars: stars, reps: reps)
             }
@@ -56,7 +61,7 @@ struct LevelCompleteView: View {
                 // Gains
                 HStack(spacing: 12) {
                     gainTile("GANASTE", "+150 XP", AscendColor.cyan)
-                    gainTile("RACHA +1", String(format: "%03d", game.streak + 1), AscendColor.amber)
+                    gainTile("RACHA", String(format: "%03d", game.currentStreak), AscendColor.amber)
                 }
                 .padding(.horizontal, 24).padding(.top, 14)
 

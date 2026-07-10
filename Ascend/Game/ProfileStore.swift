@@ -6,6 +6,8 @@ import SwiftUI
 struct Profile: Codable {
     var klass: AscendClass = .bastion
     var streak: Int = 0
+    var bestStreak: Int = 0            // longest streak ever (achievements use this, so they never re-lock)
+    var lastPlayedDate: String? = nil  // "yyyy-MM-dd" of the last cleared day (drives the daily streak)
     var xp: Int = 0
     var survivors: Int = 0
     var currentSector: Int = 1
@@ -15,6 +17,13 @@ struct Profile: Codable {
     var totalReps: Int = 0
     var raidsWon: Int = 0
     var playedDates: [String] = []     // "yyyy-MM-dd" of each completed day (for the week strip)
+
+    // Endless (LA HORDA) — optionals so profiles saved before this feature still decode.
+    var lastEndlessDate: String? = nil // "yyyy-MM-dd" of the last run; gates one run per day
+    var endlessBest: Int? = nil        // best run score (total verified reps)
+    var endlessRuns: Int? = nil        // lifetime run count
+    var lastEndlessScore: Int? = nil   // most recent run's score (re-stamped on alias change)
+    var hordaAlias: String? = nil      // display name on the global CloudKit board
 
     // Onboarding
     var onboardingDone: Bool = false

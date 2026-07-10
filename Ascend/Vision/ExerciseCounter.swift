@@ -132,13 +132,16 @@ final class ExerciseCounter: ObservableObject {
             guard let a, let b else { return a ?? b }
             return CGPoint(x: (a.x + b.x) / 2, y: (a.y + b.y) / 2)
         }
+        // Ankles are frequently out of frame / undetected in a plank — fall back to
+        // knees so the pose still resolves.
+        let lower = mid(s.leftAnkle, s.rightAnkle) ?? mid(s.leftKnee, s.rightKnee)
         guard let sh = mid(s.leftShoulder, s.rightShoulder),
               let hp = mid(s.leftHip, s.rightHip),
-              let an = mid(s.leftAnkle, s.rightAnkle) else { return nil }
-        let angle = angleDeg(sh, hp, an)
+              let lo = lower else { return nil }
+        let angle = angleDeg(sh, hp, lo)
         guard angle.isFinite else { return nil }
-        let straight = angle > 150
-        let horizontal = abs(sh.x - an.x) > abs(sh.y - an.y)
+        let straight = angle > 140                              // a bit more forgiving than 150
+        let horizontal = abs(sh.x - lo.x) >= abs(sh.y - lo.y)   // torso spans wider than tall
         return (angle, straight && horizontal)
     }
 }

@@ -66,7 +66,8 @@ enum CampaignLoader {
                 return sector
             }
         }
-        return index == 1 ? fallback : loadSector(1)
+        // No bundled file → procedurally generate (endless campaign).
+        return SectorGenerator.make(index: index, english: english)
     }
 
     static func loadSector1() -> SectorDef { loadSector(1) }

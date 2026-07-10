@@ -1,0 +1,416 @@
+{
+  "id": "sector-3",
+  "name": "THE FIELDS",
+  "theme": "fields",
+  "nodes": [
+    {
+      "id": "s3-d1",
+      "index": 1,
+      "bossFlag": false,
+      "story": {
+        "intro": [
+          "the soil is dead ash.",
+          "break it open and wake it."
+        ],
+        "outro": [
+          "the first furrow breathes.",
+          "something green could grow here."
+        ]
+      },
+      "movements": [
+        {
+          "exercise": "squat",
+          "targetReps": 16,
+          "restSeconds": 25,
+          "reskin": {
+            "verb": "TILL THE SOIL",
+            "meterStyle": "wall",
+            "sfx": "clank"
+          }
+        },
+        {
+          "exercise": "squat",
+          "targetReps": 14,
+          "restSeconds": 0,
+          "reskin": {
+            "verb": "BREAK THE FURROW",
+            "meterStyle": "wall",
+            "sfx": "clank"
+          }
+        }
+      ],
+      "starThresholds": {
+        "form": 0.75,
+        "noStop": true
+      }
+    },
+    {
+      "id": "s3-d2",
+      "index": 2,
+      "bossFlag": false,
+      "story": {
+        "intro": [
+          "you have seeds from the old world.",
+          "plant them deep."
+        ],
+        "outro": [
+          "the seeds sleep underground.",
+          "now they wait for rain."
+        ]
+      },
+      "movements": [
+        {
+          "exercise": "pushup",
+          "targetReps": 12,
+          "restSeconds": 20,
+          "reskin": {
+            "verb": "PRESS THE SEED",
+            "meterStyle": "forge",
+            "sfx": "clang"
+          }
+        },
+        {
+          "exercise": "squat",
+          "targetReps": 16,
+          "restSeconds": 0,
+          "reskin": {
+            "verb": "COVER THE FURROW",
+            "meterStyle": "wall",
+            "sfx": "clank"
+          }
+        }
+      ],
+      "starThresholds": {
+        "form": 0.75,
+        "noStop": true
+      }
+    },
+    {
+      "id": "s3-d3",
+      "index": 3,
+      "bossFlag": false,
+      "story": {
+        "intro": [
+          "the field won't drink without water.",
+          "dig the channel from the well."
+        ],
+        "outro": [
+          "water runs down the furrow.",
+          "the soil drinks for the first time."
+        ]
+      },
+      "movements": [
+        {
+          "exercise": "plank",
+          "holdSeconds": 25,
+          "restSeconds": 20,
+          "reskin": {
+            "verb": "HOLD THE CHANNEL",
+            "meterStyle": "hold",
+            "sfx": "hum"
+          }
+        },
+        {
+          "exercise": "squat",
+          "targetReps": 16,
+          "restSeconds": 0,
+          "reskin": {
+            "verb": "OPEN THE GATE",
+            "meterStyle": "wall",
+            "sfx": "clank"
+          }
+        }
+      ],
+      "starThresholds": {
+        "form": 0.75,
+        "noStop": true
+      }
+    },
+    {
+      "id": "s3-d4",
+      "index": 4,
+      "bossFlag": false,
+      "story": {
+        "intro": [
+          "wasteland weeds choke everything.",
+          "tear them out by the root."
+        ],
+        "outro": [
+          "the field is clear.",
+          "the sprouts see the sun."
+        ]
+      },
+      "movements": [
+        {
+          "exercise": "squat",
+          "targetReps": 18,
+          "restSeconds": 20,
+          "reskin": {
+            "verb": "RIP THE WEEDS",
+            "meterStyle": "wall",
+            "sfx": "clank"
+          }
+        },
+        {
+          "exercise": "squat",
+          "targetReps": 16,
+          "restSeconds": 20,
+          "reskin": {
+            "verb": "CLEAR THE ROW",
+            "meterStyle": "wall",
+            "sfx": "clank"
+          }
+        },
+        {
+          "exercise": "squat",
+          "targetReps": 14,
+          "restSeconds": 0,
+          "reskin": {
+            "verb": "PULL THE ROOT",
+            "meterStyle": "wall",
+            "sfx": "clank"
+          }
+        }
+      ],
+      "starThresholds": {
+        "form": 0.75,
+        "noStop": true
+      }
+    },
+    {
+      "id": "s3-d5",
+      "index": 5,
+      "bossFlag": false,
+      "story": {
+        "intro": [
+          "wasteland frost kills the tender shoots.",
+          "raise the greenhouse."
+        ],
+        "outro": [
+          "the glass traps the heat.",
+          "inside, it's always spring."
+        ]
+      },
+      "movements": [
+        {
+          "exercise": "pushup",
+          "targetReps": 14,
+          "restSeconds": 20,
+          "reskin": {
+            "verb": "RAISE THE GREENHOUSE",
+            "meterStyle": "forge",
+            "sfx": "clang"
+          }
+        },
+        {
+          "exercise": "plank",
+          "holdSeconds": 25,
+          "restSeconds": 0,
+          "reskin": {
+            "verb": "BRACE THE FRAME",
+            "meterStyle": "hold",
+            "sfx": "hum"
+          }
+        }
+      ],
+      "starThresholds": {
+        "form": 0.75,
+        "noStop": true
+      }
+    },
+    {
+      "id": "s3-d6",
+      "index": 6,
+      "bossFlag": false,
+      "story": {
+        "intro": [
+          "the reservoir is dry.",
+          "hold the gate while it fills."
+        ],
+        "outro": [
+          "the reservoir overflows.",
+          "the field will have water all year."
+        ]
+      },
+      "movements": [
+        {
+          "exercise": "squat",
+          "targetReps": 18,
+          "restSeconds": 20,
+          "reskin": {
+            "verb": "LOAD THE DAM",
+            "meterStyle": "wall",
+            "sfx": "clank"
+          }
+        },
+        {
+          "exercise": "plank",
+          "holdSeconds": 30,
+          "restSeconds": 0,
+          "reskin": {
+            "verb": "HOLD THE GATE",
+            "meterStyle": "hold",
+            "sfx": "hum"
+          }
+        }
+      ],
+      "starThresholds": {
+        "form": 0.75,
+        "noStop": true
+      }
+    },
+    {
+      "id": "s3-d7",
+      "index": 7,
+      "bossFlag": false,
+      "story": {
+        "intro": [
+          "the ripe crop draws scavengers.",
+          "stand guard all night."
+        ],
+        "outro": [
+          "dawn arrives untouched.",
+          "not a single grain lost."
+        ]
+      },
+      "movements": [
+        {
+          "exercise": "squat",
+          "targetReps": 20,
+          "restSeconds": 20,
+          "reskin": {
+            "verb": "DEFEND THE FIELD",
+            "meterStyle": "wall",
+            "sfx": "clank"
+          }
+        },
+        {
+          "exercise": "pushup",
+          "targetReps": 16,
+          "restSeconds": 0,
+          "reskin": {
+            "verb": "PUSH THE FENCE",
+            "meterStyle": "forge",
+            "sfx": "clang"
+          }
+        }
+      ],
+      "starThresholds": {
+        "form": 0.75,
+        "noStop": true
+      }
+    },
+    {
+      "id": "s3-d8",
+      "index": 8,
+      "bossFlag": false,
+      "story": {
+        "intro": [
+          "it's ready.",
+          "bring in the whole harvest before the rain."
+        ],
+        "outro": [
+          "the granary is full.",
+          "the Shelter won't starve this winter."
+        ]
+      },
+      "movements": [
+        {
+          "exercise": "squat",
+          "targetReps": 18,
+          "restSeconds": 20,
+          "reskin": {
+            "verb": "REAP THE WHEAT",
+            "meterStyle": "wall",
+            "sfx": "clank"
+          }
+        },
+        {
+          "exercise": "pushup",
+          "targetReps": 14,
+          "restSeconds": 20,
+          "reskin": {
+            "verb": "HAUL THE SACKS",
+            "meterStyle": "forge",
+            "sfx": "clang"
+          }
+        },
+        {
+          "exercise": "plank",
+          "holdSeconds": 25,
+          "restSeconds": 0,
+          "reskin": {
+            "verb": "BRACE THE GRANARY",
+            "meterStyle": "hold",
+            "sfx": "hum"
+          }
+        }
+      ],
+      "starThresholds": {
+        "form": 0.75,
+        "noStop": true
+      }
+    },
+    {
+      "id": "s3-d9",
+      "index": 9,
+      "bossFlag": true,
+      "story": {
+        "intro": [
+          "THE BLIGHT descends on the fields —",
+          "a living cloud that devours all things green. defend them."
+        ],
+        "outro": [
+          "the blight scatters, starving and broken.",
+          "the fields survive. the city will eat."
+        ]
+      },
+      "movements": [
+        {
+          "exercise": "squat",
+          "targetReps": 22,
+          "restSeconds": 20,
+          "reskin": {
+            "verb": "DEFEND THE FIELD",
+            "meterStyle": "wall",
+            "sfx": "clank"
+          }
+        },
+        {
+          "exercise": "pushup",
+          "targetReps": 18,
+          "restSeconds": 20,
+          "reskin": {
+            "verb": "CRUSH THE SWARM",
+            "meterStyle": "forge",
+            "sfx": "clang"
+          }
+        },
+        {
+          "exercise": "plank",
+          "holdSeconds": 30,
+          "restSeconds": 20,
+          "reskin": {
+            "verb": "SHIELD THE GRANARY",
+            "meterStyle": "hold",
+            "sfx": "hum"
+          }
+        },
+        {
+          "exercise": "squat",
+          "targetReps": 20,
+          "restSeconds": 0,
+          "reskin": {
+            "verb": "LAST HARVEST",
+            "meterStyle": "wall",
+            "sfx": "clank"
+          }
+        }
+      ],
+      "starThresholds": {
+        "form": 0.85,
+        "noStop": true
+      }
+    }
+  ]
+}

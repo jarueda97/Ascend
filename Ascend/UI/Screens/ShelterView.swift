@@ -33,7 +33,7 @@ struct ShelterView: View {
                 AscendTabBar(tabs: ["SECTOR", "REFUGIO", "PERFIL"], activeIndex: 1, onTap: onTab)
             }
         }
-        .onAppear { AudioManager.shared.playMusic("map") }
+        .onAppear { AudioManager.shared.playMusic("shelter") }
     }
 
     private var header: some View {

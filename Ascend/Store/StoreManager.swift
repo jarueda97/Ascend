@@ -92,10 +92,6 @@ final class StoreManager: ObservableObject {
     func debugUnlock() { isSubscribed = true }
     #endif
 
-    /// Beta/TestFlight escape hatch so testers aren't trapped by the hard paywall
-    /// before the App Store Connect products exist. No-op consequence on the real
-    /// store (gated by AppEnv.isBeta at the call site).
-    func grantBetaAccess() { isSubscribed = true }
 }
 
 /// Build-environment detection.
