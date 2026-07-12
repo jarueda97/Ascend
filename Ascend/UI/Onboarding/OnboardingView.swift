@@ -308,7 +308,7 @@ struct OnboardingView: View {
             icon: "camera.fill",
             title: "LA CÁMARA ES\nTU ÁRBITRO",
             bullets: ["cuenta tus reps automáticamente", "valida tu técnica en tiempo real", "todo en tu dispositivo — nada se sube"],
-            cta: "ACTIVAR CÁMARA",
+            cta: "CONTINUAR",
             action: {
                 AVCaptureDevice.requestAccess(for: .video) { _ in DispatchQueue.main.async { next() } }
             })
@@ -321,7 +321,7 @@ struct OnboardingView: View {
             icon: "bell.fill",
             title: "NO PIERDAS\nTU RACHA",
             bullets: ["te recordamos tu misión del día", "avisos de incursión antes de un jefe", "puedes apagarlas cuando quieras"],
-            cta: "ACTIVAR AVISOS",
+            cta: "CONTINUAR",
             action: {
                 UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { _, _ in
                     DispatchQueue.main.async { next() }
