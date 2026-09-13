@@ -211,24 +211,23 @@ struct OnboardingView: View {
         }
     }
 
-    // MARK: 6 · Social proof
+    // MARK: 6 · Why it works
 
     private var socialProof: some View {
         OBScaffold(progress: progress, onBack: back, ctaTitle: "CONTINUAR", onCTA: next) {
             VStack(alignment: .leading, spacing: 16) {
-                OBHeadline(eyebrow: "+12.000 SUPERVIVIENTES", title: "NO ESTÁS\nSOLO EN ESTO", subtitle: "otros como tú ya reconstruyen su ciudad.")
-                testimonialCard("\"llevo 40 días seguidos. nunca había durado tanto.\"", "MARÍA G.", "empezó de cero")
-                testimonialCard("\"la cámara me obliga a hacerlo bien. se siente un juego.\"", "CARLOS T.", "trabaja 10h al día")
+                OBHeadline(eyebrow: "POR QUÉ FUNCIONA", title: "HECHO PARA\nNO ABANDONAR", subtitle: "la mecánica que te hace volver mañana.")
+                beliefCard("UN NIVEL AL DÍA", "sesiones de 4-6 min con principio y final. lo empiezas y lo terminas el mismo día.")
+                beliefCard("LA CÁMARA NO MIENTE", "cuenta y corrige cada rep. no hay forma de engañarte a ti mismo.")
+                beliefCard("UNA CAMPAÑA FINITA", "no es infinita. tiene un final que sí puedes alcanzar.")
             }
         }
     }
 
-    private func testimonialCard(_ text: LocalizedStringKey, _ name: LocalizedStringKey, _ tag: LocalizedStringKey) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("★★★★★").font(.system(size: 12)).foregroundStyle(AscendColor.amber)
+    private func beliefCard(_ title: LocalizedStringKey, _ text: LocalizedStringKey) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(title).font(.system(size: 12, weight: .bold, design: .monospaced)).tracking(1).foregroundStyle(AscendColor.green)
             Text(text).font(.system(size: 12, design: .monospaced)).lineSpacing(4).foregroundStyle(AscendColor.textHi)
-            (Text(verbatim: "— ") + Text(name) + Text(verbatim: " · ") + Text(tag))
-                .font(.system(size: 10, design: .monospaced)).foregroundStyle(AscendColor.textLow)
         }
         .frame(maxWidth: .infinity, alignment: .leading).padding(16)
         .background(RoundedRectangle(cornerRadius: 10).fill(AscendColor.panel))
@@ -309,6 +308,8 @@ struct OnboardingView: View {
             title: "LA CÁMARA ES\nTU ÁRBITRO",
             bullets: ["cuenta tus reps automáticamente", "valida tu técnica en tiempo real", "todo en tu dispositivo — nada se sube"],
             cta: "CONTINUAR",
+            allowSkip: false,   // 5.1.1(iv): no exit button before the camera permission request
+            allowBack: false,
             action: {
                 AVCaptureDevice.requestAccess(for: .video) { _ in DispatchQueue.main.async { next() } }
             })
@@ -329,9 +330,13 @@ struct OnboardingView: View {
             })
     }
 
-    private func permissionScreen(icon: String, title: LocalizedStringKey, bullets: [String], cta: LocalizedStringKey, action: @escaping () -> Void) -> some View {
-        OBScaffold(progress: progress, onBack: back, ctaTitle: cta, onCTA: action,
-                   secondary: (title: "ahora no", action: next)) {
+    /// `allowSkip`/`allowBack` gate the "ahora no" and ◄ controls. For the CAMERA
+    /// priming screen both are false: App Review 5.1.1(iv) requires that the message
+    /// before a camera-permission request has NO exit button — the only action must
+    /// proceed to the system permission prompt.
+    private func permissionScreen(icon: String, title: LocalizedStringKey, bullets: [String], cta: LocalizedStringKey, allowSkip: Bool = true, allowBack: Bool = true, action: @escaping () -> Void) -> some View {
+        OBScaffold(progress: progress, onBack: allowBack ? back : nil, ctaTitle: cta, onCTA: action,
+                   secondary: allowSkip ? (title: "ahora no", action: next) : nil) {
             VStack(alignment: .leading, spacing: 22) {
                 Image(systemName: icon).font(.system(size: 46)).foregroundStyle(AscendColor.green)
                     .ascendGlow().padding(.top, 8)

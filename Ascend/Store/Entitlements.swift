@@ -34,12 +34,19 @@ final class RCEntitlements: ObservableObject {
         ready = true
     }
 
-    private func apply(_ info: CustomerInfo) {
-        // Unlock on any active entitlement — robust across the Test Store setup and
-        // the eventual production entitlement, without hardcoding the exact id.
-        isSubscribed = !info.entitlements.active.isEmpty
+    /// Apply a CustomerInfo we already hold (e.g. the one handed to us by the
+    /// paywall's purchase/restore callback) so unlock is instant and doesn't wait
+    /// on a re-fetch that can return stale, pre-purchase cache.
+    func apply(_ info: CustomerInfo) {
+        // Unlock on any active entitlement OR any active subscription. Gating on
+        // entitlements alone means a successful purchase whose product isn't mapped
+        // to an entitlement in the RevenueCat dashboard never unlocks the app — the
+        // exact bug App Review hit (2.1(b)): "purchased … but no features unlocked".
+        // activeSubscriptions reflects the StoreKit purchase directly, independent
+        // of entitlement configuration, so a real purchase always unlocks.
+        isSubscribed = !info.entitlements.active.isEmpty || !info.activeSubscriptions.isEmpty
         let active = info.entitlements.active.keys.sorted().joined(separator: ", ")
-        let all = info.entitlements.all.keys.sorted().joined(separator: ", ")
-        debugSummary = "active(\(info.entitlements.active.count)): [\(active)]  ·  all: [\(all)]"
+        let subs = info.activeSubscriptions.sorted().joined(separator: ", ")
+        debugSummary = "ent(\(info.entitlements.active.count)): [\(active)]  ·  subs(\(info.activeSubscriptions.count)): [\(subs)]"
     }
 }

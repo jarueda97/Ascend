@@ -1,4 +1,5 @@
 import SwiftUI
+import RevenueCat
 
 /// Top-level router. Hard gate:
 ///   onboarding not done  → OnboardingView
@@ -13,6 +14,7 @@ struct RootView: View {
 
     @State private var onboardingDone: Bool
     @State private var introSeen: Bool
+    @State private var paywallDismissed = false   // user closed the paywall → locked lobby
     #if DEBUG
     @AppStorage("ascend.devUnlock") private var devUnlock = false
     #endif
@@ -131,13 +133,49 @@ struct RootView: View {
     }
 
     @ViewBuilder private var gatedPaywall: some View {
+        if paywallDismissed {
+            lockedLobby
+        } else {
+            paywall
+        }
+    }
+
+    @ViewBuilder private var paywall: some View {
+        let view = AscendPaywall(
+            klass: game.klass,
+            onPurchased: { info in rc.apply(info); Task { await rc.refresh() } },
+            onDismiss: { withAnimation { paywallDismissed = true } })
         #if DEBUG
-        RCPaywallGate { Task { await rc.refresh() } }
+        view
             .overlay(alignment: .top) { paywallDebugOverlay }
             .overlay(alignment: .bottom) { devUnlockButton }
         #else
-        RCPaywallGate { Task { await rc.refresh() } }
+        view
         #endif
+    }
+
+    /// Shown after the user closes the paywall. The app stays fully gated, but the
+    /// payment screen is genuinely dismissable (Guideline 2.1(a)) and reopenable.
+    private var lockedLobby: some View {
+        ArcadeScreen(background: AscendColor.screen) {
+            VStack(spacing: 20) {
+                Spacer()
+                Image(systemName: "lock.fill")
+                    .font(.system(size: 40)).foregroundStyle(AscendColor.green).ascendGlow()
+                Text("SECTOR 1 · EL MURO")
+                    .font(.system(size: 20, weight: .bold, design: .monospaced)).tracking(1)
+                    .foregroundStyle(AscendColor.textHi)
+                Text("desbloquea la campaña para empezar a reconstruir la ciudad.")
+                    .font(.system(size: 12, design: .monospaced)).lineSpacing(4)
+                    .foregroundStyle(AscendColor.textMid).multilineTextAlignment(.center)
+                    .padding(.horizontal, 40)
+                ArcadePrimaryButton(title: "SUSCRÍBETE PARA JUGAR") {
+                    withAnimation { paywallDismissed = false }
+                }
+                .padding(.horizontal, 30).padding(.top, 6)
+                Spacer()
+            }
+        }
     }
 
     #if DEBUG

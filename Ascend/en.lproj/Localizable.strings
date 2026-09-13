@@ -70,13 +70,15 @@
 "5 días / semana" = "5 days / week";
 "Todos los días" = "Every day";
 
-"+12.000 SUPERVIVIENTES" = "+12,000 SURVIVORS";
-"NO ESTÁS\nSOLO EN ESTO" = "YOU'RE NOT\nIN THIS ALONE";
-"otros como tú ya reconstruyen su ciudad." = "others like you are already rebuilding their city.";
-"\"llevo 40 días seguidos. nunca había durado tanto.\"" = "\"40 days straight. I've never lasted this long.\"";
-"empezó de cero" = "started from zero";
-"\"la cámara me obliga a hacerlo bien. se siente un juego.\"" = "\"the camera makes me do it right. it feels like a game.\"";
-"trabaja 10h al día" = "works 10h a day";
+"POR QUÉ FUNCIONA" = "WHY IT WORKS";
+"HECHO PARA\nNO ABANDONAR" = "BUILT SO YOU\nWON'T QUIT";
+"la mecánica que te hace volver mañana." = "the mechanic that brings you back tomorrow.";
+"UN NIVEL AL DÍA" = "ONE LEVEL A DAY";
+"sesiones de 4-6 min con principio y final. lo empiezas y lo terminas el mismo día." = "4-6 min sessions with a start and an end. you begin and finish the same day.";
+"LA CÁMARA NO MIENTE" = "THE CAMERA DOESN'T LIE";
+"cuenta y corrige cada rep. no hay forma de engañarte a ti mismo." = "it counts and corrects every rep. no way to fool yourself.";
+"UNA CAMPAÑA FINITA" = "A FINITE CAMPAIGN";
+"no es infinita. tiene un final que sí puedes alcanzar." = "it's not endless. it has an ending you can actually reach.";
 
 "¿TE IDENTIFICAS?" = "SOUND LIKE YOU?";
 "empiezo con todo y a la semana lo dejo." = "I start strong and quit within a week.";
@@ -125,8 +127,8 @@
 /* Paywall */
 "DESBLOQUEA LA CAMPAÑA" = "UNLOCK THE CAMPAIGN";
 "reconstruye la ciudad, un día a la vez.\nla cámara no te deja hacer trampa." = "rebuild the city, one day at a time.\nthe camera won't let you cheat.";
-"\"la única app de ejercicio que no abandoné. quiero terminar el mapa.\"" = "\"the only workout app I didn't quit. I want to finish the map.\"";
-"— DIEGO R. · principiante" = "— DIEGO R. · beginner";
+"LA CAMPAÑA COMPLETA" = "THE FULL CAMPAIGN";
+"todos los sectores, La Horda y cada nivel nuevo. la cámara valida cada rep." = "every sector, La Horda, and each new level. the camera validates every rep.";
 "ANUAL" = "ANNUAL";
 "MENSUAL" = "MONTHLY";
 "SEMANAL" = "WEEKLY";

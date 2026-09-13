@@ -57,13 +57,11 @@ struct LegacyPaywallView: View {
 
     private var testimonial: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("★★★★★").font(.system(size: 14)).foregroundStyle(AscendColor.amber)
-            Text("\"la única app de ejercicio que no abandoné. quiero terminar el mapa.\"")
+            Text("LA CAMPAÑA COMPLETA").font(.system(size: 11, weight: .bold, design: .monospaced)).tracking(1)
+                .foregroundStyle(AscendColor.amber)
+            Text("todos los sectores, La Horda y cada nivel nuevo. la cámara valida cada rep.")
                 .font(.system(size: 12, design: .monospaced)).lineSpacing(4)
                 .foregroundStyle(AscendColor.textHi)
-            Text("— DIEGO R. · principiante")
-                .font(.system(size: 10, design: .monospaced)).tracking(1)
-                .foregroundStyle(AscendColor.textLow)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
