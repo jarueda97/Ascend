@@ -2,12 +2,66 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<!-- Ascend does not track users across apps or websites. It sends anonymous
+	     product analytics to ActivationPal (activationpal.com), declared below;
+	     Ascend/Store/Analytics.swift carries the exhaustive list of what leaves
+	     the device. RevenueCat ships its own privacy manifest for purchases.
+	     This file, the App Privacy answers in App Store Connect and
+	     ascend-regrowth.vercel.app/#privacy describe the same behaviour. -->
 	<key>NSPrivacyTracking</key>
 	<false/>
 	<key>NSPrivacyTrackingDomains</key>
 	<array/>
 	<key>NSPrivacyCollectedDataTypes</key>
-	<array/>
+	<array>
+		<!-- Event names and low-cardinality props: onboarding step and the
+		     goal / level / pains / class / days chosen, permission outcomes,
+		     paywall plan, level day, reps, boss flag, streak, endless score,
+		     plus app/OS version, device model, locale, timezone, storefront.
+		     Never camera frames, pose data or anything typed. -->
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeProductInteraction</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAnalytics</string>
+			</array>
+		</dict>
+		<!-- Random per-install UUID the analytics SDK mints. Not IDFA/IDFV,
+		     never joined to an Apple ID, name or email. -->
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeDeviceID</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAnalytics</string>
+			</array>
+		</dict>
+		<!-- RevenueCat's anonymous app user id, sent with analytics events so
+		     purchases and client events line up on one timeline. Random,
+		     assigned by RevenueCat, not tied to the person's identity. -->
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeUserID</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAnalytics</string>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+	</array>
 	<key>NSPrivacyAccessedAPITypes</key>
 	<array>
 		<dict>
@@ -15,7 +69,19 @@
 			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
 			<key>NSPrivacyAccessedAPITypeReasons</key>
 			<array>
+				<!-- CA92.1: the app's own defaults (profile, dev flags, and the
+				     ActivationPal device id). -->
 				<string>CA92.1</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryFileTimestamp</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<!-- C617.1: ActivationPal.swift reads the creation date of the
+				     Documents directory as an approximate install date. -->
+				<string>C617.1</string>
 			</array>
 		</dict>
 	</array>

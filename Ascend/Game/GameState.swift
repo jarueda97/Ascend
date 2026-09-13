@@ -102,6 +102,7 @@ final class GameState: ObservableObject {
         } else if last == yesterday { streak += 1
         } else { streak = 1 }        // first ever, or a day was missed → reset
 
+        Analytics.track("level_completed", ["sector": currentSector, "day": currentDay, "reps": reps, "boss": wasBoss, "streak": streak])
         xp += 150
         survivors += wasBoss ? 12 : 3
         currentDay = min(currentDay + 1, totalDays + 1)   // +1 past last = sector done
@@ -137,6 +138,7 @@ final class GameState: ObservableObject {
     /// Burn today's run the moment it starts — one run per day, no retry-scumming
     /// a better score (killing the app mid-run forfeits the day).
     func startEndlessRun() {
+        Analytics.track("endless_started")
         guard let store else { return }
         var p = store.profile
         p.lastEndlessDate = Self.dayString()
@@ -145,6 +147,7 @@ final class GameState: ObservableObject {
 
     /// Bank the run: local best + lifetime reps + a bit of XP, then the global board.
     func completeEndlessRun(score: Int) {
+        Analytics.track("endless_completed", ["score": score])
         xp += min(300, score)
         if let store {
             var p = store.profile

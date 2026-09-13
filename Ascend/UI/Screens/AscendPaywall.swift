@@ -36,13 +36,19 @@ struct AscendPaywall: View {
                 closeButton
             }
         }
-        .task { await load() }
+        .task {
+            Analytics.paywallShown()
+            await load()
+        }
     }
 
     // MARK: Close (Guideline 2.1(a) — dismissable payment screen)
 
     private var closeButton: some View {
-        Button(action: onDismiss) {
+        Button(action: {
+            Analytics.paywallDismissed()
+            onDismiss()
+        }) {
             Image(systemName: "xmark")
                 .font(.system(size: 14, weight: .bold))
                 .foregroundStyle(AscendColor.textMid)
@@ -91,7 +97,12 @@ struct AscendPaywall: View {
     private func planRow(_ pkg: Package) -> some View {
         let sel = pkg.identifier == selected?.identifier
         let p = pkg.storeProduct
-        return Button { selected = pkg } label: {
+        return Button {
+            if selected?.identifier != pkg.identifier {
+                selected = pkg
+                Analytics.paywallPlanSelected(pkg)
+            }
+        } label: {
             HStack(spacing: 14) {
                 ZStack {
                     Circle().stroke(sel ? AscendColor.green : AscendColor.border, lineWidth: 2).frame(width: 22, height: 22)
@@ -196,9 +207,15 @@ struct AscendPaywall: View {
         guard let pkg = selected else { return }
         working = true
         defer { working = false }
+        // The CTA commits the current selection, default included, so a buyer who
+        // never tapped a row still passes the plan stage.
+        Analytics.paywallPlanSelected(pkg)
         do {
             let result = try await Purchases.shared.purchase(package: pkg)
-            if !result.userCancelled { onPurchased(result.customerInfo) }
+            if !result.userCancelled {
+                Analytics.paywallPurchased(pkg)
+                onPurchased(result.customerInfo)
+            }
         } catch {
             loadError = error.localizedDescription
         }
@@ -209,6 +226,7 @@ struct AscendPaywall: View {
         defer { working = false }
         do {
             let info = try await Purchases.shared.restorePurchases()
+            Analytics.paywallRestored(hadAccess: !info.entitlements.active.isEmpty || !info.activeSubscriptions.isEmpty)
             onPurchased(info)
         } catch {
             loadError = error.localizedDescription

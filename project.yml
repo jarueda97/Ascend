@@ -21,8 +21,8 @@ settings:
     SWIFT_VERSION: "5.9"
     DEVELOPMENT_TEAM: "995MSZK44K"
     CODE_SIGN_STYLE: Automatic
-    MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: "7"
+    MARKETING_VERSION: "1.0.1"
+    CURRENT_PROJECT_VERSION: "8"
   # Explicit per-config settings: some xcodegen installs are missing their
   # setting presets (they warn "No 'debug config' settings found"), which
   # silently drops DEBUG from Debug builds and optimization from Release.

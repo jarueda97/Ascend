@@ -24,6 +24,25 @@ struct OnboardingView: View {
 
     var body: some View {
         content.transition(.opacity)
+            .onAppear { Analytics.onboardingStep(step) }
+            .onChange(of: step) { oldStep, newStep in
+                if newStep > oldStep { reportAnswers(leaving: oldStep) }
+                Analytics.onboardingStep(newStep)
+            }
+    }
+
+    /// Question screens report their answer when the person moves forward. Same
+    /// step and index as the impression, so the funnel row does not double
+    /// (unique installs); the answer splits it. Option ids, never label text.
+    private func reportAnswers(leaving step: Int) {
+        switch step {
+        case 1: if let goal { Analytics.onboardingStep(1, answer: goal) }
+        case 2: if let level { Analytics.onboardingStep(2, answer: level) }
+        case 3: for pain in pains { Analytics.onboardingStep(3, answer: pain) }
+        case 4: Analytics.onboardingStep(4, answer: klass.rawValue)
+        case 5: if let days { Analytics.onboardingStep(5, answer: "\(days)") }
+        default: break
+        }
     }
 
     private func next() { withAnimation(.easeInOut(duration: 0.25)) { step = min(step + 1, lastStep) } }
@@ -311,7 +330,12 @@ struct OnboardingView: View {
             allowSkip: false,   // 5.1.1(iv): no exit button before the camera permission request
             allowBack: false,
             action: {
-                AVCaptureDevice.requestAccess(for: .video) { _ in DispatchQueue.main.async { next() } }
+                AVCaptureDevice.requestAccess(for: .video) { granted in
+                    DispatchQueue.main.async {
+                        Analytics.onboardingStep(9, answer: granted ? "granted" : "denied")
+                        next()
+                    }
+                }
             })
     }
 
@@ -324,8 +348,11 @@ struct OnboardingView: View {
             bullets: ["te recordamos tu misión del día", "avisos de incursión antes de un jefe", "puedes apagarlas cuando quieras"],
             cta: "CONTINUAR",
             action: {
-                UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { _, _ in
-                    DispatchQueue.main.async { next() }
+                UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]) { granted, _ in
+                    DispatchQueue.main.async {
+                        Analytics.onboardingStep(10, answer: granted ? "granted" : "denied")
+                        next()
+                    }
                 }
             })
     }
@@ -336,7 +363,10 @@ struct OnboardingView: View {
     /// proceed to the system permission prompt.
     private func permissionScreen(icon: String, title: LocalizedStringKey, bullets: [String], cta: LocalizedStringKey, allowSkip: Bool = true, allowBack: Bool = true, action: @escaping () -> Void) -> some View {
         OBScaffold(progress: progress, onBack: allowBack ? back : nil, ctaTitle: cta, onCTA: action,
-                   secondary: allowSkip ? (title: "ahora no", action: next) : nil) {
+                   secondary: allowSkip ? (title: "ahora no", action: {
+                       Analytics.onboardingStep(step, answer: "skipped")
+                       next()
+                   }) : nil) {
             VStack(alignment: .leading, spacing: 22) {
                 Image(systemName: icon).font(.system(size: 46)).foregroundStyle(AscendColor.green)
                     .ascendGlow().padding(.top, 8)
@@ -380,9 +410,13 @@ struct OnboardingView: View {
         CalibrationStep(progress: progress,
                         onDone: { bottom in
                             if let bottom { store.profile.calibratedBottom = bottom }
+                            Analytics.onboardingStep(12, answer: bottom == nil ? "no_pose" : "done")
                             next()
                         },
-                        onSkip: next)
+                        onSkip: {
+                            Analytics.onboardingStep(12, answer: "skipped")
+                            next()
+                        })
     }
 
     // MARK: 13 · Value delivery
@@ -390,6 +424,7 @@ struct OnboardingView: View {
     private var valueDelivery: some View {
         OBScaffold(progress: 1.0, ctaTitle: "VER MI PLAN ►", onCTA: {
             store.profile.onboardingDone = true
+            Analytics.onboardingCompleted()
             onComplete()
         }) {
             VStack(alignment: .leading, spacing: 18) {

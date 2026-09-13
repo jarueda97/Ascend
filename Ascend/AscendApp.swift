@@ -7,6 +7,9 @@ struct AscendApp: App {
         AudioManager.shared.configure()
         Purchases.logLevel = .info
         Purchases.configure(withAPIKey: RCConfig.apiKey)
+        // After RevenueCat, so the app user id joins client events to rc_* events.
+        // See Analytics.swift for exactly what leaves the device.
+        Analytics.configure()
     }
 
     var body: some Scene {

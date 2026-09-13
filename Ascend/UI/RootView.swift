@@ -111,6 +111,7 @@ struct RootView: View {
         } else if !introSeen {
             IntroStoryView {
                 store.profile.introSeen = true
+                Analytics.track("intro_seen")
                 introSeen = true
             }
         } else if unlocked {
